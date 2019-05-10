@@ -2,19 +2,19 @@ The Rhino projects require test configuration file which contain test properties
 
 ```properties
 packageToScan=com.adobe.rhino.sdk
-testName=CCStorage
+testName=HelloWorld
 
-stage.auth.endpoint=https://ims-na1-stg1.adobelogin.com/ims/token/v1
-stage.auth.clientId=CCStorageTest
+stage.auth.endpoint=https://auth-endpoint/token
+stage.auth.clientId=YourClientId
 stage.auth.clientSecret=123-abc
-stage.auth.apiKey=CCStorage
+stage.auth.apiKey=YourAPIKey
 stage.auth.grantType=password
 stage.auth.userSource=classpath:///test_users.csv
 
-dev.auth.endpoint=https://ims-na1-stg1.adobelogin.com/ims/token/v1
-dev.auth.clientId=CCStorageTest
+dev.auth.endpoint=https://auth-endpoint/token
+dev.auth.clientId=YourClientId
 dev.auth.clientSecret=123-abc
-dev.auth.apiKey=CCStorage
+dev.auth.apiKey=YourAPIKey
 dev.auth.grantType=password
 dev.auth.userSource=classpath:///test_users.csv
 
