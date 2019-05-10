@@ -1,23 +1,36 @@
-Simulation is a test entity which will be executed and it generates load according to the 
-implementation provided in the test classes against instance under test, for instance,  a web 
-service. As simulations are running, the metrics thereof collected and assessed. It contains a 
-set of rules and the implementation how the load is generated. 
-
+Simulation is a test entity which will be executed and generates load according to the 
+implementation provided in the test classes against the instance under test, e.g a web service. 
 So as to create a new simulation entity, create a plain Java object with `@Simulation` annotation: 
 
 ```java
-@Simulation(durationInMins=60, name = "Example Simulation")
+@Simulation(name = "Example Simulation")
 public class PerformanceTestingExample {
 }
 ```
 
 The simulation above does nothing unless we add some scenarios to it. A scenario is a method 
-annotated with `@Scenario` annotation and contains the implementation of the load generation. You can implement a scenario calling web services and record the performance metrics with recorders. A simulation 
+annotated with `@Scenario` annotation and contains the implementation of the load generation. A simulation 
 might have multiple scenarios defined which are run during testing, independently and parallel:
 
 ```java
-@Simulation(durationInMins=60, name = "Example Simulation")
+@Simulation(name = "Example Simulation")
+@Logging(file = "/foo/bar.out", formatter = GatlingLogFormatter.class)
+@Influx
 public class PerformanceTestingExample {
+
+  @UserFeeder(max = 1, factory = OAuthUserRepositoryFactoryImpl.class)
+  private User user;
+
+  @SessionFeeder
+  private UserSession userSession;
+
+  @Feeder(factory = UUIDFeeder.class)
+  private String uuid;
+
+  @Before
+  public void setUp() {
+    // setup code
+  }
 
   @Scenario(name = "Hello World")
   public void testHelloWorld(Recorder recorder) {
@@ -28,16 +41,20 @@ public class PerformanceTestingExample {
   public void testHealthCheck(Recorder recorder) {
     // healthcheck 
   }
+
+  @After
+  public void cleanUp() {
+    // clean up code
+  }
 }
+
 ```
 
 The name of the simulation is important. In a performance testing project, it is very likely that 
 you will have multiple simulations. Rhino does know which simulation is to be run, with the 
 simulation name, so they must be unique. 
 
-**durationInMins** is used to set the duration of the simulation in minutes. 
-
-## Recording metrics
+#### Recording metrics
 
 While simulation is running and so the scenarios, respectively, the metrics will be collected by 
 recorders. Each load generator scenario gets recorder instance passed, so the load metrics can be
@@ -55,10 +72,10 @@ recorders. Each load generator scenario gets recorder instance passed, so the lo
 
     final Client client = ClientBuilder.newClient();
     final Response response = client
-        .target("https://cc-api-storage-stage.adobe.io/server-status/health")
+        .target("https://your-service/server-status/health")
         .request()
         .header("X-Request-Id", "Rhino-" + uuid)
-        .header("X-API-Key", "CCStorage")
+        .header("X-API-Key", "Your-Key")
         .get();
 
     recorder.record("Health API Call", response.getStatus());
@@ -82,26 +99,26 @@ will be broken down in multiple charts on dashboards:
 
     final Client client = ClientBuilder.newClient();
     final Response response1 = client
-        .target("https://cc-api-storage-stage.adobe.io/server-status/health")
+        .target("https://your-service/server-status/health")
         .request()
         .header("X-Request-Id", "Rhino-" + uuid)
-        .header("X-API-Key", "CCStorage")
+        .header("X-API-Key", "Your-Key")
         .get();
 
     recorder.record("Health API Call", response1.getStatus());
     
         final Response response2 = client
-            .target("https://cc-api-storage-stage.adobe.io/server-status/version")
+            .target("https://your-service/server-status/version")
             .request()
             .header("X-Request-Id", "Rhino-" + uuid)
-            .header("X-API-Key", "CCStorage")
+            .header("X-API-Key", "Your-Key")
             .get();
     
         recorder.record("Version API Call", response2.getStatus());
   }
 ````
 
-## Simulation logs
+#### Simulation logs
 
 The simulation metrics gathered in recorders can be written into simulation log files as flat 
 file format. So as to enable simulation logging, you need to add @Logging annotation to the class:
