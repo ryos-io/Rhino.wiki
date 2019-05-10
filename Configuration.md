@@ -1,7 +1,7 @@
 The Rhino projects require test configuration file which contain test properties like, test name, endpoint configurations, etc. and the configuration file _rhino.properties_ must be located in your classpath.
 
 ```properties
-packageToScan=com.adobe.rhino.sdk
+packageToScan=io.ryos.rhino.sdk
 testName=HelloWorld
 
 stage.auth.endpoint=https://auth-endpoint/token
