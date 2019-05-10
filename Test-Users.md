@@ -1,7 +1,48 @@
-Rhino Core SDK supports colon-separated CSV files in the following format:
+### Testing with Users
+
+If you are testing web services, it is a common pattern that the APIs being tested require users to 
+trigger workflows provided by these services. The users are stored in user repositories from 
+which the framework asks for so many users as it is configured in UserFeeder annotation with max 
+attribute:
+
+```java
+@Simulation(name = "Sample-Simulation")
+public class PerformanceTestingExample {
+
+  @UserFeeder(max = 10, factory = OAuthUserRepositoryFactoryImpl.class)
+  private OAuthUser user;
+
+  @SessionFeeder
+  private UserSession userSession;
+}
+```
+
+UserFeeder annotation defines a factory attribute, that you can provide with a factory for user 
+repositories. If it is omitted, then the default factory implementation, creates a new instance of 
+DefaultUserRepositoryImpl, that generates dummy users for test run:
+
+```java
+@Simulation(name = "Sample-Simulation")
+public class PerformanceTestingExample {
+
+  @UserFeeder(max = 10)
+  private User user;
+}
+```
+
+#### User Sources
+
+The user sources are provided in the properties file depending on the environment (dev, stage, 
+prod):
+
+```properties
+stage.auth.userSource=classpath:///test_users.csv
+```
+
+The classpath user source contains a list of users with username, password and OAuth scope:
 
 ```
-user;pass;scope
+user;password;scope
 ```
 
 | Variable  | Description  |
@@ -10,7 +51,10 @@ user;pass;scope
 |  pass |  Password |
 |  scope | OAuth scope of the user.  |
 
+
+
 ### Please note that:
+
 * Do not use a header line in your CSV file.
 * The file should contain the number of users required by the load test. The number of test users is to be set in **@UserFeeder** annotation in your simulations. 
 
@@ -19,4 +63,3 @@ The default user provider searches for CSV file in your project's classpath. You
 ```properties
 {env}.auth.userSource=classpath:///test_users.csv
 ```
-
