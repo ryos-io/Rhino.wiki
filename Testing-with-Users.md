@@ -1,9 +1,11 @@
 ### Testing with Users
 
 If you are testing web services, it is a common pattern that the APIs being tested require users to 
-trigger workflows provided by these services. The users are stored in user repositories from 
-which the framework asks for so many users as it is configured in UserFeeder annotation with max 
-attribute:
+trigger workflows provided by these services. In an enterprise services landscape, the most common 
+framework used for Authorization and Authentication is OAuth. Rhino load generator is capable to 
+login users and obtain user access token from the authorization server. The OAuth users are 
+stored in user repositories from which the framework asks for so many users as it is configured 
+in UserFeeder annotation with max attribute:
 
 ```java
 @Simulation(name = "Sample-Simulation")
