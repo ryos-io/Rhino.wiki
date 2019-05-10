@@ -1,3 +1,9 @@
+You can run load and performance tests without users though. In this case, you just need to omit 
+the feeder injection of `@UserFeeder` annotation. Testing without users is handy if you want to 
+generate loads for API endpoints like healthcheck which does not require any authentication. 
+However, the web services which take on the role as resource server require authenticated users to 
+process the requests.
+
 ### Testing with Users
 
 If you are testing web services, it is a common pattern that the APIs being tested require users to 
