@@ -33,13 +33,13 @@ after having successfully installed the archetype, you can now create a new Rhin
 
 ```bash
 mvn archetype:generate \
-  -DarchetypeGroupId=com.adobe.rhino \
+  -DarchetypeGroupId=io.ryos.rhino \
   -DarchetypeArtifactId=rhino-archetype \
   -DarchetypeVersion=1.1.8 \
   -DgroupId=my-group-id \
   -DartifactId=my-artifact-id
 ```
-For groupId, you need to enter the group-id of your project like com.adobe.myteam and the 
+For groupId, you need to enter the group-id of your project like io.ryos.myteam and the 
 artifactId is some artifactId specific to the project like `my-test-project`. 
 After creating the performance testing project, you now can open it up in your IDE and start off 
 writing some performance tests.
@@ -50,8 +50,8 @@ implementing your performance tests.
 
 ### Writing your first test
 
-Rhino projects does comprise a main-method to run simulations and simulation 
-entities, that are annotated with Rhino annotations. An example application might look as follows: 
+Rhino projects do consist of a main-method to run simulations and simulation 
+entities which are annotated with Rhino annotations. An example application might look as follows: 
 
 ```java
 class Application {
@@ -64,8 +64,10 @@ class Application {
   }
 }
 ```
-The `SimulationSpecImpl` does expect a configuration file in classpath - classpath:// prefix is important nonetheless only classpath configuration files are supported currently, and the name of the simulation to run. The name of the simulation 
-must match the name, set in Simulation annotation:
+The `SimulationSpecImpl` does expect a configuration file in classpath - classpath:// prefix is 
+important. Currently, only classpath configuration files are supported. 
+
+The name of the simulation must match the name, set in Simulation annotation:
 
 ```java
 @Simulation(name = "Example Simulation")
@@ -73,7 +75,7 @@ must match the name, set in Simulation annotation:
 @Influx
 public class PerformanceTestingExample {
 
-  @UserFeeder(max = 1, factory = IMSUserRepositoryFactoryImpl.class)
+  @UserFeeder(max = 1, factory = OAuthUserRepositoryFactoryImpl.class)
   private User user;
 
   @SessionFeeder
@@ -111,6 +113,6 @@ section:
 
 ```properties
 packageToScan=com.myproject.tests
-testName=CCStorage
+testName=HelloWorld
 
 ```
