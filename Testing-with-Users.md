@@ -62,6 +62,36 @@ user;password;scope
 |  scope | OAuth scope of the user.  |
 
 
+### User Sessions
+
+A user session is a context shared by scenarios in a simulation. You can pass objects between 
+scenarios in user sessions:
+
+```java
+@Simulation(name = "Example Simulation")
+public class PerformanceTestingExample {
+
+  @UserFeeder(max = 1, factory = OAuthUserRepositoryFactoryImpl.class)
+  private User user;
+
+  @SessionFeeder
+  private UserSession userSession;
+
+  @Scenario(name = "Hello World")
+  public void testHelloWorld(Recorder recorder) {
+    
+    userSession.add("myKey", "value");
+  }
+
+  @Scenario(name = "Health Check")
+  public void testHealthCheck(Recorder recorder) {
+    
+    Optional<String> myObj = userSession.<String>get("myKey");
+  }
+}
+
+```
+
 
 ### Please note that:
 
