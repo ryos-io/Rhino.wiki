@@ -32,7 +32,7 @@ public class PerformanceTestingExample {
 }
 ```
 
-#### User Sources
+### User Sources
 
 The user sources are provided in the properties file depending on the environment (dev, stage, 
 prod):
