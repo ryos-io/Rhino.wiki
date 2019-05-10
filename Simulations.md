@@ -6,17 +6,17 @@ set of rules and the implementation how the load is generated.
 So as to create a new simulation entity, create a plain Java object with `@Simulation` annotation: 
 
 ```java
-@Simulation(name = "Example Simulation")
+@Simulation(durationInMins=60, name = "Example Simulation")
 public class PerformanceTestingExample {
 }
 ```
 
 The simulation above does nothing unless we add some scenarios to it. A scenario is a method 
-annotated with `@Scenario` annotation and contains the implementation of the load generation. A simulation 
+annotated with `@Scenario` annotation and contains the implementation of the load generation. You can implement a scenario calling web services and record the performance metrics with recorders. A simulation 
 might have multiple scenarios defined which are run during testing, independently and parallel:
 
 ```java
-@Simulation(name = "Example Simulation")
+@Simulation(durationInMins=60, name = "Example Simulation")
 public class PerformanceTestingExample {
 
   @Scenario(name = "Hello World")
@@ -35,7 +35,9 @@ The name of the simulation is important. In a performance testing project, it is
 you will have multiple simulations. Rhino does know which simulation is to be run, with the 
 simulation name, so they must be unique. 
 
-#### Recording metrics
+**durationInMins** is used to set the duration of the simulation in minutes. 
+
+## Recording metrics
 
 While simulation is running and so the scenarios, respectively, the metrics will be collected by 
 recorders. Each load generator scenario gets recorder instance passed, so the load metrics can be
@@ -99,7 +101,7 @@ will be broken down in multiple charts on dashboards:
   }
 ````
 
-#### Simulation logs
+## Simulation logs
 
 The simulation metrics gathered in recorders can be written into simulation log files as flat 
 file format. So as to enable simulation logging, you need to add @Logging annotation to the class:
