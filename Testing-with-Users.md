@@ -13,9 +13,6 @@ public class PerformanceTestingExample {
 
   @UserFeeder(max = 10, factory = OAuthUserRepositoryFactoryImpl.class)
   private OAuthUser user;
-
-  @SessionFeeder
-  private UserSession userSession;
 }
 ```
 
