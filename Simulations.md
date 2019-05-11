@@ -54,7 +54,7 @@ The name of the simulation is important. In a performance testing project, it is
 you will have multiple simulations. Rhino does know which simulation is to be run, with the 
 simulation name, so they must be unique. 
 
-#### Recording metrics
+## Recording metrics
 
 While simulation is running and so the scenarios, respectively, the metrics will be collected by 
 recorders. Each load generator scenario gets recorder instance passed, so the load metrics can be
@@ -118,7 +118,7 @@ will be broken down in multiple charts on dashboards:
   }
 ````
 
-#### Simulation logs
+## Simulation logs
 
 The simulation metrics gathered in recorders can be written into simulation log files as flat 
 file format. So as to enable simulation logging, you need to add @Logging annotation to the class:
