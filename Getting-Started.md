@@ -25,7 +25,7 @@ developers to create new Rhino performance testing projects from the scratch:
 $ mvn archetype:generate \
   -DarchetypeGroupId=io.ryos.rhino \
   -DarchetypeArtifactId=rhino-archetype \
-  -DarchetypeVersion=1.0.10 \
+  -DarchetypeVersion=1.0.11 \
   -DgroupId=com.acme \
   -DartifactId=my-foo-load-tests
 ```
@@ -40,7 +40,7 @@ You can also create a Rhino project without using the Rhino artefact. In this ca
 <dependency>
   <groupId>io.ryos.rhino</groupId>
   <artifactId>rhino-core</artifactId>
-  <version>1.0.10</version>
+  <version>1.0.11</version>
 </dependency>
 ```
 
