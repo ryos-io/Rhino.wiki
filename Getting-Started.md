@@ -1,6 +1,4 @@
-The goal of the document is provide a comprehensive guide for programmers and contributors whose 
-aim is to write performance tests as well as contribute Rhino framework. Rhino is 
-started as a hobby project in Hamburg, Germany early 2019 and matured with regular contributions.
+The goal of this document is provide a comprehensive guide for load and performance test developers.
 
 ### Prerequisites
 
@@ -9,44 +7,42 @@ Before you get started:
 
 * Rhino Java framework libraries are compiled with JDK 11. So, the dependencies attached to your project must be compatible with Java 11. 
 
-* Rhino projects are built as Docker containers, so you will need Docker on your machine to test your tests, as well.
+* Rhino projects can be packaged as Docker containers, so you will need Docker on your machine to test your tests if you want to run dockerized load tests, then you need Docker installed on your machine.
 
 ### What is Rhino Performance Testing Framework
 
-Rhino performance testing framework is a sub-project within the Rhino umbrella project, that 
-enables developers to write load and performance tests in Java in JUnit fashion. With annotation 
-based development model, the performance test developers can provide metadata for the Rhino tests 
-and configure them with annotations afforded by the framework. 
+Rhino Load and Performance Testing Framework is a sub-project of the Rhino umbrella project, that 
+enables developers to write load and performance tests in JUnit fashion. With annotation 
+based development model the load and performance test developers can provide load testing framework with metadata required for the Rhino tests and configure load and performance tests with Rhino annotations afforded by the framework. 
 
 
 ### Creating your first project
 
-You can create Rhino projects, by using Rhino Archetype. Maven archetype project allows 
-developers to create new Rhino performance testing projects. Currently under development. 
-If you want to use the archetype to create a new Rhino performance testing project, you need to install the snapshot version in your local Maven repository, e.g 
+You can create Rhino projects by using Rhino Archetype. The Maven Archetype project allows 
+developers to create new Rhino performance testing projects from the scratch:
 
 ```bash
-mvn -e clean install
-```
-
-after having successfully installed the archetype, you can now create a new Rhino project:
-
-```bash
-mvn archetype:generate \
+$ mvn archetype:generate \
   -DarchetypeGroupId=io.ryos.rhino \
   -DarchetypeArtifactId=rhino-archetype \
   -DarchetypeVersion=1.0.10 \
-  -DgroupId=my-group-id \
-  -DartifactId=my-artifact-id
+  -DgroupId=com.acme \
+  -DartifactId=my-foo-load-tests
 ```
-For groupId, you need to enter the group-id of your project like io.ryos.myteam and the 
-artifactId is some artifactId specific to the project like `my-test-project`. 
-After creating the performance testing project, you now can open it up in your IDE and start off 
-writing some performance tests.
 
-Select the project directory created by the Maven archetype and after the IDE completes with 
-opening the project, in the project window you will find project files with which you can set about 
-implementing your performance tests.
+For the groupId, you need to set Maven groupId specific to your project e.g com.yourcompany.testing and the 
+artifactId is some artifact id e.g `my-test-project`. 
+After entering the mvn command above, a Maven project will be created which can be imported into IDE. 
+
+You can also create a Rhino project without using the Rhino artefact. In this case, add the Rhino core dependency into your Maven project:
+
+```bash
+<dependency>
+  <groupId>io.ryos.rhino</groupId>
+  <artifactId>rhino-core</artifactId>
+  <version>1.0.10</version>
+</dependency>
+```
 
 ### Writing your first test
 
