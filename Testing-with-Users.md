@@ -1,5 +1,5 @@
-Each Rhino Simulation will be run by a single user which might be logged in beforehand. Rhino 
-provides developers with OAuthUserRepository implementation to log in users against an 
+Each Rhino Simulation will be run by a single user, that is supposed to consume the API, which might be logged in beforehand. Rhino 
+provides developers with OAuthUserRepository implementation out-of-box to log in users against an 
 authorization server to obtain a user token. In this case, the access token can be send as 
 Bearer token in Authorization header in load tests scenarios.
 
