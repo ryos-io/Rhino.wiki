@@ -67,8 +67,7 @@ The name of the simulation must match the name, set in Simulation annotation:
 
 ```java
 @Simulation(name = "Example Simulation")
-@Logging(file = "/foo/bar.out", formatter = GatlingLogFormatter.class)
-@Influx
+@Logging(file = "/var/log/sim.out", formatter = GatlingLogFormatter.class)
 public class PerformanceTestingExample {
 
   @UserFeeder(max = 1, factory = OAuthUserRepositoryFactoryImpl.class)
