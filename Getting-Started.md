@@ -80,24 +80,9 @@ public class PerformanceTestingExample {
   @Feeder(factory = UUIDFeeder.class)
   private String uuid;
 
-  @Before
-  public void setUp() {
-    // setup code
-  }
-
   @Scenario(name = "Hello World")
   public void testHelloWorld(Recorder recorder) {
-    // hello world
-  }
-
-  @Scenario(name = "Health Check")
-  public void testHealthCheck(Recorder recorder) {
-    // healthcheck 
-  }
-
-  @After
-  public void cleanUp() {
-    // clean up code
+    System.out.println(user.getUsername() + ", hello world! with UUID: " + uuid);
   }
 }
 
