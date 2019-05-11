@@ -36,7 +36,7 @@ After entering the mvn command above, a Maven project will be created which can 
 
 You can also create a Rhino project without using the Rhino artefact. In this case, add the Rhino core dependency into your Maven project:
 
-```bash
+```xml
 <dependency>
   <groupId>io.ryos.rhino</groupId>
   <artifactId>rhino-core</artifactId>
