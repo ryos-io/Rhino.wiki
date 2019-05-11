@@ -35,7 +35,7 @@ after having successfully installed the archetype, you can now create a new Rhin
 mvn archetype:generate \
   -DarchetypeGroupId=io.ryos.rhino \
   -DarchetypeArtifactId=rhino-archetype \
-  -DarchetypeVersion=1.0.7 \
+  -DarchetypeVersion=1.0.10 \
   -DgroupId=my-group-id \
   -DartifactId=my-artifact-id
 ```
