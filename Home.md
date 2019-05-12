@@ -1,14 +1,14 @@
-Rhino is a load and performance testing framework for web services which comprises the Rhino Java 
-framework, that can be added as Maven dependency, as well as a collection of libraries and tools 
-which enable developers to write load and performance tests.
 
-Rhino's goal: 
+Welcome to Rhino Load and Performance Testing Framework:
 
-* is to speed up load testing development,
-* to enable the integration existing Java frameworks, e.g test frameworks to make them reusable 
-in load tests,
-* to provide an intuitive framework so that the engineers don't need to re-learn the language, 
-the framework every time the need to write new load tests which they have already forgotten.
 
-Since we don't write new load tests that often, it is important to have a framework in that 
-programming language which we are native and employ it in our projects every day. 
+* [Getting Started with Rhino](https://github.com/bagdemir/rhino/wiki/Getting-Started)
+* [Simulations](https://github.com/bagdemir/rhino/wiki/Simulations)
+* [Feeders](https://github.com/bagdemir/rhino/wiki/Feeders)
+* [Configuration of Tests](https://github.com/bagdemir/rhino/wiki/Configuration)
+* [Users in your Tests](https://github.com/bagdemir/rhino/wiki/Testing-with-Users)
+* Dockerizing the Tests
+* Reporting
+
+#### Releases
+* [1.0.12](https://github.com/bagdemir/rhino/wiki/Getting-Started) - Major stable release. 
