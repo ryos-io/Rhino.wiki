@@ -34,7 +34,7 @@ For the groupId, you need to set Maven groupId specific to your project e.g com.
 artifactId is some artifact id e.g `my-test-project`. 
 After entering the mvn command above, a Maven project will be created which can be imported into IDE. 
 
-You can also create a Rhino project without using the Rhino artefact. In this case, add the Rhino core dependency into your Maven project:
+You may choose to create a Rhino project without using the Rhino archetype. In this case, add the Rhino core dependency into your Maven project:
 
 ```xml
 <dependency>
@@ -43,6 +43,8 @@ You can also create a Rhino project without using the Rhino artefact. In this ca
   <version>1.0.11</version>
 </dependency>
 ```
+
+**Rhino-hello-world** in the project's root, might be a good starting point to get started.
 
 ### Writing your first test
 
