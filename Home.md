@@ -3,7 +3,7 @@ Welcome to Rhino Load and Performance Testing Framework:
 
 
 * [Getting Started with Rhino](https://github.com/bagdemir/rhino/wiki/Getting-Started)
-* [Simulations](https://github.com/bagdemir/rhino/wiki/Simulations)
+* [Simulations and Scenarios](https://github.com/bagdemir/rhino/wiki/Simulations)
 * [Feeders](https://github.com/bagdemir/rhino/wiki/Feeders)
 * [Configuration of Tests](https://github.com/bagdemir/rhino/wiki/Configuration)
 * [Users in your Tests](https://github.com/bagdemir/rhino/wiki/Testing-with-Users)
