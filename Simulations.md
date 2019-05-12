@@ -54,14 +54,11 @@ The name of the simulation is important. In a performance testing project, it is
 you will have multiple simulations. Rhino does know which simulation is to be run, with the 
 simulation name, so they must be unique. 
 
-You can also add an initialisation step by providing a set-up method by annotating it with @Before which will be run before every single scenario. It is handy to have a @Before method to allocate some resources, that your scenario might depend upon. As @Before, Rhino also provides an @After annotation, to create clean-up method in which method the resources might be cleaned up. 
+You can also add an initialisation step by providing a set-up method which is annotated with @Before annotation that is run before every single scenario. It is handy to have a @Before method to allocate some resources, that your scenario might depend upon. As @Before, Rhino also provides an @After annotation, to create clean-up method in which method the resources might be cleaned up. 
 
 ## Recording metrics
 
-While simulation is running and so the scenarios, respectively, the metrics will be collected by 
-recorders. Each load generator scenario gets recorder instance passed, so the load metrics can be
- stored in the recorder. The following example scenario records the service response along with the 
- step name:
+While simulation is running the test metrics can be collected by recorders. Each load generator scenario gets a recorder instance passed as argument, so the metrics can be collected in the recorder. The following example scenario records the service response along with the step name:
  
 ```java
   @Scenario(name = "Health")
@@ -81,9 +78,10 @@ recorders. Each load generator scenario gets recorder instance passed, so the lo
         .get();
 
     recorder.record("Health API Call", response.getStatus());
-  }
-  
+  }  
 ```
+
+After the test run, the metrics collected will be used in reports. 
 
 As simulations might have multiple scenarios, a scenario might comprise multiple steps that are 
 run sequentially whereas multiple scenarios are run in parallel. After every load generative 
