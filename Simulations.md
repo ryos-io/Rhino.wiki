@@ -9,7 +9,7 @@ public class PerformanceTestingExample {
 ```
 
 The simulation above does nothing unless we add some scenarios to it. A scenario is a method 
-annotated with `@Scenario` annotation and contains the implementation of the load generation. A simulation 
+annotated with `@Scenario` annotation and contains the implementation of load generator. A simulation 
 might have multiple scenarios defined which are run during testing, independently and parallel:
 
 ```java
@@ -53,6 +53,8 @@ public class PerformanceTestingExample {
 The name of the simulation is important. In a performance testing project, it is very likely that 
 you will have multiple simulations. Rhino does know which simulation is to be run, with the 
 simulation name, so they must be unique. 
+
+You can also add an initialisation step by providing a set-up method by annotating it with @Before which will be run before every single scenario. It is handy to have a @Before method to allocate some resources, that your scenario might depend upon. As @Before, Rhino also provides an @After annotation, to create clean-up method in which method the resources might be cleaned up. 
 
 ## Recording metrics
 
