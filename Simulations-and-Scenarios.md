@@ -8,7 +8,7 @@ public class PerformanceTestingExample {
 }
 ```
 
-The simulation above does nothing unless we add some scenarios to it. A scenario is a method 
+The simulation above does nothing unless test developer add some scenarios to it. A scenario is a method 
 annotated with `@Scenario` annotation and contains the implementation of load generator. A simulation 
 might have multiple scenarios defined which are run during testing, independently and parallel:
 
