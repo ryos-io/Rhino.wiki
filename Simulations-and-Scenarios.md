@@ -1,5 +1,5 @@
-Simulations are test entities which will be executed and generate load according to the 
-implementation provided in the test classes against an instance under test, iut, e.g a web service. 
+Simulations are test entities which will be executed by test runners and generate load according to the 
+implementation or specification provided in the test classes against an instance under test, iut, e.g a web service. 
 So as to create a new simulation entity, create a plain Java object with `@Simulation` annotation: 
 
 ```java
