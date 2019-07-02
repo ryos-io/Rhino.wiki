@@ -15,7 +15,7 @@ While simulation is running the test metrics can be collected by measurement ins
   } 
 ```
 
-After the test run, the metrics collected will be used in reports and monitoring, if it is enabled. 
+After the test run, the metrics collected will be used in reports and monitoring, if latter is enabled. 
 
 As simulations might have multiple scenarios, a scenario might consist of multiple steps that are 
 run sequentially whereas multiple scenarios are run in parallel (This behavior will change in 1.2.0 and scenarios will be run sequentially). After every load generative 
