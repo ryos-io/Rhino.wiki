@@ -4,8 +4,8 @@ Welcome to Rhino Load and Performance Testing Framework:
 
 * [Getting Started with Rhino](https://github.com/bagdemir/rhino/wiki/Getting-Started)
 * [Simulations and Scenarios](https://github.com/bagdemir/Rhino/wiki/Simulations-and-Scenarios)
-* [Feeders](https://github.com/bagdemir/rhino/wiki/Feeders)
-* [Configuration of Tests](https://github.com/bagdemir/rhino/wiki/Configuration)
+* [Providers](https://github.com/bagdemir/rhino/wiki/Providers)
+* [Configuration](https://github.com/bagdemir/rhino/wiki/Configuration)
 * [Users in your Tests](https://github.com/bagdemir/rhino/wiki/Testing-with-Users)
 * Dockerizing the Tests
 * Reporting
