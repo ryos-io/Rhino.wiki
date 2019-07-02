@@ -9,6 +9,7 @@ Welcome to Rhino Load and Performance Testing Framework:
 * [Users in your Tests](https://github.com/bagdemir/rhino/wiki/Testing-with-Users)
 * Dockerizing the Tests
 * Reporting
+* [Measurements](https://github.com/bagdemir/Rhino/wiki/Measurements)
 
 ## Releases
 * [1.1.2.RELEASE](https://github.com/bagdemir/rhino/wiki/Getting-Started) - Major stable release. 
