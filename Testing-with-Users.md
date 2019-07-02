@@ -75,8 +75,7 @@ testuser_eu3@ryos.io;password123;openid;EU
 
 ### User Sessions
 
-A user session is a context shared by scenarios in a simulation. You can pass objects between 
-scenarios in user sessions:
+A user session is a context object shared by scenario instances within a simulation. The framework will then pass context between scenarios as sessions objects, so the scenario has access to the objects put into the context by a former scenario:
 
 ```java
 @Simulation(name = "Server-Status Simulation")
