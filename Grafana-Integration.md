@@ -8,6 +8,6 @@ To let the framework create dashboard, you need to add following configurations 
 ```
 grafana.enable=true
 grafana.endpoint=http://localhost:3000
-grafana.token="eyJrIjoiQ3NJbkhvMzBLeW1GZE5leXlUaEtQVzZGemhreEFueGkiLCJuIjoicmhpbm8iLCJpZCI6MX0="
+grafana.token="<token from Grafana>"
 
 ```
