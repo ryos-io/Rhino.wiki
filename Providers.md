@@ -14,7 +14,7 @@ public class PerformanceTestingExample {
 }
 ```
 
-In addition to standard providers, the developers may wish to add custom providers. In this case, the `@Provider` annotation expects a provider factory:
+In addition to standard providers, the developers may wish to add their custom providers. In this case, the `@Provider` annotation expects a provider class:
 
 ```java
 @Simulation(name = "Reactive Sleep Test")
