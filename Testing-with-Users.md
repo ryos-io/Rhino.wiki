@@ -68,25 +68,47 @@ A user session is a context shared by scenarios in a simulation. You can pass ob
 scenarios in user sessions:
 
 ```java
-@Simulation(name = "Example Simulation")
-public class PerformanceTestingExample {
+@Simulation(name = "Server-Status Simulation")
+@UserRepository(factory = OAuthUserRepositoryFactory.class)
+public class BlockingJerseyClientLoadTestSimulation {
 
-  @UserFeeder(max = 1, factory = OAuthUserRepositoryFactoryImpl.class)
-  private User user;
+  @UserProvider(region = "EU")
+  private OAuthUserProvider userProviderEU;
 
-  @SessionFeeder
-  private UserSession userSession;
+  @Provider(factory = UUIDProvider.class)
+  private String uuid;
 
-  @Scenario(name = "Hello World")
-  public void testHelloWorld(Recorder recorder) {
-    
-    userSession.add("myKey", "value");
+  @Prepare
+  public void prepare() {
+    System.out.println("Preparation in progress.");
   }
 
-  @Scenario(name = "Health Check")
-  public void testHealthCheck(Recorder recorder) {
-    
-    Optional<String> myObj = userSession.<String>get("myKey");
+  @Before
+  public void setUp(UserSession us) {
+    System.out.println("Before the test with user:" + us.getUser().getUsername());
+  }
+
+  @Scenario(name = "Health")
+  public void performHealth(Measurement measurement, UserSession userSession) {
+
+    var client = ClientBuilder.newClient();
+    final Response response = client
+        .target("http://localhost:8089/api/files")
+        .request()
+        .header("X-Request-Id", "Rhino-" + uuid)
+        .get();
+
+    measurement.measure("Health API Call", String.valueOf(response.getStatus()));
+  }
+
+  @CleanUp
+  public void cleanUp() {
+    System.out.println("Clean-up in progress.");
+  }
+
+  @After
+  public void after(UserSession us) {
+    System.out.println("Clean up the test with user:" + us.getUser().getUsername());
   }
 }
 
