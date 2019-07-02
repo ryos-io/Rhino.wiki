@@ -1,13 +1,13 @@
-The goal of this document is provide a comprehensive guide for load and performance test developers.
+The goal of this document is provide a comprehensive guide for test developers whose goal to write load and performance testing by using Rhino-core.
 
 ### Prerequisites
 
 
 Before you get started:
 
-* Rhino Java framework libraries are compiled with JDK 11. So, the dependencies attached to your project must be compatible with Java 11. 
+* Rhino Java framework libraries are compiled with JDK 11. So, the dependencies attached to your project must be compatible with JDK 11. 
 
-* Rhino projects can be packaged as Docker containers, so you will need Docker on your machine to test your tests if you want to run dockerized load tests, then you need Docker installed on your machine.
+* Rhino projects are built as Docker containers, so you will need Docker installed on your computer to test your tests if you want to run dockerized load tests.
 
 ### What is Rhino Performance Testing Framework
 
