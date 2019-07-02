@@ -11,32 +11,25 @@ process the requests.
 
 ### Testing with Users
 
-If you are testing web services, it is a common pattern that the APIs being tested require users to 
-trigger workflows provided by these services. In an enterprise services landscape, the most common 
-framework used for Authorization and Authentication is OAuth. Rhino load generator is capable to 
-login users and obtain user access token from the authorization server. The OAuth users are 
+If you are testing web services, the workflows are triggered by users or other client services, that are authorized to do so. In an enterprise services landscape, the most common framework to authorize clients, is OAuth 2.0. Rhino load testing framework is capable to manage load testing users, and make them logged in against an authorization server under the hood. The OAuth users are 
 stored in user repositories from which the framework asks for so many users as it is configured 
-in UserFeeder annotation with max attribute:
+in `@Simulation` annotation:
 
 ```java
-@Simulation(name = "Sample-Simulation")
+@Simulation(name = "Sample-Simulation", maxNumberOfUsers=10)
+@UserRepository(factory = OAuthUserRepositoryFactory.class)
 public class PerformanceTestingExample {
 
-  @UserFeeder(max = 10, factory = OAuthUserRepositoryFactoryImpl.class)
-  private OAuthUser user;
 }
 ```
 
-UserFeeder annotation defines a factory attribute, that you can provide with a factory for user 
-repositories. If it is omitted, then the default factory implementation, creates a new instance of 
-DefaultUserRepositoryImpl, that generates dummy users for test run:
+UserRepository annotation defines a factory attribute, that you can provide with a factory for user 
+repositories. If it is omitted, then the default factory implementation, that creates a new instance of 
+DefaultUserRepositoryImpl, generates dummy users for test run:
 
 ```java
 @Simulation(name = "Sample-Simulation")
 public class PerformanceTestingExample {
-
-  @UserFeeder(max = 10)
-  private User user;
 }
 ```
 
@@ -60,7 +53,7 @@ user;password;scope
 |  user | Username  |
 |  pass |  Password |
 |  scope | OAuth scope of the user.  |
-
+|  region | US  |
 
 ### User Sessions
 
