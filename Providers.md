@@ -1,6 +1,6 @@
 Providers are used to feed information into test entities at injection points. There are standard providers provided by the framework, like UUIDProvider and UserProvider, which can be used to feed user information into the tests.
 
-The data provided by providers are injected to class fields annotated with `@Provider` annotation:
+The provider instances are injected to class fields annotated with `@Provider` annotation:
 
 ```java
 @Simulation(name = "Server-Status Simulation")
