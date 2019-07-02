@@ -19,6 +19,7 @@ public class RhinoEntity {
 
   private static final String TARGET = "http://localhost:8089/api/status";
   private static final String X_REQUEST_ID = "X-Request-Id";
+  private static final String AUTHORIZATION = "Authorization";
 
   private final Client client = ClientBuilder.newClient();
 
@@ -43,6 +44,7 @@ public class RhinoEntity {
     var response = client
             .target(TARGET)
             .request()
+            .header(AUTHORIZATION, "Bearer " + simUser.getToken())
             .header(X_REQUEST_ID, "Rhino-" + uuid)
             .get();
 
