@@ -5,7 +5,7 @@ The goal of this document is provide a comprehensive guide for test developers w
 
 Before you get started:
 
-* Rhino Java framework libraries are compiled with JDK 11. So, the dependencies attached to your project must be compatible with JDK 11. 
+* Rhino framework is compiled with JDK 11. So, the dependencies attached to your project must be compatible with JDK 11. 
 
 * Rhino projects are built as Docker containers, so you will need Docker installed on your computer to test your tests if you want to run dockerized load tests.
 
@@ -13,7 +13,7 @@ Before you get started:
 
 Rhino Load and Performance Testing Framework is a sub-project of the Rhino umbrella project, that 
 enables developers to write load and performance tests in JUnit fashion. With annotation 
-based development model the load and performance test developers can provide load testing framework with metadata required for the Rhino tests and configure load and performance tests with Rhino annotations afforded by the framework. 
+based development model the load test developers can provide the framework with metadata required for running tests.
 
 
 ### Creating your first project
