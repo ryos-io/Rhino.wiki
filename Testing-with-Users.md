@@ -48,7 +48,7 @@ prod):
 stage.auth.userSource=classpath:///test_users.csv
 ```
 
-The classpath user source contains a list of users with username, password and OAuth scope:
+The classpath user source contains a list of users with username, password and scope:
 
 ```
 user;password;scope;region
@@ -58,7 +58,7 @@ user;password;scope;region
 |---|---|
 |  user | Username  |
 |  pass |  Password |
-|  scope | OAuth scope of the user.  |
+|  scope | Scope of the user.  |
 |  region | US  |
 
 an example of user's csv file:
