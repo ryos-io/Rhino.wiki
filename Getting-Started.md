@@ -25,7 +25,7 @@ developers to create new Rhino performance testing projects from the scratch:
 $ mvn archetype:generate \
   -DarchetypeGroupId=io.ryos.rhino \
   -DarchetypeArtifactId=rhino-archetype \
-  -DarchetypeVersion=${most.recent.release} \
+  -DarchetypeVersion=1.1.2.RELEASE \
   -DgroupId=com.acme \
   -DartifactId=my-foo-load-tests
 ```
@@ -40,7 +40,7 @@ You may choose to create a Rhino project without using the Rhino archetype. In t
 <dependency>
   <groupId>io.ryos.rhino</groupId>
   <artifactId>rhino-core</artifactId>
-  <version>${most.recent.release}</version>
+  <version>1.1.2.RELEASE</version>
 </dependency>
 ```
 
@@ -52,14 +52,16 @@ Rhino projects do consist of a main-method to run simulations and simulation
 entities which are annotated with Rhino annotations. An example application might look as follows: 
 
 ```java
-class Application {
-  private static final String CLASSPATH_RHINO_PROPERTIES = "classpath:///rhino.properties";
-  private static final String SIMULATION = "Example Simulation";
+import io.ryos.rhino.sdk.Simulation;
 
-  public static void main() {
-        var simulation = new SimulationSpecImpl(CLASSPATH_RHINO_PROPERTIES, SIMULATION);
-        simulation.start();
-  }
+public class Rhino {
+
+    private static final String PROPS = "classpath:///rhino.properties";
+    private static final String SIM_NAME = "Server-Status Simulation";
+
+    public static void main(String ... args) {
+        Simulation.create(PROPS, SIM_NAME).start();
+    }
 }
 ```
 
@@ -68,25 +70,29 @@ class Application {
 The name of the simulation must match the name, set in Simulation annotation:
 
 ```java
-@Simulation(name = "Example Simulation")
-@Logging(file = "/var/log/sim.out", formatter = GatlingLogFormatter.class)
-public class PerformanceTestingExample {
+@Simulation(name = "Server-Status Simulation")
+@UserRepository(factory = OAuthUserRepositoryFactory.class)
+public class RhinoEntity {
 
-  @UserFeeder(max = 1, factory = OAuthUserRepositoryFactoryImpl.class)
-  private User user;
+  private static final String TARGET = "http://localhost:8089/api/status";
+  private static final String X_REQUEST_ID = "X-Request-Id";
 
-  @SessionFeeder
-  private UserSession userSession;
-
-  @Feeder(factory = UUIDFeeder.class)
+  @Provider(factory = UUIDProvider.class)
   private String uuid;
 
-  @Scenario(name = "Hello World")
-  public void testHelloWorld(Recorder recorder) {
-    System.out.println(user.getUsername() + ", hello world! with UUID: " + uuid);
+  @Scenario(name = "Health")
+  public void performHealth(Measurement measurement) {
+
+    var client = ClientBuilder.newClient();
+    var response = client
+            .target(TARGET)
+            .request()
+            .header(X_REQUEST_ID, "Rhino-" + uuid)
+            .get();
+
+    measurement.measure("Health API Call", String.valueOf(response.getStatus()));
   }
 }
-
 ```
 
 Once the your simulation entity is created, you can run the simulation in the main() - method:
