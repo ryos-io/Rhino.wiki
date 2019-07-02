@@ -1,4 +1,4 @@
-While simulation is running the test metrics can be collected by measurement instances. The metrics include the status of the execution, which is a string representation, and an optional message. Measurement instance will also store the time elapsed by the time method measure() on it. Each load generator scenario gets a Measurement instance passed as argument, so the metrics can be collected in the Measurement. The following example scenario measures the service response along with the step name:
+While simulation is running the test metrics can be collected by measurement instances. The metrics include the name of the measurement point, it is used in reporting and monitoring and the status of the execution, which is a string representation. Measurement instance will then store the time elapsed. Each load generator scenario gets a Measurement instance passed as an argument, so the metrics can be collected in the Measurement instances. The following example scenario measures the service response along with the step name:
  
 ```java
   @Scenario(name = "Health")
