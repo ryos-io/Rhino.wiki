@@ -4,7 +4,7 @@ authorization server to obtain a user token. In this case, the access token can 
 Bearer token in Authorization header in load tests scenarios.
 
 You can run load and performance tests without users though. In this case, you just need to omit 
-the feeder injection of `@UserFeeder` annotation. Testing without users is handy if you want to 
+`@UserRepostory` annotation. Testing without users is handy if you want to 
 generate loads for API endpoints like healthcheck which does not require any authentication. 
 However, the web services which take on the role as resource server require authenticated users to 
 process the requests.
