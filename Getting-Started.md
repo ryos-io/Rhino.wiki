@@ -30,11 +30,11 @@ $ mvn archetype:generate \
   -DartifactId=my-foo-load-tests
 ```
 
-For the groupId, you need to set Maven groupId specific to your project e.g com.yourcompany.testing and the 
-artifactId is some artifact id e.g `my-test-project`. 
-After entering the mvn command above, a Maven project will be created which can be imported into IDE. 
+For the groupId, you need to set your project's groupId, that is specific to your project and organization e.g `com.yourcompany.testing` and the 
+artifactId is some artifact id used to identify your project e.g `my-test-project`. 
+After entering the mvn command above, the project will be created by Maven which can be imported into IDE. 
 
-You may choose to create a Rhino project without using the Rhino archetype. In this case, add the Rhino core dependency into your Maven project:
+You may choose to create a Rhino project without using the Rhino archetype. In this case, you can add the Rhino core dependency into your Maven project:
 
 ```xml
 <dependency>
