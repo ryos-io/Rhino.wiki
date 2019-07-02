@@ -13,6 +13,8 @@ generate loads for API endpoints like healthcheck which does not require any aut
 However, the web services which take on the role as resource server require authenticated users to 
 process the requests.
 
+Every simulation is run by some user regardless of having a user repository. If the developer does not need users, the framework generates synthetic ones to be able to run the load test. 
+
 ### Testing with Users
 
 If you are testing web services, the workflows are triggered by users or other client services, that are authorized to do so. In an enterprise services landscape, the most common framework to authorize clients, is OAuth 2.0. Rhino load testing framework is capable to manage load testing users, and make them logged in against an authorization server under the hood. The OAuth users are 
