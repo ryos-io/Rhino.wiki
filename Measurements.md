@@ -3,8 +3,6 @@ While simulation is running the test metrics can be collected by measurement ins
 ```java
   @Scenario(name = "Health")
   public void performHealth(Measurement measurement) {
-
-    var client = ClientBuilder.newClient();
     var response = client
             .target(TARGET)
             .request()
@@ -25,8 +23,6 @@ will be broken down in multiple charts on dashboards:
 ```java
   @Scenario(name = "Health")
   public void performHealth(Measurement measurement) {
-
-    var client = ClientBuilder.newClient();
     var response = client
             .target(TARGET_HEALTH)
             .request()
@@ -35,7 +31,6 @@ will be broken down in multiple charts on dashboards:
 
     measurement.measure("Health API Call", String.valueOf(response.getStatus()));
 
-    var client = ClientBuilder.newClient();
     var response = client
             .target(TARGET_VERSION)
             .request()
