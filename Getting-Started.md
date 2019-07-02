@@ -65,7 +65,8 @@ public class Rhino {
 }
 ```
 
-`SimulationSpecImpl` is a configurable load testing controller instance which expects a configuration file in the classpath ( classpath:// prefix is important) and the name of the simulation to be run. Please note that, currently only classpath configuration files are supported. 
+`Simulation` is a configurable load testing controller instance which expects a configuration file in the classpath ( therefore `classpath://` prefix is important) and the name of the simulation to be run. You can also put the properties file outside of the classpath in the file system: "file///home/user/rhino.properties"
+
 
 The name of the simulation must match the name, set in Simulation annotation:
 
@@ -95,11 +96,7 @@ public class RhinoEntity {
 }
 ```
 
-Once the your simulation entity is created, you can run the simulation in the main() - method:
-
-```
-simulation.start();
-```
+Once the your simulation entity is created, you can run the simulation by running the main() - method.
 
 The configuration properties file does contain test application properties like in which package 
 to look up the Simulation entities and further configuration options described in [Configuration](https://github.com/bagdemir/rhino/wiki/Configuration) 
