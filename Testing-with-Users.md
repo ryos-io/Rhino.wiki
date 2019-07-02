@@ -75,7 +75,7 @@ testuser_eu3@ryos.io;password123;openid;EU
 
 ```
 
-### User Sessions
+### Accessing users in tests
 
 A user session is a context object shared by scenario instances within a simulation. The framework will then pass context between scenarios as sessions objects, so the scenario has access to the objects put into the context by a former scenario:
 
@@ -126,6 +126,14 @@ public class BlockingJerseyClientLoadTestSimulation {
 
 ```
 
+Except the users provided by the framework as method arguments in scenario methods, in multi-user tests scenarios you might want to have additional users. In this case, use can use the @UserProvider annotation and user provider injection: 
+
+```java
+  @UserProvider(region = "EU")
+  private OAuthUserProvider userProviderEU;
+```
+
+The user provider accepts a region filter by its attribute in annotation. It provides then only the users from that region. Please note that, if there is no user exists from the region in user source, the provider's take() method will then return null.
 
 ### Please note that:
 
