@@ -11,4 +11,5 @@ Welcome to Rhino Load and Performance Testing Framework:
 * Reporting
 
 ## Releases
-* [1.0.12](https://github.com/bagdemir/rhino/wiki/Getting-Started) - Major stable release. 
+* [1.1.2.RELEASE](https://github.com/bagdemir/rhino/wiki/Getting-Started) - Major stable release. 
+* 1.0.12 F/OSS Transfer Release
