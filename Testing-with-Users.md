@@ -1,7 +1,11 @@
-Each Rhino Simulation will be run by a single user, that is supposed to consume the API, which might be logged in beforehand. Rhino 
-provides developers with OAuthUserRepository implementation out-of-box to log in users against an 
-authorization server to obtain a user token. In this case, the access token can be send as 
-Bearer token in Authorization header in load tests scenarios.
+Each Rhino Simulation will be run by a single user which is the consumer of the API. The test users might be subject to authorization to perform operations provided by the web service, therefore the framework does 
+provide developers with `OAuthUserRepository` implementation to log in users against an 
+authorization server. In this case, the access token can be send as 
+Bearer token in Authorization header in load tests scenarios. To enable users for your simulation, simulation entities must have `@UserRepostory` annotation and declare a factory for repository implementations:
+
+```java
+@UserRepository(factory = OAuthUserRepositoryFactory.class)
+```
 
 You can run load and performance tests without users though. In this case, you just need to omit 
 `@UserRepostory` annotation. Testing without users is handy if you want to 
