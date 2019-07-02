@@ -27,7 +27,7 @@ public class RhinoEntity {
   private String uuid;
 
   @Before
-  public void setUp(UserSession us) {
+  public void setUp(UserSession userSession) {
     var simUser = (OAuthUser) userSession.getUser();
     var response = client
             .target(TARGET)
