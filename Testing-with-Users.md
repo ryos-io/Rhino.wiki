@@ -15,7 +15,7 @@ process the requests.
 
 Every simulation is run by some user regardless of having a user repository. If the developer does not need users, the framework generates synthetic ones to be able to run the load test. 
 
-### Testing with Users
+### Users in Simulations
 
 If you are testing web services, the workflows are triggered by users or other client services, that are authorized to do so. In an enterprise services landscape, the most common framework to authorize clients, is OAuth 2.0. Rhino load testing framework is capable to manage load testing users, and make them logged in against an authorization server under the hood. The OAuth users are 
 stored in user repositories from which the framework asks for so many users as it is configured 
