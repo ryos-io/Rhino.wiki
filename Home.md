@@ -1,6 +1,4 @@
-
-Welcome to Rhino Load and Performance Testing Framework:
-
+Rhino Load and Performance Testing Framework is a sub-project of the Rhino umbrella project and an SDK which enables developers to write load and performance tests in JUnit style. With annotation based development model, the load test developers can provide the framework with metadata required for running tests. The Rhino is developed under Apache 2.0.
 
 * [Getting Started with Rhino](https://github.com/bagdemir/rhino/wiki/Getting-Started)
 * [Simulations and Scenarios](https://github.com/bagdemir/Rhino/wiki/Simulations-and-Scenarios)
