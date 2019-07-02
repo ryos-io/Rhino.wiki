@@ -42,5 +42,5 @@ public class UUIDProvider implements Provider<String> {
 
 ```
 
-In the `com.adobe.rhino.sdk.feeders` package, you will find some useful feeder implementations e.g UUIDFeeder, that you can use in your projects. 
+In the `com.adobe.rhino.sdk.providers` package, you will find some useful feeder implementations e.g UUIDFeeder, that you can use in your projects. 
 
