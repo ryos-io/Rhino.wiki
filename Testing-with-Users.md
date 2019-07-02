@@ -45,7 +45,7 @@ stage.auth.userSource=classpath:///test_users.csv
 The classpath user source contains a list of users with username, password and OAuth scope:
 
 ```
-user;password;scope
+user;password;scope;region
 ```
 
 | Variable  | Description  |
@@ -54,6 +54,20 @@ user;password;scope
 |  pass |  Password |
 |  scope | OAuth scope of the user.  |
 |  region | US  |
+
+an example of user's csv file:
+```
+testuser_us1@ryos.io;password123;openid;US
+testuser_us2@ryos.io;password123;openid;US
+testuser_us3@ryos.io;password123;openid;US
+testuser_us4@ryos.io;password123;openid;US
+testuser_us5@ryos.io;password123;openid;US
+testuser_us6@ryos.io;password123;openid;US
+testuser_eu1@ryos.io;password123;openid;EU
+testuser_eu2@ryos.io;password123;openid;EU
+testuser_eu3@ryos.io;password123;openid;EU
+
+```
 
 ### User Sessions
 
