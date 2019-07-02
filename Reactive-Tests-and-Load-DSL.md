@@ -25,8 +25,10 @@ public class ReactiveBasicHttpGetSimulation {
             .header(X_API_KEY, SimulationConfig.getApiKey())
             .auth()
             .endpoint(DISCOVERY_ENDPOINT)
-            .get())
+            .get()
+            .saveTo("result"))
         .run(some("Output").as((u,m) -> {
+          u.<Response>get("result").ifPresent(r -> System.out.println(r.getStatusCode()));
           return u;
         }));
   }
