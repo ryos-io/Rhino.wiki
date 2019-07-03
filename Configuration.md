@@ -2,7 +2,6 @@ The Rhino projects require `rhino.properties` test configuration file which cont
 
 ```properties
 packageToScan=io.ryos.rhino.sdk
-testName=HelloWorld
 
 stage.auth.endpoint=https://auth-endpoint/token
 stage.auth.clientId=YourClientId
