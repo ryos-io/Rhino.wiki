@@ -1,4 +1,4 @@
-The Rhino projects require test configuration file which contain test properties like, test name, endpoint configurations, etc. and the configuration file _rhino.properties_ must be located in your classpath.
+The Rhino projects require `rhino.properties` test configuration file which contain configuration properties like, test name, endpoint configurations, package to scan, etc. and the configuration file _rhino.properties_ must be located in your classpath.
 
 ```properties
 packageToScan=io.ryos.rhino.sdk
@@ -27,7 +27,7 @@ Please keep in mind that "auth.*" properties are bound to environments. So, they
 
 |  Property | Description |
 |---|---|
-| **packageToScan** | Package name where annotated simulations is to be located. Wildcards not supported.  |
+| **packageToScan** | Package name where annotated simulation entities are to be located. Wildcards not supported. The simulation scan is not recursive.  |
 
 
 ### OAuth Configuration
