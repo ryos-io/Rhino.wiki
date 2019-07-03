@@ -34,7 +34,7 @@ Please keep in mind that "auth.*" properties are bound to environments. So, they
 
 |  Property | Description |
 |---|---|
-| **{env}.users.source** | file, vault |
+| **{env}.users.source** | file or vault. Vault support is in Beta. |
 | **{env}.auth.endpoint**  | Authorization server endpoint |
 | **{env}.auth.clientId** |  Client id for user login |
 | **{env}.auth.clientSecret** | Client secret for user login  |
