@@ -52,6 +52,15 @@ Please keep in mind that "auth.*" properties are bound to environments. So, they
 | **db.influx.username** | DB username |
 | **db.influx.password** |  DB Password |
 
+## Grafana Configuration
+
+|  Property | Description |
+|---|---|
+| **grafana.enable** |  true or false |
+| **grafana.endpoint** | Grafana endpoint, e.g http://localhost:3000  |
+| **grafana.token** | Grafana access token |
+
+
 ## Accessing Configurations
 
-The configurations can be access through SimulationConfig instance in runtime which provides static getter methods. 
+The configurations can be access through SimulationConfig instance in Simulation instances which provides static getter methods. 
