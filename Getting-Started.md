@@ -1,4 +1,4 @@
-The goal of this document is provide a comprehensive guide for test developers whose goal to write load and performance testing by using Rhino-core.
+The goal of this document is provide a comprehensive guide for test developers whose goal to write load and performance testing by using Rhino testing framework.
 
 ### Prerequisites
 
