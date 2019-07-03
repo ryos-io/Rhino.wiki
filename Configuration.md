@@ -30,7 +30,7 @@ Please keep in mind that "auth.*" properties are bound to environments. So, they
 | **packageToScan** | Package name where annotated simulations is to be located. Wildcards not supported.  |
 
 
-## OAuth Configuration
+### OAuth Configuration
 
 |  Property | Description |
 |---|---|
@@ -43,7 +43,7 @@ Please keep in mind that "auth.*" properties are bound to environments. So, they
 | **{env}.auth.userSource** |  Path to user source. Core SDK currently supports only classpath CSV files e.g classpath:///test_users.csv  |
 
 
-## Influx DB Configuration
+### Influx DB Configuration
 
 |  Property | Description |
 |---|---|
@@ -52,7 +52,7 @@ Please keep in mind that "auth.*" properties are bound to environments. So, they
 | **db.influx.username** | DB username |
 | **db.influx.password** |  DB Password |
 
-## Grafana Configuration
+### Grafana Configuration
 
 |  Property | Description |
 |---|---|
@@ -61,6 +61,6 @@ Please keep in mind that "auth.*" properties are bound to environments. So, they
 | **grafana.token** | Grafana access token |
 
 
-## Accessing Configurations
+### Accessing Configurations
 
 The configurations can be access through SimulationConfig instance in Simulation instances which provides static getter methods. 
