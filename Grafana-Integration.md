@@ -6,8 +6,15 @@ Rhino can be configured to set up your Grafana dashboards before the tests are e
 To let the framework create dashboard, you need to add following configurations into rhino.properties:
 
 ```
-grafana.enable=true
 grafana.endpoint=http://localhost:3000
-grafana.token="<token from Grafana>"
+grafana.token="<token obtained from Grafana>"
+```
 
+To enable Grafana integration, `@Grafana` annotation is to be added to your simulation entity:
+
+```java
+@Simulation(name = "Reactive Test", durationInMins = 5)
+@Grafana
+public class RhinoEntity {
+}
 ```
