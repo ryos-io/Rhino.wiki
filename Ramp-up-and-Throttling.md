@@ -11,3 +11,16 @@ Ramp up requires three attributes, start RPS, that is the request-per-second at 
 public class RhinoEntity {
 }
 ```
+
+and the throttling is similar to ramp-up setup: 
+
+```java
+@Simulation(name = "Reactive Test", durationInMins = 5)
+@Runner(clazz = ReactiveHttpSimulationRunner.class)
+@UserRepository(factory = OAuthUserRepositoryFactory.class)
+@Throttle(numberOfRequests = 1000, durationInMins = 1)
+public class RhinoEntity {
+}
+```
+
+at this time, the number of request, that the framework is to make, is limited by numberOfRequests value till the durationInMins expires.
