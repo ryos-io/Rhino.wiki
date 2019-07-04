@@ -55,10 +55,15 @@ Please keep in mind that "auth.*" properties are bound to environments. So, they
 
 |  Property | Description |
 |---|---|
-| **grafana.enable** |  true or false |
 | **grafana.endpoint** | Grafana endpoint, e.g http://localhost:3000  |
 | **grafana.token** | Grafana access token |
 
+### Controlling Resource Utilization 
+
+|  Property | Description |
+|---|---|
+| **reactive.maxConnections** | Number of connections the HTTP client can handle in reactive mode |
+| **runner.parallelisim** | Number of threads in non-reactive mode that a client is allowed to spawn. |
 
 ### Accessing Configurations
 
