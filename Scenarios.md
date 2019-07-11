@@ -1,0 +1,1 @@
+Scenarios are the methods which contain the load testing implementation. 
