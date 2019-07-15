@@ -135,10 +135,10 @@ Except the users provided by the framework as method arguments in scenario metho
 
 The user provider accepts a region filter by its attribute in annotation. It provides then only the users from that region. Please note that, if there is no user exists from the region in user source, the provider's take() method will then return null.
 
-### Please note that:
+> **_WARNING:_** Do not use a header line in your CSV file
 
-* Do not use a header line in your CSV file.
-* The file should contain the number of users required by the load test. The number of test users is to be set in **@UserFeeder** annotation in your simulations. 
+
+The file should contain the number of users required by the load test, that is set in `@UserFeeder` annotation in your simulations. 
 
 The default user provider searches for CSV file in your project's classpath. You still need to configure the path in rhino.properties:
 
