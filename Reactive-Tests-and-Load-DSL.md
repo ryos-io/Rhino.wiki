@@ -46,7 +46,7 @@ public class ReactiveBasicHttpGetSimulation {
 
 ```
 
-Each DSL begins with Start.dsl() followed by runners. Runners are methods to run the spec instances defined in them. Runners can be chained together, they will then run by the same thread sequentially.
+Each DSL begins with `Start.dsl()` followed by runners. Runners are methods to run the spec instances defined in them. Runners can be chained together, they will then run by the same thread sequentially.
 
 ```
 Start.dsl()
