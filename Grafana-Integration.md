@@ -1,5 +1,5 @@
 
-### Grafana Integration is in Beta
+> **_NOTE:_** Grafana Integration is still in Beta
 
 Rhino can be configured to set up your Grafana dashboards before the tests are executed to visualise the metrics stored in Influx DB. It uses the simulation's execution id that is to be unique for every execution with which the framework also create an Influx DB measurement, otherwise the metrics will be written into an existing measurement table. 
 
