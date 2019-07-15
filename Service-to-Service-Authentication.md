@@ -9,3 +9,5 @@ dev.oauth.service.clientCode=eyJ4NXUiO123345
 dev.oauth.bearer=service
 dev.oauth.headerName=X-User-Token
 ```
+
+The first line enables the S2S authentication. The service will be authenticated with clientId, clientSecret, grantType and the clientCode against authorisation server. 
