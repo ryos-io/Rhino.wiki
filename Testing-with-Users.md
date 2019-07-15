@@ -90,16 +90,6 @@ public class BlockingJerseyClientLoadTestSimulation {
   @Provider(factory = UUIDProvider.class)
   private String uuid;
 
-  @Prepare
-  public void prepare() {
-    System.out.println("Preparation in progress.");
-  }
-
-  @Before
-  public void setUp(UserSession us) {
-    System.out.println("Before the test with user:" + us.getUser().getUsername());
-  }
-
   @Scenario(name = "Health")
   public void performHealth(Measurement measurement, UserSession userSession) {
 
@@ -111,16 +101,6 @@ public class BlockingJerseyClientLoadTestSimulation {
         .get();
 
     measurement.measure("Health API Call", String.valueOf(response.getStatus()));
-  }
-
-  @CleanUp
-  public void cleanUp() {
-    System.out.println("Clean-up in progress.");
-  }
-
-  @After
-  public void after(UserSession us) {
-    System.out.println("Clean up the test with user:" + us.getUser().getUsername());
   }
 }
 
