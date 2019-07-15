@@ -12,9 +12,8 @@ dev.oauth.headerName=X-User-Token
 
 The first line enables the S2S authentication. The service will be authenticated with clientId, clientSecret, grantType and the clientCode against authorisation server. As of 1.6.0, the only accepted grant type value is the `authorization_code`. The service token will be sent as bearer while the user token is sent in `X-User-Token`.
 
-`dev.oauth.bearer` can take either `service` or `user` pre-defined values. The `service` is for service token, and the `user` for user token.
+`dev.oauth.bearer` can take either `service` or `user` pre-defined values. The `service` string literal stands for service token as the `user` is for user token. To enable service-to-service authentication together with user token, use auth() directive on DSL:
 
-To enable service-to-service authentication together with user token, use auth() directive on DSL:
 ```java
 Start.dsl()
      .run(http("API Request")
@@ -25,3 +24,5 @@ Start.dsl()
         .get()
         .saveTo("result"))
 ```
+
+Please note that, the service tokens cannot be sent unattended. They must be accompanied by user tokens in requests. 
