@@ -1,3 +1,5 @@
+> **_NOTE:_** The feature is from 1.6.0.
+
 In web services environment, it is a common practice that the client services send the service token along with the user tokens to APIs being tested. In this case, one of the tokens is used in `Authorization` header as `Bearer` token whereas the other one is sent in a custom header to backend, e.g `X-Service-Token`. So, the client service might choose to send the user token in `Authorization` header and the service token in a custom header, or vice versa. The test developer can set the type of the bearer with the property: `dev.oauth.bearer` whereas the `dev.oauth.headerName` defines the name of the non-bearer token. The following example demonstrates the service token being as bearer, whereas the `X-User-Token` is being used for the user token:
 
 ```
