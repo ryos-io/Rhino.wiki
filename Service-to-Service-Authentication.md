@@ -14,7 +14,7 @@ dev.oauth.headerName=X-User-Token
 
 The first line enables the S2S authentication. The service will be authenticated with clientId, clientSecret, grantType and the clientCode against authorisation server. As of 1.6.0, the only accepted grant type value is the `authorization_code`. The service token will be sent as bearer while the user token is sent in `X-User-Token`.
 
-> **INFO:_** As of 1.6.0, the only accepted grant type value for S2S authentication is the `authorization_code`
+> **_WARNING:_** As of 1.6.0, the only accepted grant type value for S2S authentication is the `authorization_code`
 
 `dev.oauth.bearer` can take either `service` or `user` pre-defined values. The `service` string literal stands for service token as the `user` is for user token. To enable service-to-service authentication together with user token, use auth() directive on DSL:
 
