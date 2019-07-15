@@ -11,3 +11,5 @@ dev.oauth.headerName=X-User-Token
 ```
 
 The first line enables the S2S authentication. The service will be authenticated with clientId, clientSecret, grantType and the clientCode against authorisation server. As of 1.6.0, the only accepted grant type is the `authorization_code`. The service token will be sent as bearer while the user token is sent in `X-User-Token`.
+
+`dev.oauth.bearer` can take either "service" or "user" as value.
