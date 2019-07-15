@@ -16,12 +16,12 @@ The first line enables the S2S authentication. The service will be authenticated
 
 To enable S2S authentication together with user token, use auth() directive on DSL:
 ```java
-   Start.dsl()
-        .run(http("API Request")
-            .header(session -> from(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
-            .header(X_API_KEY, SimulationConfig.getApiKey())
-            .auth()
-            .endpoint(FILES_ENDPOINT)
-            .get()
-            .saveTo("result"))
+Start.dsl()
+     .run(http("API Request")
+        .header(session -> from(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
+        .header(X_API_KEY, SimulationConfig.getApiKey())
+        .auth()
+        .endpoint(FILES_ENDPOINT)
+        .get()
+        .saveTo("result"))
 ```
