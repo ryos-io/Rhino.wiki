@@ -5,9 +5,9 @@ In web services environment, it is a common practice that the client services se
 ```
 dev.oauth.service.authentication=true
 dev.oauth.service.clientId=TestService
-dev.oauth.service.clientSecret=123-
+dev.oauth.service.clientSecret=123-secret
 dev.oauth.service.grantType=authorization_code
-dev.oauth.service.clientCode=eyJ4NXUiO123345
+dev.oauth.service.clientCode=eyJ4NXUiO12345=
 dev.oauth.bearer=service
 dev.oauth.headerName=X-User-Token
 ```
