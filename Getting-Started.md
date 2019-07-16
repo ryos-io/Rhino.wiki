@@ -44,7 +44,7 @@ You may choose to create a Rhino project without using the Rhino archetype. In t
 </dependency>
 ```
 
-**Rhino-hello-world** in the project's root, might be a good starting point to get started.
+**Rhino-hello-world**  located in the project's root, might be a good starting point if you want to play around. 
 
 ### Writing your first test
 
