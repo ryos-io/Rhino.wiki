@@ -7,7 +7,7 @@ Before you get started:
 
 * Rhino framework is compiled with JDK 11. So, the dependencies attached to your project must be compatible with JDK 11. 
 
-* Rhino projects are built as Docker containers, so you will need Docker installed on your computer to test your tests if you want to run dockerized load tests.
+* Rhino projects are built as Docker containers, so you will need Docker installed on your computer to be able to test your simulations.
 
 ### What is Rhino Performance Testing Framework ?
 
