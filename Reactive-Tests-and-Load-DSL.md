@@ -19,7 +19,7 @@ public class ReactiveBasicHttpGetSimulation {
 
   @Dsl(name = "Discovery")
   public LoadDsl singleTestDsl() {
-    return Start.spec()
+    return Start.dsl()
         .run(http("Discovery")
             .header(c -> from(X_REQUEST_ID, "Rhino-" + userProvider.take()))
             .header(X_API_KEY, SimulationConfig.getApiKey())
@@ -27,9 +27,9 @@ public class ReactiveBasicHttpGetSimulation {
             .endpoint(DISCOVERY_ENDPOINT)
             .get()
             .saveTo("result"))
-        .run(some("Output").as((u,m) -> {
-          u.<Response>get("result").ifPresent(r -> System.out.println(r.getStatusCode()));
-          return u;
+        .run(some("Output").as((userSession, measurement) -> {
+          userSession.<Response>get("result").ifPresent(r -> System.out.println(r.getStatusCode()));
+          return userSession;
         }));
   }
 
