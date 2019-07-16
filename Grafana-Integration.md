@@ -1,5 +1,5 @@
 
-> **_NOTE:_** Grafana Integration is still in Beta
+> **_NOTE:_** Grafana Integration is available from 1.5.0
 
 Before you configure the framework to integrate with Grafana, the Influx DB cluster must be configured as data source in Grafana, so that Grafana is able to visualise metrics from the Influx DB. On Grafana, follow the path `Configuration -> Data Source` the set up Influx DB as Data Source.
 
