@@ -29,4 +29,4 @@ Start.dsl()
         .saveTo("result"))
 ```
 
-Please note that, the service tokens cannot be sent unattended. They must be accompanied by user tokens in requests. 
+Please note that, the service tokens cannot be sent unattended. They must be accompanied by user tokens in requests. How to deal with test users in simulations, you can refer to [Test Users](https://github.com/ryos-io/Rhino/wiki/Testing-with-Users).
