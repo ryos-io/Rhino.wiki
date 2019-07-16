@@ -1,4 +1,4 @@
-The Rhino projects require `rhino.properties` test configuration file which contain configuration properties like, test name, endpoint configurations, package to scan, etc. and the configuration file _rhino.properties_ must be located in your classpath.
+The Rhino projects require `rhino.properties` test configuration file which contain configuration properties like endpoint configurations, package to scan, etc. and the configuration file _rhino.properties_ must be located in your classpath.
 
 ```properties
 packageToScan=io.ryos.rhino.sdk
