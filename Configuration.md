@@ -3,13 +3,7 @@ The Rhino projects require `rhino.properties` test configuration file which cont
 ```properties
 packageToScan=io.ryos.rhino.sdk
 
-stage.auth.endpoint=https://auth-endpoint/token
-stage.auth.clientId=YourClientId
-stage.auth.clientSecret=123-abc
-stage.auth.apiKey=YourAPIKey
-stage.auth.grantType=password
-stage.auth.userSource=classpath:///test_users.csv
-
+# User Authentication
 dev.auth.endpoint=https://auth-endpoint/token
 dev.auth.clientId=YourClientId
 dev.auth.clientSecret=123-abc
@@ -17,10 +11,25 @@ dev.auth.apiKey=YourAPIKey
 dev.auth.grantType=password
 dev.auth.userSource=classpath:///test_users.csv
 
+# Service Authentication
+dev.oauth.service.authentication=true
+dev.oauth.service.clientId=TestService
+dev.oauth.service.clientSecret=123-secret
+dev.oauth.service.grantType=authorization_code
+dev.oauth.service.clientCode=eyJ4NXUiO12345=
+dev.oauth.bearer=service
+dev.oauth.headerName=X-User-Token
+
+# Influx DB Integration
 db.influx.url=http://localhost:8086
 db.influx.dbName=rhino
 db.influx.username=
 db.influx.password=
+
+# Grafana Integration
+grafana.endpoint=http://localhost:3000
+grafana.token="<token with write access obtained from Grafana under Configuration -> API Keys >"
+
 ```
 Please keep in mind that "auth.*" properties are bound to environments. So, they must be prefixed by environment labels: **dev**, **stage** or **prod** are valid values.
 
@@ -41,6 +50,7 @@ Please keep in mind that "auth.*" properties are bound to environments. So, they
 | **{env}.auth.grantType** | Grant type |
 | **{env}.auth.userSource** |  Path to user source. Core SDK currently supports only classpath CSV files e.g classpath:///test_users.csv  |
 
+For service-to-service authentication please refer to [S2S Authentication](https://github.com/ryos-io/Rhino/wiki/Service-to-Service-Authentication) section.
 
 ### Influx DB Configuration
 
