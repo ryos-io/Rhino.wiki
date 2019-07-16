@@ -26,5 +26,5 @@ public class RhinoEntity {
 Once the test is started, the dashboard with the id, `$SIM_ID` will get created by framework:
 
 <p align="center">
-  <img src="https://github.com/bagdemir/rhino/blob/master/rhino_grafana.png"  width="640"/>
+  <img src="https://github.com/bagdemir/rhino/blob/master/rhino_grafana.png"  width="712"/>
 </p>
