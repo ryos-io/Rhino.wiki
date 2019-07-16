@@ -7,7 +7,7 @@ public class BlockingLoadTestWithoutUserSimulation {
 }
 ```
 
-To configure the Influx DB integration:
+To configure the Influx DB integration in properties file:
 ```
 db.influx.url=http://localhost:8086
 db.influx.dbName=rhino
