@@ -4,7 +4,7 @@ Rhino Load and Performance Testing Framework is Rhino's one of the sub-project a
 * [Simulations and Scenarios](https://github.com/bagdemir/Rhino/wiki/Simulations-and-Scenarios)
 * [Providers](https://github.com/bagdemir/rhino/wiki/Providers)
 * [Configuration](https://github.com/bagdemir/rhino/wiki/Configuration)
-* [Users in your Tests](https://github.com/bagdemir/rhino/wiki/Testing-with-Users)
+* [Test Users in Simulations](https://github.com/bagdemir/rhino/wiki/Testing-with-Users)
 * [Service Tokens and Service-to-Service Authentication](https://github.com/ryos-io/Rhino/wiki/Service-to-Service-Authentication)
 * [Reporting](https://github.com/bagdemir/Rhino/wiki/Reporting)
 * [Measurements](https://github.com/bagdemir/Rhino/wiki/Measurements)
