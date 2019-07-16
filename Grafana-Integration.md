@@ -13,7 +13,7 @@ To let the framework create dashboard, you need to add following configurations 
 
 ```
 grafana.endpoint=http://localhost:3000
-grafana.token="<token obtained from Grafana>"
+grafana.token="<token with write access obtained from Grafana under Configuration -> API Keys >"
 ```
 
 To enable Grafana integration for your simulation, `@Grafana` annotation is to be added to your simulation entity:
@@ -25,7 +25,7 @@ public class RhinoEntity {
 }
 ```
 
-Once the test is started, the dashboard with the id, `$SIM_ID` will get created by framework, if it does not exist, otherwise the dashboard will be re-used:
+Once the test is started, the dashboard with the id, `$SIM_ID` will get created by the framework, if it does not exist, otherwise the dashboard will be re-used:
 
 <p align="center">
   <img src="https://github.com/bagdemir/rhino/blob/master/rhino_grafana.png"  width="712"/>
