@@ -104,6 +104,4 @@ section:
 
 ```properties
 packageToScan=com.myproject.tests
-testName=HelloWorld
-
 ```
