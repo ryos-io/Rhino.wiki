@@ -10,7 +10,7 @@ grafana.endpoint=http://localhost:3000
 grafana.token="<token obtained from Grafana>"
 ```
 
-To enable Grafana integration, `@Grafana` annotation is to be added to your simulation entity:
+To enable Grafana integration for your simulation, `@Grafana` annotation is to be added to your simulation entity:
 
 ```java
 @Simulation(name = "Reactive Test", durationInMins = 5)
