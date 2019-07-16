@@ -12,4 +12,4 @@ The test developers should pay attention to resource limits that simulations are
 reactive.maxConnections=1000
 ```
 
-In reactive mode, the framework will be backpressured once there is no connection available in the pool. 
+In reactive mode, the framework will get backpressured once there is no connection available in the pool. 
