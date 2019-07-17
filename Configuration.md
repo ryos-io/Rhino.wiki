@@ -75,6 +75,16 @@ For service-to-service authentication please refer to [S2S Authentication](https
 | **reactive.maxConnections** | Number of connections the HTTP client can handle in reactive mode |
 | **runner.parallelisim** | Number of threads in non-reactive mode that a client is allowed to spawn. |
 
+### Http Client Configurations (from 1.6.0) 
+
+|  Property | Description |
+|---|---|
+| **http.maxConnections** | Number of connections the HTTP client can handle in reactive mode |
+| **http.connectTimeout** | Return the maximum time in millisecond an the Http client can wait when connecting to a remote host. |
+| **http.readTimeout** | The maximum time in millisecond an Http client can stay idle. |
+| **http.handshakeTimeout** | Return the maximum time in millisecond an Http client waits until the client-service handshake is completed. |
+| **http.requestTimeout** | Return the maximum time in millisecond an Http client waits until the response is completed. |
+
 ### Accessing Configurations
 
 The configurations can be access through SimulationConfig instance in Simulation instances which provides static getter methods. 
