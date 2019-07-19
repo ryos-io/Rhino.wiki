@@ -1,15 +1,14 @@
-Sessions are shared states between scenarios, in non-reactive mode, or specs in reactive mode:
+User sessions are shared states between scenarios. In non-reactive mode, a simulation might contain multiple scenarios. The scenarios will then executed sequentially by the framework.
 
 ```java
-  @Scenario(name = "Health")
-  public void performHealth(Measurement measurement, UserSession session) {
-    var response = client
-        .target(TARGET)
-        .request()
-        .header(X_REQUEST_ID, "Rhino-" + uuid)
-        .get();
+  @Scenario(name = "Scenario 1")
+  public void performScenario1(Measurement measurement, UserSession session) {
+      session.add("variable", 1);
+  }
 
-    measurement.measure("Health API Call", String.valueOf(response.getStatus()));
+  @Scenario(name = "Scenario 2")
+  public void performScenario2(Measurement measurement, UserSession session) {
+      session.get("variable").ifPresent(var -> out.println(var));
   }
 
 ```
