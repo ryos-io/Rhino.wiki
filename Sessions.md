@@ -13,4 +13,8 @@ User sessions are shared states between scenarios. In non-reactive mode, a simul
 
 ```
 
-Sessions contain also information about the user. 
+Sessions contain also information about the user:
+
+```java
+  session.getUser();
+```
