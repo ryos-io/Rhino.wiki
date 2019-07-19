@@ -1,4 +1,4 @@
-User sessions are shared states between scenarios. In non-reactive mode, a simulation might contain multiple scenarios. The scenarios will then be executed sequentially by the framework, so the first executed scenario might add some object into the sessions context where the second one can pick up from:
+User sessions are shared states between scenarios. In non-reactive mode, a simulation might contain multiple scenarios in its scope. The scenarios will then be executed sequentially by the framework, so the first executed scenario might add some object into the sessions context where the second one can pick up from:
 
 ```java
   @Scenario(name = "Scenario 1")
@@ -12,3 +12,5 @@ User sessions are shared states between scenarios. In non-reactive mode, a simul
   }
 
 ```
+
+Sessions contain also information about the user. 
