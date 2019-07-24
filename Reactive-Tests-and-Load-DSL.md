@@ -34,12 +34,12 @@ public class ReactiveBasicHttpGetSimulation {
   }
 
   @Prepare
-  public void prepare() {
+  public static void prepare() {
     System.out.println("Preparation in progress.");
   }
 
   @CleanUp
-  public void cleanUp() {
+  public static void cleanUp() {
     System.out.println("Clean-up in progress.");
   }
 }
@@ -57,4 +57,46 @@ Start.dsl()
 
 ## Runners  
 
-The runners accept `Spec` instances like `HttpSpec` describing an HTTP request. 
+The runners accept `Spec` instances like `HttpSpec` describing an HTTP request. As of 1.6.0 there are two runners in the DSL, `run()` and `runIf()` for conditional executions. 
+
+### run()
+
+Most times, you will work with this runner. It accepts `Spec` instances as parameter: 
+
+```java
+run(http("Discovery")
+            .header(c -> from(X_REQUEST_ID, "Rhino-" + userProvider.take()))
+            .header(X_API_KEY, SimulationConfig.getApiKey())
+            .auth()
+            .endpoint(DISCOVERY_ENDPOINT)
+            .get()
+            .saveTo("result"))
+``` 
+
+The runner above executes `HttpSpec` discovery. 
+
+### runIf()
+
+The `runIf` is a conditional executor. You might want to execute some specs if a conditional holds, e.g:
+
+```java
+    return Start
+        .dsl()
+        .run(http("Upload text.txt")
+            .header(c -> from(X_REQUEST_ID, "Rhino-" + userProvider.take()))
+            .header(X_API_KEY, SimulationConfig.getApiKey())
+            .auth()
+            .endpoint((c) -> UPLOAD_TARGET)
+            .upload(() -> file("classpath:///test.txt"))
+            .put()
+            .saveTo("result"))
+        .runIf((session) -> session.<Response>get("result").map(r -> r.getStatusCode() == 200).orElse(false),
+            http("Read File")
+                .header(c -> from(X_REQUEST_ID, "Rhino-" + userProvider.take()))
+                .header(X_API_KEY, SimulationConfig.getApiKey())
+                .auth()
+                .endpoint((c) -> UPLOAD_TARGET)
+                .get());
+```
+
+In the DSL above, the second run is conditional. It will be executed, if the first run returns an HTTP 200. 
