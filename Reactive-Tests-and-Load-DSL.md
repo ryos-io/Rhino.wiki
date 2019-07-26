@@ -107,7 +107,7 @@ In the DSL above, the second run will be executed, if the first run returns an H
 
 ### map(<Spec>)
 
-Map() runner together with map builder is used to transform one runner's result into another object.
+Map runner together with map builder is used to transform one runner's result into another object.
 
 ```java
    Start.dsl()
