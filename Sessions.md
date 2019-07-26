@@ -51,3 +51,22 @@ Simulation session is handy if you want to prepare the simulation with `@Prepare
 ```
 
 The prepare will be called for every user requested from the user repository. Once user workflows are initialized after `prepare` execution, the information which you might require in your tests, e.g the eTag of the uploaded  file, can be stored into the Simulation context, by telling the spec in `saveTo("result", Scope.SIMULATION)` explicitly. 
+
+In Load DSL you can access the Simulation session over user sessions: 
+
+```java
+  @Dsl(name = "Shop Benchmarks")
+  public LoadDsl singleTestDsl() {
+    return Start.dsl()
+        .run(http("Files Request")
+            .header(X_API_KEY, SimulationConfig.getApiKey())
+            .header(session -> from(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
+            .header(session -> from(ETAG, session.getSimulationSession().<HttpResponse> get("result")
+                    .map(r -> r.getResponse().getHeader("E-Tag"))
+                    .orElse("*")))
+            .auth()
+            .endpoint(FILES_ENDPOINT)
+            .get()
+            .saveTo("result"));
+  }
+```
