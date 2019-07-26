@@ -33,3 +33,18 @@ Simulation sessions are contextual objects to store information during the simul
    userSession.getSimulationSession()
 ```
 
+Simulation session is handy if you want to prepare the simulation with `@Prepare` methods. The prepare steps are executed exactly once for each user. It gives developers the opportunity to prepare user's test workflow, e.g upload a file into user's storage: 
+
+```java
+  @Prepare
+  public static LoadDsl prepare() {
+    return Start.dsl()
+        .run(http("Prepare")
+            .header(c -> from(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
+            .header(X_API_KEY, SimulationConfig.getApiKey())
+            .auth()
+            .endpoint(FILES_ENDPOINT)
+            .get()
+            .saveTo("result", Scope.SIMULATION));
+  }
+```
