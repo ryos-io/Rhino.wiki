@@ -1,3 +1,7 @@
+Sessions are contextual objects to keep state during scenario and simulation executions. Sessions are used to share data between scenarios. There are two implementations of sessions:
+
+## User Sessions
+
 User sessions are shared states between scenarios. In non-reactive mode, a simulation might contain multiple scenarios in its scope. The scenario methods will then be executed sequentially by the framework while accepting the session instances as method arguments. This will give test developers the opportunity to add some object into the sessions context where the next scenarios are able to pick up from:
 
 ```java
@@ -13,8 +17,12 @@ User sessions are shared states between scenarios. In non-reactive mode, a simul
 
 ```
 
+A new session instance will be created every time a testing cycle is started. Once all scenarios executed, the session and its state will be discarded. For the next turn, a newly created sessions instances will be instantiated. If you want to keep a state during the whole simulation execution, simulation session is the right place to retain the data. 
+
 Sessions contain also information about the user:
 
 ```java
   session.getUser();
 ```
+
+## Simulation Sessions
