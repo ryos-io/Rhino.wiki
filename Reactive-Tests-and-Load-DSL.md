@@ -38,7 +38,7 @@ public class ReactiveBasicHttpGetSimulation {
 
 ```
 
-### Enable Reactive Pipeline
+### How to Enable Reactive Pipeline
 
 To enable reactive pipeline, you need to select [ReactiveHttpSimulationRunner](http://ryos.io/javadocs/apidocs/io/ryos/rhino/sdk/runners/ReactiveHttpSimulationRunner.html) runner in the simulation:
 
@@ -48,7 +48,7 @@ To enable reactive pipeline, you need to select [ReactiveHttpSimulationRunner](h
 
 If [ReactiveHttpSimulationRunner](http://ryos.io/javadocs/apidocs/io/ryos/rhino/sdk/runners/ReactiveHttpSimulationRunner.html) is not selected explicitly by adding the Runner annotation, then the [DefaultSimulationRunner](http://ryos.io/javadocs/apidocs/io/ryos/rhino/sdk/runners/DefaultSimulationRunner.html) will be used in simulations which looks for scenario methods.  
 
-### Writing DSLs 
+### Writing your first DSL
 
 Each DSL begins with `Start.dsl()` followed by runners. Runners are methods to run the spec instances defined in them. Runners can be chained together, they will then run by the same thread sequentially.
 
