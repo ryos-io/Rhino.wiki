@@ -63,7 +63,7 @@ Start.dsl()
 
 The runners accept `Spec` instances like `HttpSpec` describing an HTTP request. As of 1.6.0 there are two runners in the DSL, `run()` and `runIf()` for conditional executions. 
 
-### run()
+### run(<Spec>)
 
 Most times, you will work with this runner. It accepts `Spec` instances as parameter: 
 
@@ -79,7 +79,7 @@ run(http("Discovery")
 
 The runner above executes `HttpSpec` discovery. 
 
-### runIf()
+### runIf(<Spec>)
 
 The `runIf` is a conditional runner. You might want to execute some specs if a conditional holds, e.g:
 
@@ -105,6 +105,22 @@ The `runIf` is a conditional runner. You might want to execute some specs if a c
 
 In the DSL above, the second run will be executed, if the first run returns an HTTP 200. The predicate expects a parameter of UserSession. More about sessions, please refer to [Sessions](https://github.com/ryos-io/Rhino/wiki/Sessions).
 
-### map()
+### map(<Spec>)
 
 Map() runner together with map builder is used to transform one runner's result into another object.
+
+```java
+   Start.dsl()
+        .run(http("Files Request")
+            .header(c -> from(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
+            .header(X_API_KEY, SimulationConfig.getApiKey())
+            .auth()
+            .endpoint(FILES_ENDPOINT)
+            .get()
+            .saveTo("result"))
+        .map(MapperBuilder.<Response, Integer>
+             from("result").doMap(response -> response.getStatusCode()))
+
+```
+
+In the example, we are mapping the HttpResponse type into Integer by calling getStatusCode()- method on it. 
