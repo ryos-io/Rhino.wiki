@@ -46,6 +46,18 @@ public class ReactiveBasicHttpGetSimulation {
 
 ```
 
+### Enable Reactive Pipeline
+
+To enable reactive pipeline, you need to select `ReactiveHttpSimulationRunner.class` runner in the simulation:
+
+```java
+@Runner(clazz = ReactiveHttpSimulationRunner.class)
+```
+
+If `ReactiveHttpSimulationRunner` is not selected explicitly by adding the Runner annotation, then the DefaultSimulationRunner.class will be used in simulations which looks for scenario methods.  
+
+### Writing DSLs 
+
 Each DSL begins with `Start.dsl()` followed by runners. Runners are methods to run the spec instances defined in them. Runners can be chained together, they will then run by the same thread sequentially.
 
 ```
