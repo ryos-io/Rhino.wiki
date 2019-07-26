@@ -72,3 +72,5 @@ In Load DSL you can access the Simulation session over user sessions:
 ```
 
 The endpoint will take the value from the simulation session. 
+
+> **_WARNING_** While calling `saveTo()` if there is no scope is defined the default one is the user scope. 
