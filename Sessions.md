@@ -22,7 +22,7 @@ A new session instance will be created every time a testing cycle is started. On
 Sessions contain also information about the user:
 
 ```java
-  session.getUser();
+  userSession.getUser();
 ```
 
 ## Simulation Sessions
