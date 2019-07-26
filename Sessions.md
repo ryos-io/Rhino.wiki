@@ -44,7 +44,10 @@ Simulation session is handy if you want to prepare the simulation with `@Prepare
             .header(X_API_KEY, SimulationConfig.getApiKey())
             .auth()
             .endpoint(FILES_ENDPOINT)
-            .get()
+            .upload(() -> file("classpath:///image.png"))
+            .put()
             .saveTo("result", Scope.SIMULATION));
   }
 ```
+
+The prepare will be called for every user requested from the user repository. Once user workflows are initialized after `prepare` execution, the information which you might require in your tests, e.g the eTag of the uploaded  file, can be stored into the Simulation context, by telling the spec in `saveTo("result", Scope.SIMULATION)` explicitly. 
