@@ -12,6 +12,8 @@ The simulation above does nothing unless test developer add some *Scenarios* or 
 
 ### Working with Scenarios 
 
+A `Simulation` entity starts with `@Simulation` annotation with a name attribute, that indicates which test to run, and at the same time identifies the simulation in reporting. The name must be unique. The `@Simulation` annotation is followed by `@UserRepository`. 
+
 A `Simulation` might consist of multiple scenarios which are sequentially executed during simulation:
 
 ```java
@@ -21,21 +23,6 @@ public class RhinoEntity {
 
   private final Client client = ClientBuilder.newClient();
 
-  @Provider(factory = UUIDProvider.class)
-  private String uuid;
-
-  @Before
-  public void setUp(UserSession userSession) {
-    var simUser = (OAuthUser) userSession.getUser();
-    var response = client
-            .target(TARGET)
-            .request()
-            .header(AUTHORIZATION, "Bearer " + simUser.getToken())
-            .header(X_REQUEST_ID, "Rhino-" + uuid)
-            .put();
-  }
-
-
   @Scenario(name = "Health")
   public void performHealth(Measurement measurement, UserSession userSession) {
     var simUser = (OAuthUser) userSession.getUser();
@@ -43,21 +30,9 @@ public class RhinoEntity {
             .target(TARGET)
             .request()
             .header(AUTHORIZATION, "Bearer " + simUser.getToken())
-            .header(X_REQUEST_ID, "Rhino-" + uuid)
             .get();
 
     measurement.measure("Health API Call", String.valueOf(response.getStatus()));
-  }
-
-  @After
-  public void cleanUp(UserSession userSession) {
-    var simUser = (OAuthUser) userSession.getUser();
-    var response = client
-            .target(TARGET)
-            .request()
-            .header(AUTHORIZATION, "Bearer " + simUser.getToken())
-            .header(X_REQUEST_ID, "Rhino-" + uuid)
-            .delete();
   }
 }
 ```
