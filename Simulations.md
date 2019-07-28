@@ -42,7 +42,7 @@ you would create multiple simulations so Rhino does need to know once it starts 
 
 ### Testing with Users
 
-The framework streams [User](http://ryos.io/javadocs/apidocs/io/ryos/rhino/sdk/users/data/User.html) instances as tokens in the load generation loop. 
+The framework streams [User](http://ryos.io/javadocs/apidocs/io/ryos/rhino/sdk/users/data/User.html) instances as tokens through the load generation loop. It creates a token in the loop for each user and containing the user representation itself, we call that token UserSession, and let the tokens loop through the load generation pipeline. Load generation loop consists of user defined scenarios which are executed with the UserSession. Once all scenarios are executed, the framework starts from the beginning with a fresh token. 
 
 ### Preparing and Cleaning up
 
