@@ -44,4 +44,6 @@ you would create multiple simulations so Rhino does need to know once it starts 
 
 The framework streams [User](http://ryos.io/javadocs/apidocs/io/ryos/rhino/sdk/users/data/User.html) instances as tokens in the load generation loop. 
 
+### Preparing and Cleaning up
+
 You can also add an initialisation step by providing a set-up method which is annotated with `@Before` annotation that is run before every single scenario. It is handy to have a `@Before` method to allocate some resources, that your scenario might depend upon. As `@Before`, Rhino also provides an `@After` annotation, to create clean-up method in which method the resources might be cleaned up. 
