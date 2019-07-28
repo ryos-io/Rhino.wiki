@@ -46,6 +46,8 @@ The framework streams [User](http://ryos.io/javadocs/apidocs/io/ryos/rhino/sdk/u
 
 User sessions are also contextual object which can be used to store data to share among scenarios. After a loop completes, the user session will be discarded and for the next loop a fresh instance will be created. 
 
+![](https://github.com/ryos-io/Rhino/blob/master/rhino-wiki/load_generation_loop.png)
+
 ### Preparing and Cleaning up
 
 You can also add an initialisation step by providing a set-up method which is annotated with `@Before` annotation that is run before every single scenario. It is handy to have a `@Before` method to allocate some resources, that your scenario might depend upon. As `@Before`, Rhino also provides an `@After` annotation, to create clean-up method in which method the resources might be cleaned up. 
