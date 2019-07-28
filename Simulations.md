@@ -96,7 +96,7 @@ and with ReactiveSimulationRunner:
   @Prepare
   public static LoadDsl prepare(UserSession userSession) {
     return Start.dsl()
-        .run(http("Prepare")
+        .run(http("Create Resource")
             .header(c -> from(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
             .auth()
             .endpoint("http://myservice/foo.txt")
