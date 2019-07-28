@@ -56,4 +56,5 @@ Your test scenarios might not require any users, in this case the framework crea
 
 ### Preparing and Cleaning up
 
-You can also add an initialisation step by providing a set-up method which is annotated with `@Before` annotation that is run before every single scenario. It is handy to have a `@Before` method to allocate some resources, that your scenario might depend upon. As `@Before`, Rhino also provides an `@After` annotation, to create clean-up method in which method the resources might be cleaned up. 
+You can also add an initialisation step by providing a set-up method which is annotated with `@Before` annotation that is run before every scenario in every loop. It is handy to have a `@Before` method to allocate some resources, that your scenario might depend upon. Like `@Before` the Rhino framework also provides an `@After` annotation, to clean-up resources.
+ 
