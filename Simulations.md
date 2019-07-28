@@ -76,7 +76,7 @@ You can also add an initialisation step by providing a set-up method which is an
   }
 ```
 
-You can also use user session object to pass information to the scenarios/or DSLs. In the example above, we use the before method to initialise an Integer-object which we increment in scenario and update the value in UserSession, and then we recall the value in after-method.
+You can also use user session object to pass information to the scenarios/or DSLs. In the example above, we use the before method to initialise an Integer-object which we increment in scenario and update the value in UserSession, and then we finally recall the value in after()-method.
 
 In addition to `@Before` and `@After` the framework also provides `@Prepare` and `@CleanUp` static methods to prepare the simulation and clean up resources after simulation:
 
@@ -90,4 +90,4 @@ In addition to `@Before` and `@After` the framework also provides `@Prepare` and
   }
 ```
  
-Please pay attention to that the prepare and clean-up methods are static ones. They will be executed once in simulation and for every user.
+Please pay attention to that the prepare and clean-up methods are static ones. They will be executed once in simulation and for every user. Therefore, the information added into User Session can not be used in generation loop i.e in scenario method. If you have data to be initialised in Prepare-method and to be available during the simulation, you need to use `SimulationSession`, that is available during the Simulation. 
