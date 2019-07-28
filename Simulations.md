@@ -50,6 +50,8 @@ User sessions are also contextual object which can be used to store data to shar
   <img src="https://github.com/ryos-io/Rhino/blob/master/rhino-wiki/load_generation_loop.png" />
 </p>
 
+The prepare and clean-up steps will be run for each user right before the simulation starts, and after the simulation completes. Prepare and clean-up steps are handy if you want to set up simulations and clean up resources after the simulation.
+
 Your test scenarios might not require any users, in this case the framework creates synthetic users under the hood to make the load generation loop run. 
 
 ### Preparing and Cleaning up
