@@ -1,4 +1,4 @@
-Sessions are contextual objects to keep state during scenario and simulation executions. Sessions are used to share data between scenarios. There are two implementations of sessions:
+Sessions are contextual objects to keep state during scenario and simulation executions. Sessions are used to share data between scenarios/or DSLs if ReactiveSimulationRunner is used. There are two implementations of sessions:
 
 ## User Sessions
 
