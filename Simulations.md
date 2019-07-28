@@ -40,7 +40,7 @@ public class RhinoEntity {
 The name of the simulation is important. In a performance and load testing project, probably 
 you would create multiple simulations so Rhino does need to know once it starts which simulation is to be run by the simulation name provided, so they must be unique. 
 
-### Testing with Users
+### Users in Simulations
 
 The framework streams [User](http://ryos.io/javadocs/apidocs/io/ryos/rhino/sdk/users/data/User.html) instances as tokens through the load generation loop. It creates a token in the loop for each user and having the user representation itself, we call that token UserSession, and let the tokens loop through the load generation pipeline. Load generation loop consists of user defined scenarios which are executed with the UserSession. Once all scenarios are executed, the framework starts from the beginning with a fresh token. 
 
