@@ -46,7 +46,10 @@ The framework streams [User](http://ryos.io/javadocs/apidocs/io/ryos/rhino/sdk/u
 
 User sessions are also contextual object which can be used to store data to share among scenarios. After a loop completes, the user session will be discarded and for the next loop a fresh instance will be created. 
 
-![](https://github.com/ryos-io/Rhino/blob/master/rhino-wiki/load_generation_loop.png)
+<p align="center">
+  <img src="https://github.com/ryos-io/Rhino/blob/master/rhino-wiki/load_generation_loop.png" />
+</p>
+
 
 ### Preparing and Cleaning up
 
