@@ -90,4 +90,4 @@ In addition to `@Before` and `@After` the framework also provides `@Prepare` and
   }
 ```
  
-Please pay attention to that the prepare and clean-up methods are static ones. They will be executed once in simulation and for every user. Therefore, the information added into User Session can not be used in generation loop i.e in scenario method. If you have data to be initialised in Prepare-method and to be available during the simulation, you need to use `SimulationSession`, that is available during the Simulation. 
+Please pay attention to that the prepare and clean-up methods are static ones. They will be executed once in simulation and for every user. Therefore, the information added into User Session can not be used in generation loop i.e in scenario method since after every load generation cycle the user session will be cleaned up. If you have data to be initialised in Prepare-method and to make it available during the simulation, you need to use the global session, that is `SimulationSession` which is available during the Simulation. 
