@@ -77,18 +77,18 @@ public class RhinoEntity {
 
   private static final String TARGET = "http://localhost:8089/api/status";
   private static final String X_REQUEST_ID = "X-Request-Id";
+  
+  private Client client = ClientBuilder.newClient();
 
   @Provider(factory = UUIDProvider.class)
-  private String uuid;
+  private UUIDProvider uuidProvider;
 
   @Scenario(name = "Health")
   public void performHealth(Measurement measurement) {
-
-    var client = ClientBuilder.newClient();
     var response = client
             .target(TARGET)
             .request()
-            .header(X_REQUEST_ID, "Rhino-" + uuid)
+            .header(X_REQUEST_ID, "Rhino-" + uuidProvider.take())
             .get();
 
     measurement.measure("Health API Call", String.valueOf(response.getStatus()));
