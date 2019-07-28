@@ -95,10 +95,24 @@ and with ReactiveSimulationRunner:
 ```java
   @Prepare
   public static LoadDsl prepare(UserSession userSession) {
+    return Start.dsl()
+        .run(http("Prepare")
+            .header(c -> from(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
+            .auth()
+            .endpoint("http://myservice/foo.txt")
+            .upload(() -> file("file:///home/me/foo.txt"))
+            .put()
+            .saveTo("result", Scope.SIMULATION));
   }
 
   @CleanUp
   public static LoadDsl cleanUp(UserSession userSession) {
+    return Start.dsl()
+        .run(http("Clean-up Resource")
+            .header(c -> from(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
+            .auth()
+            .endpoint("http://myservice/foo.txt")
+            .delete();
   }
 ```
  
