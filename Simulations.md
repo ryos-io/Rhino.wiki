@@ -38,7 +38,6 @@ public class RhinoEntity {
 ```
 
 The name of the simulation is important. In a performance and load testing project, probably 
-you will have multiple simulations. Rhino does need to know once it starts which simulation is to be run by the 
-simulation name provided, so they must be unique. 
+you would create multiple simulations so Rhino does need to know once it starts which simulation is to be run by the simulation name provided, so they must be unique. 
 
 You can also add an initialisation step by providing a set-up method which is annotated with `@Before` annotation that is run before every single scenario. It is handy to have a `@Before` method to allocate some resources, that your scenario might depend upon. As `@Before`, Rhino also provides an `@After` annotation, to create clean-up method in which method the resources might be cleaned up. 
