@@ -60,13 +60,23 @@ You can also add an initialisation step by providing a set-up method which is an
 
 ```java
   @Before
-  public void prepare(UserSession session) {
+  public void setUp(UserSession session) {
+    userSession.add("number", 1);
+  }
+
+  @Scenario(name="Increment")
+  public void scenario(UserSession session) {
+    var newNumber = userSession. <Integer> get("number").map(n -> n+1).orElse(0);
+    userSession.add("number", newNumber);
   }
 
   @After
-  public void cleanUp(UserSession session) {
+  public void tearDown(UserSession session) {
+    userSession. <Integer> get("number").ifPresent(n -> System.out.println(n));
   }
 ```
+
+You can also use user session object to pass information to the scenarios/or DSLs. In the example above, we use the before method to initialise an Integer-object which we increment in scenario and update the value in UserSession, and then we recall the value in after-method.
 
 In addition to `@Before` and `@After` the framework also provides `@Prepare` and `@CleanUp` static methods to prepare the simulation and clean up resources after simulation:
 
