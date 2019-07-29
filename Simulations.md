@@ -83,10 +83,16 @@ In addition to `@Before` and `@After` the framework also provides `@Prepare` and
 ```java
   @Prepare
   public static void prepare(UserSession userSession) {
+    var webTarget = client.target("http://localhost:8080/my-resource");
+    var invocationBuilder = webTarget.request(MediaType.APPLICATION_JSON);
+    Response response = invocationBuilder.post(Entity.entity(employee, MediaType.APPLICATION_JSON));
   }
 
   @CleanUp
   public static void cleanUp(UserSession userSession) {
+    var webTarget = client.target("http://localhost:8080/my-resource");
+    var invocationBuilder = webTarget.request(MediaType.APPLICATION_JSON);
+    Response response = invocationBuilder.delete();
   }
 ```
 
