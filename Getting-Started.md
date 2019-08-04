@@ -9,7 +9,7 @@ Before you get started:
 
 * Rhino projects are built as Docker containers, so you will need Docker installed on your computer to be able to test your simulations.
 
-### What is Rhino Load and Performance Testing Framework ?
+### What is Rhino ?
 
 Rhino Load and Performance Testing Framework is a sub-project of the Rhino umbrella project and an SDK which 
 enables developers to write load and performance tests in JUnit style. With annotation 
