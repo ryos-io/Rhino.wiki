@@ -20,9 +20,9 @@ Rhino Load and Performance Testing Framework is Rhino's one of the sub-project a
 * [1.1.0](https://github.com/ryos-io/Rhino/milestone/2?closed=1)
 * 1.0.12 F/OSS Transfer Release
 
-### Upcoming Projects
+## Upcoming Projects
 
 We are currently busy with the Rhino PAP which is the platform for performance and load testing. In this section, you can find some related links.
 
-Developer Links:
-* [Frontend](https://github.com/ryos-io/Rhino/wiki/Frontend:-Developer-Links)
+Links:
+* [Rhino PAP](https://github.com/ryos-io/Rhino-PAP)
