@@ -8,9 +8,9 @@ Rhino Load and Performance Testing Framework is Rhino's one of the sub-project a
 * [Service Tokens and Service-to-Service Authentication](https://github.com/ryos-io/Rhino/wiki/Service-to-Service-Authentication)
 * [Reporting](https://github.com/bagdemir/Rhino/wiki/Reporting)
 * [Measurements](https://github.com/bagdemir/Rhino/wiki/Measurements)
-* Integrations
-    * [Grafana Integration](https://github.com/bagdemir/Rhino/wiki/Grafana-Integration)
-    * [Influx DB Integration](https://github.com/bagdemir/Rhino/wiki/Influx-DB-Integration)
+### Integrations
+* [Grafana Integration](https://github.com/bagdemir/Rhino/wiki/Grafana-Integration)
+* [Influx DB Integration](https://github.com/bagdemir/Rhino/wiki/Influx-DB-Integration)
 
 
 ## Releases
