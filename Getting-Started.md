@@ -46,7 +46,7 @@ You may choose to create a Rhino project without using the Rhino archetype. In t
 
 **Rhino-hello-world**  located in the project's root, might be a good starting point if you want to play around. 
 
-### Writing your first Test with Scenarios
+### Writing your first Simulation with Scenarios
 
 Rhino projects do consist of a main-method to run simulations and simulation 
 entities which are annotated with Rhino annotations. An example application might look as follows: 
