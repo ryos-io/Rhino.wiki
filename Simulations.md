@@ -52,7 +52,19 @@ A DSL method looks a bit different:
   }
 ```
 
-The method returns a [LoadDsl](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/LoadDsl.html) instance describing how load will be generated. 
+The method returns a [LoadDsl](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/LoadDsl.html) instance describing how load will be generated. To enable DSL mode you need to add the `@Runner` annotation with the runner instance `ReactiveHttpSimulationRunner`: 
+
+```java
+@Simulation(name = "Reactive Test", durationInMins = 1)
+@Runner(clazz = ReactiveHttpSimulationRunner.class)
+public class ReactiveBasicHttpGetSimulation {
+    // your simulation implementation
+}
+```
+
+If you omit the `Runner` annotation then the default mode is the Scenario-mode. 
+
+> **_NOTE_**: The reactive runner and the Load DSL is still in Beta. Mehr information on [LoadDSL](https://github.com/ryos-io/Rhino/wiki/Reactive-Tests-and-Load-DSL).
 
 ### Working with Scenarios 
 
