@@ -10,6 +10,50 @@ public class PerformanceTestingExample {
 
 The simulation above does nothing unless test developer add some *Scenarios* or *DSLs* into it. A scenario is a method annotated with `@Scenario` annotation and contains the actual load generator implementation whereas a DSL is the definition of the test i.e describing how to run tests whereas scenarios contain what to run. Scenario methods will be run by the framework threads sequentially. The number of threads can be configured in framework's configuration file. If you prefer to use DSLs, then the DSL methods annotated with `@Dsl` annotations, will be materialised into reactive components.
 
+### Scenarios vs. DSL
+
+A Load DSL is the domain specific language describing how the load will be generated against an instance under test. DSL methods are annotated with `@Dsl` whereas the scenarios with `@Scenario` annotation. The main difference is that the DSL methods are called just once to evaluate the DSL described in the method, the framework will then materialize the DSL into reactive components. However, `@Scenario` methods will be run every time the framework needs to generate load. 
+
+```java
+  @Scenario(name = "Foo")
+  public void runFooTest(Measurement measurement, UserSession userSession) {
+   /*
+    your code generating load.
+    */
+    measurement.measure("My API Call", "200");
+  }
+```
+
+A scenario method is structured in two parts, load generating lines and a measurement line, so that the scenario is able to report how long the load generating part took. If you want not to report, so you can omit the measurement part. 
+
+A DSL method looks a bit different: 
+
+```java
+  @Dsl(name = "Upload File")
+  public LoadDsl singleTestDsl() {
+    return Start
+        .dsl()
+        .run(http("Upload")
+            .header(c -> from(X_REQUEST_ID, "Rhino-" + uuidProvider.take()))
+            .header(X_API_KEY, SimulationConfig.getApiKey())
+            .auth()
+            .upload(() -> file("classpath:///test.txt"))
+            .endpoint((c) -> FILES_ENDPOINT)
+            .put()
+            .saveTo("result"))
+        .run(http("Monitor")
+            .header(c -> from(X_REQUEST_ID, "Rhino-" + uuidProvider.take()))
+            .header(X_API_KEY, SimulationConfig.getApiKey())
+            .auth()
+            .endpoint((c) -> MONITOR_ENDPOINT)
+            .get()
+            .saveTo("result")
+            .retryIf((httpResponse) -> httpResponse.getStatusCode() != 200, 2));
+  }
+```
+
+The method returns a [LoadDsl](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/LoadDsl.html) instance describing how load will be generated. 
+
 ### Working with Scenarios 
 
 A `Simulation` entity starts with `@Simulation` annotation with a name attribute, that indicates which test to run, and at the same time identifies the simulation in reporting. The name must be unique. The `@Simulation` annotation is followed by `@UserRepository`. 
@@ -42,7 +86,7 @@ you would create multiple simulations so Rhino does need to know once it starts 
 
 ### Users in Simulations
 
-The framework streams [User](http://ryos.io/javadocs/apidocs/io/ryos/rhino/sdk/users/data/User.html) instances as tokens through the load generation loop. It creates a token in the loop for each user and having the user representation itself, we call that token [UserSession](https://github.com/ryos-io/Rhino/wiki/Sessions), and let the tokens loop through the load generation pipeline. Load generation loop consists of user defined scenarios which are executed with the [UserSession](https://github.com/ryos-io/Rhino/wiki/Sessions). Once all scenarios are executed, the framework starts from the beginning with a fresh token. 
+The framework streams [User](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/users/data/User.html) instances as tokens through the load generation loop. It creates a token in the loop for each user and having the user representation itself, we call that token [UserSession](https://github.com/ryos-io/Rhino/wiki/Sessions), and let the tokens loop through the load generation pipeline. Load generation loop consists of user defined scenarios which are executed with the [UserSession](https://github.com/ryos-io/Rhino/wiki/Sessions). Once all scenarios are executed, the framework starts from the beginning with a fresh token. 
 
 User sessions are also contextual object which can be used to store data to share among scenarios. After a loop completes, the user session will be discarded and for the next loop a fresh instance will be created. 
 
@@ -96,7 +140,7 @@ In addition to `@Before` and `@After` the framework also provides `@Prepare` and
   }
 ```
 
-and with ReactiveSimulationRunner:
+with **DSL** :
 
 ```java
   @Prepare
