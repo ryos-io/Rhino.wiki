@@ -12,6 +12,8 @@ The simulation above does nothing unless test developer add some *Scenarios* or 
 
 ### Scenarios vs. DSL
 
+> **_NOTE_**: The default is the Scenario mode activated. In order to use the DSL mode, you need to add the `@Runner` annotation with the runner instance `ReactiveHttpSimulationRunner` into your Simulation. 
+
 A Load DSL is the domain specific language describing how the load will be generated against an instance under test. DSL methods are annotated with `@Dsl` whereas the scenarios with `@Scenario` annotation. The main difference is that the DSL methods are called just once to evaluate the DSL described in the method, the framework will then materialize the DSL into reactive components. However, `@Scenario` methods will be run every time the framework needs to generate load. 
 
 ```java
