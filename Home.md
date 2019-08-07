@@ -1,16 +1,17 @@
 Rhino Load and Performance Testing Framework is Rhino's one of the sub-project and an SDK which enables developers to write load and performance tests in JUnit style. With annotation based development model, the load test developers can provide the framework with metadata required for running tests. The Rhino is developed under Apache 2.0.
 
 * [Getting Started with Rhino](https://github.com/bagdemir/rhino/wiki/Getting-Started)
-* [Simulations](https://github.com/ryos-io/Rhino/wiki/Simulations)
-* [Providers](https://github.com/bagdemir/rhino/wiki/Providers)
-* [Configuration](https://github.com/bagdemir/rhino/wiki/Configuration)
-* [Test Users in Simulations](https://github.com/bagdemir/rhino/wiki/Testing-with-Users)
-* [Service Tokens and Service-to-Service Authentication](https://github.com/ryos-io/Rhino/wiki/Service-to-Service-Authentication)
-* [Reporting](https://github.com/bagdemir/Rhino/wiki/Reporting)
-* [Measurements](https://github.com/bagdemir/Rhino/wiki/Measurements)
+* [Simulations](https://github.com/ryos-io/Rhino/wiki/Simulations) - The annotated load testing entities.
+* [Providers](https://github.com/bagdemir/rhino/wiki/Providers) - Data feeders used at injection points in Simulations.
+* [Configuration](https://github.com/bagdemir/rhino/wiki/Configuration) - Configure your load testing project.
+* [Test Users in Simulations](https://github.com/bagdemir/rhino/wiki/Testing-with-Users) - Users in Simulations.
+* [Service Tokens and Service-to-Service Authentication](https://github.com/ryos-io/Rhino/wiki/Service-to-Service-Authentication) - How to enable S2S authentication (OAuth 2.0)
+* [Reporting](https://github.com/bagdemir/Rhino/wiki/Reporting) - Reporting the load metrics.
+* [Measurements](https://github.com/bagdemir/Rhino/wiki/Measurements) - Record measurement. 
 ### Integrations
-* [Grafana Integration](https://github.com/bagdemir/Rhino/wiki/Grafana-Integration)
-* [Influx DB Integration](https://github.com/bagdemir/Rhino/wiki/Influx-DB-Integration)
+* [Influx DB Integration](https://github.com/bagdemir/Rhino/wiki/Influx-DB-Integration) - Push the metrics into Influx DB. 
+* [Grafana Integration](https://github.com/bagdemir/Rhino/wiki/Grafana-Integration) - Show the metrics on Grafana. 
+
 
 
 ## Releases
