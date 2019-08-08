@@ -72,7 +72,6 @@ The name of the simulation must match the name, set in Simulation annotation:
 
 ```java
 @Simulation(name = "Server-Status Simulation")
-@UserRepository(factory = OAuthUserRepositoryFactory.class)
 public class RhinoEntity {
 
   private static final String TARGET = "http://localhost:8089/api/status";
@@ -97,10 +96,20 @@ public class RhinoEntity {
 ```
 
 The properties file does contain application configuration like, in which package the framework should search for Simulation entities. A simple rhino properties might look as follows:
-section: 
 
 ```properties
-packageToScan=com.myproject.tests
+# Where to find simulations
+packageToScan=io.ryos.rhino.sdk.simulations
+
+# Number of threads will be used to run scenarios.
+runner.parallelisim=1
+
+# Http client configurations
+http.maxConnections=10
+http.readTimeout=15000
+
+# node name
+node=docker-dev
 ```
 
 For configuration reference [Configuration](https://github.com/bagdemir/rhino/wiki/Configuration). 
