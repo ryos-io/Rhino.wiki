@@ -95,7 +95,7 @@ public class RhinoEntity {
 }
 ```
 
-The properties file does contain application configuration like, in which package the framework should search for Simulation entities. A simple rhino properties might look as follows:
+The properties file does contain application configuration like, in which package the framework should search for Simulation entities. A simple **rhino.properties** might look as follows:
 
 ```properties
 # Where to find simulations
