@@ -68,11 +68,10 @@ For service-to-service authentication please refer to [S2S Authentication](https
 | **grafana.endpoint** | Grafana endpoint, e.g http://localhost:3000  |
 | **grafana.token** | Grafana access token |
 
-### Controlling Resource Utilization 
+### Parallelism in Scenario-mode 
 
 |  Property | Description |
 |---|---|
-| **reactive.maxConnections** | Number of connections the HTTP client can handle in reactive mode |
 | **runner.parallelisim** | Number of threads in non-reactive mode that a client is allowed to spawn. |
 
 ### Http Client Configurations (from 1.6.0) 
