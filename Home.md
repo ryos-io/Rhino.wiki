@@ -14,7 +14,7 @@ Rhino Load and Performance Testing Framework is Rhino's one of the sub-project a
 
 
 
-## Releases
+### Releases
 * [1.6.2](https://github.com/bagdemir/rhino/wiki/Getting-Started) - Latest major stable release. 
 * [1.6.0](https://github.com/ryos-io/Rhino/milestone/5?closed=1)
 * [1.5.0](https://github.com/ryos-io/Rhino/milestone/4?closed=1)
