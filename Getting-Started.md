@@ -112,6 +112,6 @@ http.readTimeout=15000
 node=docker-dev
 ```
 
-For configuration reference [Configuration](https://github.com/bagdemir/rhino/wiki/Configuration). 
+Please refer to [Configuration](https://github.com/bagdemir/rhino/wiki/Configuration) for detailed list of available configuration options. 
 
 Once the your simulation entity is created, you can run the simulation by running the main() - method.
