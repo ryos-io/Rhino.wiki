@@ -95,6 +95,26 @@ public class RhinoEntity {
 }
 ```
 
+alternatively you may choose the reactive style and implements a DSL:
+
+```java
+@Simulation(name = "Reactive Sleep Test")
+@Runner(clazz = ReactiveHttpSimulationRunner.class)
+public class ReactiveSleepTestSimulation {
+
+  @Dsl(name = "Health")
+  public LoadDsl performHealth() {
+    return Start
+        .dsl()
+        .run(http("Health API Call")
+            .header(c -> from(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
+            .endpoint(TARGET)
+            .get()
+            .saveTo("result"));
+  }
+}
+```
+
 The properties file does contain application configuration like, in which package the framework should search for Simulation entities. A simple **rhino.properties** might look as follows:
 
 ```properties
