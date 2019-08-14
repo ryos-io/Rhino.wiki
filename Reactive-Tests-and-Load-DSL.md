@@ -19,9 +19,9 @@ public class ReactiveBasicHttpGetSimulation {
             .endpoint(DISCOVERY_ENDPOINT)
             .get()
             .saveTo("result"))
-        .run(some("Output").as((userSession, measurement) -> {
+        .run(some("Output").as(userSession -> {
           userSession.<Response>get("result").ifPresent(r -> System.out.println(r.getStatusCode()));
-          return userSession;
+          return "OK";
         }));
   }
 
