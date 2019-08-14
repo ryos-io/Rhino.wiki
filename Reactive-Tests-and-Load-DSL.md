@@ -88,7 +88,22 @@ http("Files Request")
             .saveTo("result")
 ```
 
-The **header()** method sets the request headers of the spec. There are two forms of header()-methods. The first one takes two parameters, the name of the header and the value of it. It is handy if you work with values. However, sometimes you need to access to user session to read some object out of the context, so the second form which takes a lambda with user session might be handy. 
+The **header()** method sets the request headers of the spec. There are two forms of header()-methods. The first one takes two parameters, the name of the header and the value of it. It is handy if you work with values. However, sometimes you need to access to user session to read some object out of the context, so the second form which takes a lambda with user session might be helpful in this case. Another reason why you might choose to use the lambda-form is whenever you need to access a provider instance:
+
+```java
+      Start
+        .dsl()
+        .run(http("Upload")
+            .header(c -> from(X_REQUEST_ID, "Rhino-" + uuidProvider.take()))
+            .header(X_API_KEY, SimulationConfig.getApiKey())
+            .auth()
+            .upload(() -> file("classpath:///test.txt"))
+            .endpoint((c) -> FILES_ENDPOINT)
+            .put()
+            .saveTo("result"))
+```
+
+Since the DSL-methods will be called only once at the beginning, if you need to use some objects from the providers and every time a new instance of that instance, you must use a lambda form in **header()** and ** endpoint()** method. 
 
 ## Runners  
 
