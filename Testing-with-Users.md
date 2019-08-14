@@ -108,7 +108,7 @@ public class BlockingJerseyClientLoadTestSimulation {
 
 ```
 
-Except the users provided by the framework as method arguments in scenario methods, in multi-user tests scenarios you might want to have additional users. In this case, use can use the @UserProvider annotation and user provider injection: 
+In addition to the users provided by the framework as method arguments in scenario methods and carried in user sessions, in multi-user tests scenarios you might want to have additional users. In this case, use can use the @UserProvider annotation and user provider injection: 
 
 ```java
   @UserProvider(region = "EU")
