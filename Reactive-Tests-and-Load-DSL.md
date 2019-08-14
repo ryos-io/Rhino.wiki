@@ -150,6 +150,15 @@ return Start.dsl()
 
 In the DSL above, the second run will be executed, if the first run returns an HTTP 200. The predicate expects a parameter of UserSession. More about sessions, please refer to [Sessions](https://github.com/ryos-io/Rhino/wiki/Sessions).
 
+### wait
+
+wait runner holds the pipeline for a duration:
+```java
+Start.dsl()
+    .wait(Duration.ofSeconds(1))
+``` 
+
+
 ### map
 
 Map runner together with map builder is used to transform one runner's result into another object.
