@@ -55,9 +55,14 @@ Each DSL begins with `Start.dsl()` followed by runners. Runners are methods to r
 ```
 Start.dsl()
         .run(<some-spec>)
-        .run(<some-spec>)
-        .run(<some-spec>)...
+        .runIf(<some-spec>)
+        .forEach(<some-spec>)...
 ``` 
+
+### HttpSpec
+
+[HttpSpec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html)
+
 
 ## Specs
 
