@@ -1,4 +1,4 @@
-Each Rhino Simulation will be run by a single user which is the consumer of the API. The test users might be subject to authorization to perform operations provided by the web service, therefore the framework does 
+Each Rhino Simulation will be run by a single user (primary user) which is the consumer of the API. The test users might be subject to authorization to perform operations provided by the web service, therefore the framework does 
 provide developers with `OAuthUserRepository` implementation to log in users against an 
 authorization server. In this case, the access token can be send as 
 Bearer token in Authorization header in load tests scenarios. To enable users for your simulation, simulation entities must have `@UserRepostory` annotation and declare a factory for repository implementations:
