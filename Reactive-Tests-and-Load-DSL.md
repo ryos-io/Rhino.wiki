@@ -140,8 +140,8 @@ forEach runner is used to iterate over `Iterable<T>` instances stored in the use
             .endpoint(FILES_ENDPOINT)
             .get()
             .saveTo("result"))
-        .map(MapperBuilder.<Response, List<Integer>>from("result")
-            .doMap(s -> ImmutableList.of(s.getStatusCode(), 500)))
+        .map(MapperBuilder.<Response, List<Integer>> from("result")
+            .doMap(response -> getURIs(response)))
         .forEach(in("result").apply(uri -> some("measurement")
             .as((session) -> {
               System.out.println(uri);
@@ -150,3 +150,5 @@ forEach runner is used to iterate over `Iterable<T>` instances stored in the use
             .saveTo("result"));
   }
 ```
+
+The first run of [HttpSpec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) returns a list of URIs which are extracted by the method `getURIs(response)` and passed as list of URIs to the forEach runner. forEach runner looks Iterable instances up in the context with the key `in(<key>)` and applies subsequently the spec passed as parameter. 
