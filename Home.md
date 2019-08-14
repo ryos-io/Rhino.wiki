@@ -6,6 +6,8 @@ Rhino Load and Performance Testing Framework is Rhino's one of the sub-project a
 
 With Influx DB and Grafana Integration, you can also monitor the current load testing and watch how services under test behaves under certain load pattern.  
 
+### Getting Started
+
 * [Getting Started with Rhino](https://github.com/bagdemir/rhino/wiki/Getting-Started)
 * [Simulations](https://github.com/ryos-io/Rhino/wiki/Simulations) - The annotated load testing entities.
 * [Providers](https://github.com/bagdemir/rhino/wiki/Providers) - Data feeders used at injection points in Simulations.
