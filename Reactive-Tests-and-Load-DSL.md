@@ -61,7 +61,7 @@ Start.dsl()
 
 ## Runners  
 
-The runners accept `Spec` instances like `HttpSpec` describing an HTTP request. As of 1.6.0 there are two runners in the DSL, `run()` and `runIf()` for conditional executions. 
+The runners accept [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) instances like [HttpSpec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) describing an HTTP request. As of 1.6.0 there are two runners in the DSL, `run()` and `runIf()` for conditional executions. 
 
 ### run
 
@@ -77,7 +77,7 @@ run(http("Discovery")
             .saveTo("result"))
 ``` 
 
-The runner above executes `HttpSpec` discovery. 
+The runner above executes [HttpSpec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) discovery. 
 
 ### runIf
 
