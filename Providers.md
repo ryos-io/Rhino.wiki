@@ -1,6 +1,6 @@
-Providers are used to feed information into test entities at injection points. There are standard providers provided by the framework, like UUIDProvider and UserProvider, which can be used to feed user information into the tests.
+Providers are used to feed information into test entities at injection points. There are standard providers provided by the framework, like [UUIDProvider](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/providers/UUIDProvider.html) and [OAuthUserProvider](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/providers/OAuthUserProvider.html), which can be used to feed user information into the tests.
 
-The provider instances are injected to class fields annotated with `@Provider` annotation except the user provider which has its own annotation, `@UserProvider`:
+The provider instances are injected to class fields annotated with [@Provider](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/Provider.html) annotation except the user provider which has its own annotation, [@UserProvider](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/UserProvider.html):
 
 ```java
 @Simulation(name = "Server-Status Simulation")
@@ -44,3 +44,16 @@ public class UUIDProvider implements Provider<String> {
 
 In the `com.adobe.rhino.sdk.providers` package, you will find some useful feeder implementations e.g UUIDProvider, that you can use in your projects. 
 
+### @UserProvider
+
+[@UserProvider](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/UserProvider.html) is used to provide a secondary user to the simulation to realise testing scenarios require more than one user. The primary user, that is injected into scenario methods, is the one that flows through the load generator's pipeline. You can inject a second user through [OAuthUserProvider](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/providers/OAuthUserProvider.html):
+
+```java
+@Simulation(name = "Server-Status Simulation")
+public class PerformanceTestingExample {
+
+  @UserProvider
+  private OAuthUserProvider userProvider;
+
+}
+```
