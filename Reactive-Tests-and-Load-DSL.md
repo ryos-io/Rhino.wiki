@@ -152,7 +152,7 @@ In the DSL above, the second run will be executed, if the first run returns an H
 
 ### wait
 
-wait runner holds the pipeline for a duration:
+Wait runner holds the pipeline for a duration:
 ```java
 Start.dsl()
     .wait(Duration.ofSeconds(1))
