@@ -51,8 +51,11 @@ The user sources are provided in the properties file depending on the environmen
 prod):
 
 ```properties
+stage.users.source=file
 stage.auth.userSource=classpath:///test_users.csv
 ```
+
+`stage.users.source=file` indicates that the user source type is file based. 
 
 The classpath user source contains a list of users with username, password and scope:
 
