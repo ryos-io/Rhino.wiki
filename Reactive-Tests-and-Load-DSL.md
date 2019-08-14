@@ -124,3 +124,29 @@ Map runner together with map builder is used to transform one runner's result in
 ```
 
 In the example, we are mapping the HttpResponse type into Integer by calling getStatusCode()- method on it. 
+
+### forEach
+
+forEach runner is used to iterate over `Iterable<T>` instances stored in the user session:
+
+```java
+  @Dsl(name = "Load DSL Request")
+  public LoadDsl singleTestDsl() {
+    return Start.dsl()
+        .run(http("Files Request")
+            .header(c -> from(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
+            .header(X_API_KEY, SimulationConfig.getApiKey())
+            .auth()
+            .endpoint(FILES_ENDPOINT)
+            .get()
+            .saveTo("result"))
+        .map(MapperBuilder.<Response, List<Integer>>from("result")
+            .doMap(s -> ImmutableList.of(s.getStatusCode(), 500)))
+        .forEach(in("result").apply(uri -> some("measurement")
+            .as((session) -> {
+              System.out.println(uri);
+              return "OK";
+            }))
+            .saveTo("result"));
+  }
+```
