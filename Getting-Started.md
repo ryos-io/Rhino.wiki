@@ -95,7 +95,7 @@ public class RhinoEntity {
 }
 ```
 
-alternatively you may choose the reactive style and implements a DSL:
+alternatively you may choose the reactive style and implements a [Load DSL](https://github.com/ryos-io/Rhino/wiki/Reactive-Tests-and-Load-DSL):
 
 ```java
 @Simulation(name = "Reactive Sleep Test")
