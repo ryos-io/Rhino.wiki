@@ -54,9 +54,9 @@ Each DSL begins with `Start.dsl()` followed by runners. Runners are methods to r
 
 ```
 Start.dsl()
-        .run(<some-spec>)
-        .runIf(<some-spec>)
-        .forEach(<some-spec>)...
+    .run(<some-spec>)
+    .runIf(<some-spec>)
+    .forEach(<some-spec>)...
 ``` 
 
 ## Specs
@@ -64,14 +64,14 @@ Start.dsl()
 Specs are instances to be run by runners so like an [HttpSpec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) describing how a Http request might look like:
 
 ```java
-    return Start.dsl()
-        .run(http("Files Request")
-            .header(c -> from(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
-            .header(X_API_KEY, SimulationConfig.getApiKey())
-            .auth()
-            .endpoint(FILES_ENDPOINT)
-            .get()
-            .saveTo("result"))
+return Start.dsl()
+    .run(http("Files Request")
+          .header(c -> from(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
+          .header(X_API_KEY, SimulationConfig.getApiKey())
+          .auth()
+          .endpoint(FILES_ENDPOINT)
+          .get()
+          .saveTo("result"))
 ``` 
 
 ### HttpSpec
@@ -128,23 +128,22 @@ The runner above executes [HttpSpec](http://ryos.io/static/javadocs/io/ryos/rhin
 The `runIf` is a conditional runner. You might want to execute some specs if a conditional holds, e.g:
 
 ```java
-    return Start
-        .dsl()
-        .run(http("Upload text.txt")
-            .header(c -> from(X_REQUEST_ID, "Rhino-" + userProvider.take()))
-            .header(X_API_KEY, SimulationConfig.getApiKey())
-            .auth()
-            .endpoint((c) -> UPLOAD_TARGET)
-            .upload(() -> file("classpath:///test.txt"))
-            .put()
-            .saveTo("result"))
-        .runIf((session) -> session.<Response>get("result").map(r -> r.getStatusCode() == 200).orElse(false),
-            http("Read File")
-                .header(c -> from(X_REQUEST_ID, "Rhino-" + userProvider.take()))
-                .header(X_API_KEY, SimulationConfig.getApiKey())
-                .auth()
-                .endpoint((c) -> UPLOAD_TARGET)
-                .get());
+return Start.dsl()
+    .run(http("Upload text.txt")
+        .header(c -> from(X_REQUEST_ID, "Rhino-" + userProvider.take()))
+        .header(X_API_KEY, SimulationConfig.getApiKey())
+        .auth()
+        .endpoint((c) -> UPLOAD_TARGET)
+        .upload(() -> file("classpath:///test.txt"))
+        .put()
+        .saveTo("result"))
+    .runIf((session) -> session.<Response>get("result").map(r -> r.getStatusCode() == 200).orElse(false),
+        http("Read File")
+        .header(c -> from(X_REQUEST_ID, "Rhino-" + userProvider.take()))
+        .header(X_API_KEY, SimulationConfig.getApiKey())
+        .auth()
+        .endpoint((c) -> UPLOAD_TARGET)
+        .get());
 ```
 
 In the DSL above, the second run will be executed, if the first run returns an HTTP 200. The predicate expects a parameter of UserSession. More about sessions, please refer to [Sessions](https://github.com/ryos-io/Rhino/wiki/Sessions).
