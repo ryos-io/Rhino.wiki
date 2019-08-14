@@ -50,8 +50,10 @@ In the `com.adobe.rhino.sdk.providers` package, you will find some useful feeder
 @Simulation(name = "Server-Status Simulation")
 public class PerformanceTestingExample {
 
-  @UserProvider
+  @UserProvider(region="US")
   private OAuthUserProvider userProvider;
 
 }
 ```
+
+[@UserProvider](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/UserProvider.html) takes a region attribute to select those users that are in the region the attribute specifies.
