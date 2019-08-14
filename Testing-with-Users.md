@@ -41,6 +41,10 @@ public class PerformanceTestingExample {
 }
 ```
 
+## User Sources
+
+The framework currently supports file-based user sources only. 
+
 ### Files as User Sources
 
 The user sources are provided in the properties file depending on the environment (dev, stage, 
