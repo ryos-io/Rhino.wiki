@@ -18,8 +18,6 @@ In addition to standard providers, the developers may wish to add their custom p
 
 ```java
 @Simulation(name = "Reactive Sleep Test")
-@Runner(clazz = ReactiveHttpSimulationRunner.class)
-@RampUp(startRps = 1, targetRps = 10)
 public class ReactiveSleepTestSimulation {
 
   @Provider(factory = UUIDProvider.class)
