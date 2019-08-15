@@ -10,8 +10,8 @@ public class UploadLoadSimulation {
 
   @Scenario(name = "Cross Region Scenario")
   public void crossRegionTest(UserSession session) {
-      User userUs = session.getUser(); // Primary user provided by current session.
-      User userEu = userProvider.take(); // Secondary user
+      User userUS = session.getUser(); // Primary user provided by current session.
+      User userEU = userProvider.take(); // Secondary user
       // your test with both users.
   }
 }
