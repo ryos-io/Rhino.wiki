@@ -9,7 +9,7 @@ While simulation is running the test metrics can be collected by measurement ins
             .header(X_REQUEST_ID, "Rhino-" + uuid)
             .get();
 
-    measurement.measure("Health API Call", String.valueOf(response.getStatus()));
+    measurement.measure("Health API Call", response.getStatus());
   } 
 ```
 
