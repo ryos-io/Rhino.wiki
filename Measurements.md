@@ -13,11 +13,10 @@ While simulation is running the test metrics can be collected by measurement ins
   } 
 ```
 
-After the test run, the metrics collected will be used in reports and monitoring, if latter is enabled. 
+After the test run, the metrics collected will be used for reports and monitoring. 
 
 As simulations might have multiple scenarios, a scenario might consist of multiple steps that are 
-run sequentially whereas multiple scenarios are run in parallel (This behavior will change in 1.2.0 and scenarios will be run sequentially). After every load generative 
-action/or step you may choose to record the metrics for that action. The values of the scenarios 
+run sequentially. After every load generative action/or step you may choose to record the metrics for that action. The values of the scenarios 
 will be broken down in multiple charts on dashboards: 
 
 ```java
@@ -29,7 +28,7 @@ will be broken down in multiple charts on dashboards:
             .header(X_REQUEST_ID, "Rhino-" + uuid)
             .get();
 
-    measurement.measure("Health API Call", String.valueOf(response.getStatus()));
+    measurement.measure("Health API Call", response.getStatus());
 
     var response = client
             .target(TARGET_VERSION)
@@ -37,6 +36,6 @@ will be broken down in multiple charts on dashboards:
             .header(X_REQUEST_ID, "Rhino-" + uuid)
             .get();
 
-    measurement.measure("Version API Call", String.valueOf(response.getStatus()));
+    measurement.measure("Version API Call", response.getStatus());
   } 
 ````
