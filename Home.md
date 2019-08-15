@@ -21,7 +21,7 @@ With Influx DB and Grafana Integration, you can also monitor the current load te
 ### Integrations
 * [Influx DB Integration](https://github.com/bagdemir/Rhino/wiki/Influx-DB-Integration) - Push the metrics into Influx DB. 
 * [Grafana Integration](https://github.com/bagdemir/Rhino/wiki/Grafana-Integration) - Show the metrics on Grafana. 
-
+* [Gatling Integration](https://github.com/ryos-io/Rhino/wiki/Generating-Gatling-Reports)
 
 
 ### Releases
