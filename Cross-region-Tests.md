@@ -17,3 +17,7 @@ public class UploadLoadSimulation {
 }
 
 ```
+
+The user provider will then give a new EU user back every time the take() method is called. 
+
+Please note that as of 1.6.* the cross-region tests are only supported in scenario mode. 
