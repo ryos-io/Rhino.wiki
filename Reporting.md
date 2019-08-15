@@ -42,3 +42,5 @@ Elapsed : 1 secs ETA : 20:50:35 (duration 5 mins)
                                      Total Request         2 
 ==========================================================================
 ```
+
+Please beware of that simulation log file rotation is still an issue: https://github.com/ryos-io/Rhino/issues/11. So the log file will not be rotated unless you do employ another tool like logrotate. 
