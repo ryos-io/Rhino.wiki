@@ -17,7 +17,7 @@ Gatling generates simulation report:
 
 ```
 GATLING_HOME is set to /Users/bagdemir/Downloads/gatling
-OpenJDK 64-Bit Server VM warning: Option AggressiveOpts was deprecated in version 11.0 and will likely be removed in a future release.
+in a future release.
 Parsing log file(s)...
 Parsing log file(s) done
 Generating reports...
