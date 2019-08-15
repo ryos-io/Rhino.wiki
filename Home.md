@@ -14,6 +14,7 @@ With Influx DB and Grafana Integration, you can also monitor the current load te
 * [Configuration](https://github.com/bagdemir/rhino/wiki/Configuration) - Configure your load testing project.
 * [Test Users in Simulations](https://github.com/bagdemir/rhino/wiki/Testing-with-Users) - Users in Simulations.
 * [Cross-region Tests](https://github.com/ryos-io/Rhino/wiki/Cross-region-Tests) - Writing Simulation for cross-region scenarios.
+* [Manage environments](https://github.com/ryos-io/Rhino/wiki/How-to-Manage-Environments) - Run simulations in DEV, STAGE and PROD environments.
 * [Service Tokens and Service-to-Service Authentication](https://github.com/ryos-io/Rhino/wiki/Service-to-Service-Authentication) - How to enable S2S authentication (OAuth 2.0)
 * [Reporting](https://github.com/bagdemir/Rhino/wiki/Reporting) - Reporting the load metrics.
 * [Measurements](https://github.com/bagdemir/Rhino/wiki/Measurements) - Record measurement. 
