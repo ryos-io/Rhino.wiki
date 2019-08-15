@@ -47,3 +47,4 @@ Reports generated in 7s.
 Please open the following file: /Users/bagdemir/Downloads/gatling/test-run/index.html
 ```
 
+And open up the **index.html** file `/Users/bagdemir/Downloads/gatling/test-run/index.html`:
