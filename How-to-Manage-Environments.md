@@ -6,4 +6,4 @@ dev.oauth.service.clientId=TestService
 dev.oauth.service.clientSecret=123-secret
 ```
 
-Supported environment profiles, in uppercase, **DEV**, **STAGE**, **PROD**. 
+Supported environment profiles, in uppercase, **DEV**, **STAGE**, **PROD** whereas the prefix in properties file are all lowercase.
