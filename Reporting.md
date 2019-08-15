@@ -1,4 +1,4 @@
-The simulation metrics gathered in measurements can be written into simulation log files. So as to enable simulation logging, you need to add `@Logging` annotation to the class:
+If you don't run the load tests in an distributed environment, starting Grafana and Influx DB docker containers on local machine might be cumbersome. In this case, it might be handy to generate simulation reports for local load testing purposes. The Rhino framework provides simulation logging feature to write simulation metrics into a flat file on the disk. To enable simulation logging you will use [@Logging](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/Logging.html) on the Simulation entity. So as to enable simulation logging, you need to add `@Logging` annotation to the class:
 
 ````java
 @Simulation(name = "Server-Status Simulation")
