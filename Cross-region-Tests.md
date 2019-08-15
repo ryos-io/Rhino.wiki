@@ -1,4 +1,4 @@
-To write cross region tests in your simulations, you need to inject a second user by using @UserProvider annotation which has to be in another region than the one provided by the simulation: 
+To write cross region tests in your simulations, you need to inject a second user by using [@UserProvider](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/UserProvider.html) annotation which has to be in another region than the one provided by the simulation: 
 
 ```java
 @Simulation(name = "Cross region test", userRegion = "US")
