@@ -48,3 +48,7 @@ Please open the following file: /Users/bagdemir/Downloads/gatling/test-run/index
 ```
 
 And open up the **index.html** file `/Users/bagdemir/Downloads/gatling/test-run/index.html`:
+
+<p align="center">
+<img src="http://ryos.io/static/gatling_report.png"/>
+</p>
