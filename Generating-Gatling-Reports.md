@@ -54,3 +54,5 @@ And open up the **index.html** file `/Users/bagdemir/Downloads/gatling/test-run/
 <p align="center">
 <img src="http://ryos.io/static/gatling_report.png"/>
 </p>
+
+Please beware of that simulation log file rotation is still an issue: https://github.com/ryos-io/Rhino/issues/11. So the log file will not be rotated unless you do employ another tool like logrotate. 
