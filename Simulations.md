@@ -14,7 +14,7 @@ The simulation above does nothing unless test developer add some *Scenarios* or 
 
 > **_NOTE_**: The Scenario-mode is the default one unless you explicitly set the reactive runner `ReactiveHttpSimulationRunner`. In order to use the DSL mode, you need to add the `@Runner` annotation with the runner instance `ReactiveHttpSimulationRunner` to your Simulation class. 
 
-A Load DSL is the domain specific language describing how the load will be generated against an instance under test. DSL methods are annotated with `@Dsl` whereas the scenarios with `@Scenario` annotation. The main difference is that the DSL methods are called just once to evaluate the DSL described in the method, the framework will then materialize the DSL into reactive components. However, `@Scenario` methods will be run every time the framework needs to generate load. 
+Scenarios are default load testing instances in Rhino load testing framework. In addition to Scenarios, load tests can be written in terms of DSL, that is Load DSL.  A Load DSL is the domain specific language describing how the load will be generated against an instance under test. DSL methods are annotated with `@Dsl` whereas the scenarios with `@Scenario` annotation. The main difference is that the DSL methods are called just once to evaluate the DSL described in the method, the framework will then materialize the DSL into reactive components. However, `@Scenario` methods will be run every time the framework needs to generate load. 
 
 ```java
   @Scenario(name = "Foo")
