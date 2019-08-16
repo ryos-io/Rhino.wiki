@@ -10,6 +10,50 @@ public class PerformanceTestingExample {
 
 The simulation above does nothing unless test developer add some *Scenarios* or *DSLs* into it. A scenario is a method annotated with `@Scenario` annotation and contains the actual load generator implementation whereas a DSL is the definition of the test i.e describing how to run tests whereas scenarios contain what to run. Scenario methods will be run by the framework threads sequentially. The number of threads can be configured in framework's configuration file. If you prefer to use DSLs, then the DSL methods annotated with `@Dsl` annotations, will be materialised into reactive components.
 
+### Working with Scenarios 
+
+A `Simulation` entity starts with `@Simulation` annotation with a name attribute, that indicates which test to run, and at the same time identifies the simulation in reporting. The name must be unique. The `@Simulation` annotation is followed by `@UserRepository`. 
+
+A `Simulation` might consist of multiple scenarios which are sequentially executed during simulation:
+
+```java
+@Simulation(name = "Server-Status Simulation")
+@UserRepository(factory = OAuthUserRepositoryFactory.class)
+public class RhinoEntity {
+
+  private final Client client = ClientBuilder.newClient();
+
+  @Scenario(name = "Health")
+  public void performHealth(Measurement measurement, UserSession userSession) {
+    var simUser = (OAuthUser) userSession.getUser();
+    var response = client
+            .target(TARGET)
+            .request()
+            .header(AUTHORIZATION, "Bearer " + simUser.getToken())
+            .get();
+
+    measurement.measure("Health API Call", String.valueOf(response.getStatus()));
+  }
+}
+```
+
+The name of the simulation is important. In a performance and load testing project, probably 
+you would create multiple simulations so Rhino does need to know once it starts which simulation is to be run by the simulation name provided, so they must be unique. 
+
+### Users in Simulations
+
+The framework streams [User](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/users/data/User.html) instances as tokens through the load generation loop. It creates a token in the loop for each user and having the user representation itself, we call that token [UserSession](https://github.com/ryos-io/Rhino/wiki/Sessions), and let the tokens loop through the load generation pipeline. Load generation loop consists of user defined scenarios which are executed with the [UserSession](https://github.com/ryos-io/Rhino/wiki/Sessions). Once all scenarios are executed, the framework starts from the beginning with a fresh token. 
+
+User sessions are also contextual object which can be used to store data to share among scenarios. After a loop completes, the user session will be discarded and for the next loop a fresh instance will be created. 
+
+<p align="center">
+  <img src="https://github.com/ryos-io/Rhino/blob/master/rhino-wiki/load_generation_loop.png" />
+</p>
+
+The prepare and clean-up steps will be run for each user right before the simulation starts, and after the simulation completes. Prepare and clean-up steps are handy if you want to set up simulations and clean up resources after the simulation.
+
+Your test scenarios might not require any users, in this case the framework creates synthetic users under the hood to make the load generation loop run. 
+
 ### Scenarios vs. DSL
 
 > **_NOTE_**: The Scenario-mode is the default one unless you explicitly set the reactive runner `ReactiveHttpSimulationRunner`. In order to use the DSL mode, you need to add the `@Runner` annotation with the runner instance `ReactiveHttpSimulationRunner` to your Simulation class. 
@@ -67,51 +111,6 @@ public class ReactiveBasicHttpGetSimulation {
 If you omit the `Runner` annotation then the default mode is the Scenario-mode. 
 
 > **_NOTE_**: The reactive runner and the Load DSL is still in Beta. Mehr information on [LoadDSL](https://github.com/ryos-io/Rhino/wiki/Reactive-Tests-and-Load-DSL).
-
-### Working with Scenarios 
-
-A `Simulation` entity starts with `@Simulation` annotation with a name attribute, that indicates which test to run, and at the same time identifies the simulation in reporting. The name must be unique. The `@Simulation` annotation is followed by `@UserRepository`. 
-
-A `Simulation` might consist of multiple scenarios which are sequentially executed during simulation:
-
-```java
-@Simulation(name = "Server-Status Simulation")
-@UserRepository(factory = OAuthUserRepositoryFactory.class)
-public class RhinoEntity {
-
-  private final Client client = ClientBuilder.newClient();
-
-  @Scenario(name = "Health")
-  public void performHealth(Measurement measurement, UserSession userSession) {
-    var simUser = (OAuthUser) userSession.getUser();
-    var response = client
-            .target(TARGET)
-            .request()
-            .header(AUTHORIZATION, "Bearer " + simUser.getToken())
-            .get();
-
-    measurement.measure("Health API Call", String.valueOf(response.getStatus()));
-  }
-}
-```
-
-The name of the simulation is important. In a performance and load testing project, probably 
-you would create multiple simulations so Rhino does need to know once it starts which simulation is to be run by the simulation name provided, so they must be unique. 
-
-### Users in Simulations
-
-The framework streams [User](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/users/data/User.html) instances as tokens through the load generation loop. It creates a token in the loop for each user and having the user representation itself, we call that token [UserSession](https://github.com/ryos-io/Rhino/wiki/Sessions), and let the tokens loop through the load generation pipeline. Load generation loop consists of user defined scenarios which are executed with the [UserSession](https://github.com/ryos-io/Rhino/wiki/Sessions). Once all scenarios are executed, the framework starts from the beginning with a fresh token. 
-
-User sessions are also contextual object which can be used to store data to share among scenarios. After a loop completes, the user session will be discarded and for the next loop a fresh instance will be created. 
-
-<p align="center">
-  <img src="https://github.com/ryos-io/Rhino/blob/master/rhino-wiki/load_generation_loop.png" />
-</p>
-
-The prepare and clean-up steps will be run for each user right before the simulation starts, and after the simulation completes. Prepare and clean-up steps are handy if you want to set up simulations and clean up resources after the simulation.
-
-Your test scenarios might not require any users, in this case the framework creates synthetic users under the hood to make the load generation loop run. 
-
 ### Preparing and Cleaning up
 
 You can also add an initialisation step by providing a set-up method which is annotated with `@Before` annotation that is run before every scenario in every loop. It is handy to have a `@Before` method to allocate some resources, that your scenario might depend upon. Like `@Before` the Rhino framework also provides an `@After` annotation is used to clean-up resources. `@After` method is run after every scenario method. 
