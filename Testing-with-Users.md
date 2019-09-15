@@ -19,7 +19,7 @@ You can run load and performance tests without users though. In this case, you j
 `@UserRepostory` annotation. Testing without users is handy if you want to 
 generate loads for API endpoints like healthcheck which does not require any authentication.  
 
-### Users in Simulations
+### Enable Users in Simulations
 
 If you are testing web services, the workflows implemented in the service are triggered by users or other client services, that are authorised to do so. In an enterprise services landscape, the most broadly used framework to authorise users and clients is OAuth 2.0. Rhino load testing framework is capable to manage load testing users, and make them logged in against an authorization server under the hood. OAuth users are 
 stored in user repositories from which the framework queries so many users as configured 
@@ -36,8 +36,8 @@ public class PerformanceTestingExample {
 [@Simulation](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/Simulation.html) annotation accepts `maxNumberOfUsers` attribute which defines how many users the simulation requires and `userRegion` that is the region of the primary user injected to the scenario-methods (or carried in the user session throughout the load generation loop). 
 
 UserRepository annotation defines a factory attribute, that you can provide with a factory for user 
-repositories. If it is omitted, then the default factory implementation, that creates a new instance of 
-DefaultUserRepositoryImpl, generates dummy users for test run:
+repositories. If the annotation is omitted, then the default factory implementation which creates a new instance of 
+DefaultUserRepositoryImpl, generates pseudo users to get test run:
 
 ```java
 @Simulation(name = "Sample-Simulation")
