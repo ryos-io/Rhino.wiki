@@ -17,11 +17,7 @@ authorization server. In this case, user's access token is to be sent as
 
 You can run load and performance tests without users though. In this case, you just need to omit 
 `@UserRepostory` annotation. Testing without users is handy if you want to 
-generate loads for API endpoints like healthcheck which does not require any authentication. 
-However, the web services which take on the role as resource server require authenticated users to 
-process the requests.
-
-Every simulation is run by some user regardless of having a user repository. If the developer does not need users, the framework generates synthetic ones to be able to run the load test. 
+generate loads for API endpoints like healthcheck which does not require any authentication.  
 
 ### Users in Simulations
 
