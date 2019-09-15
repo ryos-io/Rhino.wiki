@@ -1,7 +1,11 @@
-Each Rhino Simulation will be run by a single user (primary user) which is the consumer of the API. The test users might be subject to authorization to perform operations provided by the web service, therefore the framework does 
+Each Rhino Simulation is run by a single user (primary user) which is the consumer of the API, so every simulation needs user sources to run. A user source provides with a list of users with some attributes like login credentials, in case of that they need to log in before they are able to make a request, region, etc. Depending on the type of the user source, users might be stored in a Database, Vault, or flat file which is distributed with the Docker container along with the load testing executable.
+
+The test users might be subject to authorization to perform operations provided by the web service, therefore the framework does 
 provide developers with `OAuthUserRepository` implementation to log in users against an 
-authorization server. In this case, the access token can be send as 
-Bearer token in Authorization header in load tests scenarios. To enable users for your simulation, simulation entities must have `@UserRepostory` annotation and declare a factory for repository implementations:
+authorization server. In this case, user's access token is to be sent as 
+`Bearer` token in Authorization header in load tests scenarios. 
+
+To enable users for your simulation, simulation entities must have `@UserRepostory` annotation and declare a factory for repository implementations:
 
 ```java
 @UserRepository(factory = OAuthUserRepositoryFactory.class)
