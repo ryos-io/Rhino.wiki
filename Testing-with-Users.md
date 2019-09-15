@@ -4,6 +4,8 @@ Each Rhino Simulation is run by a single user (primary user) which is the consum
 <img src="https://github.com/ryos-io/Rhino/blob/master/rhino-wiki/uml_users.jpg" width="480"/>
 </p>
 
+Users are provided by user sources and managed by user repositories. User repositories controls the life cycle of users i.e they decide when a user is to be returned upon request from a Simulation.
+
 The test users might be subject to authorization to perform operations provided by the web service, therefore the framework does 
 provide developers with `OAuthUserRepository` implementation to log in users against an 
 authorization server. In this case, user's access token is to be sent as 
