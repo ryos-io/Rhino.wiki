@@ -21,8 +21,8 @@ generate loads for API endpoints like healthcheck which does not require any aut
 
 ### Users in Simulations
 
-If you are testing web services, the workflows implemented in the service are triggered by users or other client services, that are authorised to do so. In an enterprise services landscape, the most broadly used framework to authorise users and clients is OAuth 2.0. Rhino load testing framework is capable to manage load testing users, and make them logged in against an authorization server under the hood. The OAuth users are 
-stored in user repositories from which the framework asks for so many users as it is configured 
+If you are testing web services, the workflows implemented in the service are triggered by users or other client services, that are authorised to do so. In an enterprise services landscape, the most broadly used framework to authorise users and clients is OAuth 2.0. Rhino load testing framework is capable to manage load testing users, and make them logged in against an authorization server under the hood. OAuth users are 
+stored in user repositories from which the framework queries so many users as configured 
 in `@Simulation` annotation:
 
 ```java
