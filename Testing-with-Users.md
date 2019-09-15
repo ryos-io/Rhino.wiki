@@ -6,6 +6,8 @@ Each Rhino Simulation is run by a single user (primary user) which is the consum
 
 Users are provided by user sources and managed by user repositories. User repositories controls the life cycle of users i.e they decide when a user is to be returned upon request from a Simulation.
 
+UserRepository annotation is optional if your simulations do not require any user. If you omit the user repository, the framework creates a default repository instance to generate pseudo users which make the load generation pipeline work.
+
 The test users might be subject to authorization to perform operations provided by the web service, therefore the framework does 
 provide developers with `OAuthUserRepository` implementation to log in users against an 
 authorization server. In this case, user's access token is to be sent as 
