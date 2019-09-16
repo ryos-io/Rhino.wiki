@@ -47,7 +47,7 @@ public class PerformanceTestingExample {
 
 ## User Sources
 
-The framework currently supports file-based user sources only. 
+A user source is an instance e.g database, flat file, etc. where users can be loaded into user repositories where their life cycle will be managed. The framework currently supports file-based user sources only. 
 
 ### Files as User Sources
 
