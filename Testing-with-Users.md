@@ -53,10 +53,11 @@ A user source is an instance e.g database, flat file, etc. where users can be lo
 stage.users.source=file
 stage.auth.userSource=classpath:///test_users.csv
 
+stage.users.source=file
 prod.auth.userSource=files:///usr/local/myrhino/test_users.csv
 ```
 
-`stage.users.source=file` indicates that the user source type is file based. 
+`stage.users.source=file` indicates that the user source type is file based so the users can be located in the file set by **stage.auth.userSource**. 
 
 ### CSV files as User Source
 
