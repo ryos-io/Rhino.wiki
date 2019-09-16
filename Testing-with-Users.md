@@ -61,7 +61,7 @@ prod.auth.userSource=files:///usr/local/myrhino/test_users.csv
 
 ### CSV files as User Source
 
-CSV user source does contain a list of users with username, password and scope:
+CSV user source does contain a list of users with username, password, scope and region:
 
 ```
 user;password;scope;region
@@ -71,10 +71,10 @@ user;password;scope;region
 |---|---|
 |  user | Username  |
 |  pass |  Password |
-|  scope | Scope of the user.  |
-|  region | US  |
+|  scope | OAuth scope of the user.  |
+|  region | Region id e.g US, EU, etc.  |
 
-an example of user's csv file:
+an example of user's csv file might look like as follows:
 ```
 testuser_us1@ryos.io;password123;openid;US
 testuser_us2@ryos.io;password123;openid;US
@@ -85,7 +85,6 @@ testuser_us6@ryos.io;password123;openid;US
 testuser_eu1@ryos.io;password123;openid;EU
 testuser_eu2@ryos.io;password123;openid;EU
 testuser_eu3@ryos.io;password123;openid;EU
-
 ```
 
 ### Accessing Users in Tests
