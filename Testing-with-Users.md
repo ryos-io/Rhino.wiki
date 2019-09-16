@@ -47,12 +47,7 @@ public class PerformanceTestingExample {
 
 ## User Sources
 
-A user source is an instance e.g database, flat file, etc. where users can be loaded into user repositories where their life cycle will be managed. The framework currently supports file-based user sources only. 
-
-### CSV files as User Source
-
-The user sources are provided in the properties file depending on the environment (dev, stage, 
-prod):
+A user source is an instance e.g database, flat file, etc. where users can be loaded into user repositories where their life cycle will be managed. The type of user source and the location of it are configured in the properties file depending on the environment (dev, stage, prod):
 
 ```properties
 stage.users.source=file
@@ -60,6 +55,8 @@ stage.auth.userSource=classpath:///test_users.csv
 ```
 
 `stage.users.source=file` indicates that the user source type is file based. 
+
+### CSV files as User Source
 
 The classpath user source contains a list of users with username, password and scope:
 
