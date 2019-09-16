@@ -33,7 +33,7 @@ public class PerformanceTestingExample {
 }
 ```
 
-[@Simulation](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/Simulation.html) annotation accepts `maxNumberOfUsers` attribute which defines how many users the simulation requires and `userRegion` that is the region of the primary user injected to the scenario-methods (or carried in the user session throughout the load generation loop). 
+[@Simulation](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/Simulation.html) annotation accepts **maxNumberOfUsers** attribute which defines how many users the simulation requires and **userRegion** that is the region of the primary user injected to the scenario-methods (or carried in the user session throughout the load generation loop). 
 
 UserRepository annotation defines a factory attribute, that you can provide with a factory for user 
 repositories. If the annotation is omitted, then the default factory implementation which creates a new instance of 
