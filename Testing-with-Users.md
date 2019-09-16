@@ -57,7 +57,7 @@ stage.users.source=file
 prod.auth.userSource=files:///usr/local/myrhino/test_users.csv
 ```
 
-`stage.users.source=file` indicates that the user source type is file based so the users can be located in the file set by **stage.auth.userSource**. 
+**stage.users.source=file** indicates that the user source type is file based so the users can be located in the file set by **stage.auth.userSource**. 
 
 ### CSV files as User Source
 
