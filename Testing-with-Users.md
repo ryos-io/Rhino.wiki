@@ -49,7 +49,7 @@ public class PerformanceTestingExample {
 
 A user source is an instance e.g database, flat file, etc. where users can be loaded into user repositories where their life cycle will be managed. The framework currently supports file-based user sources only. 
 
-### Files as User Sources
+### CSV files as User Source
 
 The user sources are provided in the properties file depending on the environment (dev, stage, 
 prod):
