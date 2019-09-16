@@ -1,4 +1,4 @@
-Rhino is environment aware so you can start your simulations and the simulation applications in a certain environment set-up by passing the application parameter with `-Dprofile=DEV`. Environment-aware configurations are prefixed with `<env>.<configuration>=<configuration value>`:
+Rhino is environment aware so you can start your simulations and the simulation applications in a certain environment set-up by passing the application parameter with **-Dprofile=DEV**. Environment-aware configurations are prefixed with `<env>.<configuration>=<configuration value>`:
 
 ```properties
 dev.oauth.service.authentication=true
