@@ -25,7 +25,7 @@ developers to create new Rhino performance testing projects from the scratch:
 $ mvn archetype:generate \
   -DarchetypeGroupId=io.ryos.rhino \
   -DarchetypeArtifactId=rhino-archetype \
-  -DarchetypeVersion=1.6.2 \
+  -DarchetypeVersion=1.7.1 \
   -DgroupId=com.acme \
   -DartifactId=my-foo-load-tests
 ```
