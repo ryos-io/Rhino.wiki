@@ -30,6 +30,17 @@ This section is pertaining to the **Load DSL mode**, and demonstrates how to use
   }
 ```
 
+#### Please Note
+Since accessing service token has been so painful, Rhino provides a new provider, OAuthServiceProvider,  available from the version [1.8.0](https://github.com/ryos-io/Rhino/pull/130).
+
+```java
+
+  @Provider(factory = OAuthServiceProvider.class)
+  private OAuthServiceProvider serviceProvider;
+
+```
+
+
 ### Using S2S in Load DSL
 
 In web services environment, it is a common practice that client services send a service token along with the user' access tokens to APIs being tested. In this case, one of the tokens is used in `Authorization` header as `Bearer` token whereas the other token is sent in a custom header to the backend, e.g `X-Service-Token`. Other option is to send the service token with Authorization header and to use a custom one for the user's access token. The test developer can set the type of the **Bearer** which is sent in Authorization header with the configuration: `dev.oauth.bearer` whereas the `dev.oauth.headerName` defines the name of the non-bearer token. The following example demonstrates the service token being as bearer, whereas the `X-User-Token` is being used for the user token:
