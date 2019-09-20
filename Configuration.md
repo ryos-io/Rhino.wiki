@@ -43,43 +43,43 @@ Please keep in mind that "auth.*" properties are bound to environments. So, they
 |  Property | Description |
 |---|---|
 | **{env}.users.source** | file or vault. Vault support is in Beta. |
-| **{env}.auth.endpoint**  | Authorization server endpoint |
-| **{env}.auth.clientId** |  Client id for user login |
-| **{env}.auth.clientSecret** | Client secret for user login  |
-| **{env}.auth.apiKey** |  Api key if the service behind the Gateway  |
-| **{env}.auth.grantType** | Grant type |
+| **{env}.auth.endpoint**  | Authorization server endpoint. |
+| **{env}.auth.clientId** |  Client id for user login. |
+| **{env}.auth.clientSecret** | Client secret for user login.  |
+| **{env}.auth.apiKey** |  Api key if the service behind the Gateway.  |
+| **{env}.auth.grantType** | Grant type. |
 | **{env}.auth.userSource** |  Path to user source. Core SDK currently supports only classpath CSV files e.g classpath:///test_users.csv  |
 
 For service-to-service authentication please refer to [S2S Authentication](https://github.com/ryos-io/Rhino/wiki/Service-to-Service-Authentication) section.
 
 |  Property | Description |
 |---|---|
-| **{env}.oauth.service.authentication** | **true** or **false** to enable service token authentication |
+| **{env}.oauth.service.authentication** | **true** or **false** to enable service token authentication. |
 | **{env}.oauth.service.clientId** | Client id. |
-| **{env}.oauth.service.clientSecret** | Client secret to log in the client against authorization server |
+| **{env}.oauth.service.clientSecret** | Client secret to log in the client against authorization server. |
 | **{env}.oauth.service.grantType** | grant type, "authorization_code" is the only supported grant type as of 1.7.1 |
-| **{env}.oauth.service.clientCode** | Client code to log in the client against authorization server |
+| **{env}.oauth.service.clientCode** | Client code to log in the client against authorization server. |
 | **{env}.oauth.bearer** | Bearer token type, "user" for user token or "service" for service token. |
-| **{env}.oauth.headerName** | The name of the custom header e.g X-User-Token if bearer is used for service token|
+| **{env}.oauth.headerName** | The name of the custom header e.g X-User-Token if bearer is used for service token. |
 
 ### Influx DB Configuration
 
 |  Property | Description |
 |---|---|
 | **db.influx.url** |  Influx DB endpoint. |
-| **db.influx.dbName** | Metrics db name  |
-| **db.influx.username** | DB username |
-| **db.influx.password** |  DB Password |
+| **db.influx.dbName** | Metrics db name. |
+| **db.influx.username** | DB username. |
+| **db.influx.password** |  DB Password. |
 | **db.influx.batch.actions** | The number of metrics sent in batches.  |
-| **db.influx.batch.duration** | Wait time till the batch will be sent regardless of the size of it |
-| **db.influx.policy** |  [Retention policy](https://docs.influxdata.com/influxdb/v1.7/concepts/glossary/#retention-policy-rp) found in Influx DB |
+| **db.influx.batch.duration** | Wait time till the batch will be sent regardless of the size of it. |
+| **db.influx.policy** |  [Retention policy](https://docs.influxdata.com/influxdb/v1.7/concepts/glossary/#retention-policy-rp) found in Influx DB. |
 
 ### Grafana Configuration
 
 |  Property | Description |
 |---|---|
-| **grafana.endpoint** | Grafana endpoint, e.g http://localhost:3000  |
-| **grafana.token** | Grafana access token |
+| **grafana.endpoint** | Grafana endpoint, e.g http://localhost:3000 . |
+| **grafana.token** | Grafana access token. |
 
 ### Parallelism in Scenario-mode 
 
@@ -91,7 +91,7 @@ For service-to-service authentication please refer to [S2S Authentication](https
 
 |  Property | Description |
 |---|---|
-| **http.maxConnections** | Number of connections the HTTP client can handle in reactive mode |
+| **http.maxConnections** | Number of connections the HTTP client can handle in reactive mode. |
 | **http.connectTimeout** | Return the maximum time in millisecond an the Http client can wait when connecting to a remote host. |
 | **http.readTimeout** | The maximum time in millisecond an Http client can stay idle. |
 | **http.handshakeTimeout** | Return the maximum time in millisecond an Http client waits until the client-service handshake is completed. |
