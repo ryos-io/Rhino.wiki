@@ -28,7 +28,7 @@ db.influx.password=
 
 # Grafana Integration
 grafana.endpoint=http://localhost:3000
-grafana.token="<token with write access obtained from Grafana under Configuration -> API Keys >"
+grafana.token="<token with write access obtained from Grafana."
 
 ```
 Please keep in mind that "auth.*" properties are bound to environments. So, they must be prefixed by environment labels: **dev**, **stage** or **prod** are valid values.
