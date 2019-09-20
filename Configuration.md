@@ -52,6 +52,16 @@ Please keep in mind that "auth.*" properties are bound to environments. So, they
 
 For service-to-service authentication please refer to [S2S Authentication](https://github.com/ryos-io/Rhino/wiki/Service-to-Service-Authentication) section.
 
+|  Property | Description |
+|---|---|
+| **{env}.oauth.service.authentication** | **true** or **false** to enable service token authentication |
+| **{env}.oauth.service.clientId** | Client id. |
+| **{env}.oauth.service.clientSecret** | Client secret to log in the client against authorization server |
+| **{env}.oauth.service.grantType** | grant type, "authorization_code" is the only supported grant type as of 1.7.1 |
+| **{env}.oauth.service.clientCode** | Client code to log in the client against authorization server |
+| **{env}.oauth.bearer** | Bearer token type, "user" for user token or "service" for service token. |
+| **{env}.oauth.headerName** | The name of the custom header e.g X-User-Token if bearer is used for service token|
+
 ### Influx DB Configuration
 
 |  Property | Description |
@@ -60,6 +70,9 @@ For service-to-service authentication please refer to [S2S Authentication](https
 | **db.influx.dbName** | Metrics db name  |
 | **db.influx.username** | DB username |
 | **db.influx.password** |  DB Password |
+| **db.influx.batch.actions** | The number of metrics sent in batches.  |
+| **db.influx.batch.duration** | Wait time till the batch will be sent regardless of the size of it |
+| **db.influx.policy** |  [Retention policy](https://docs.influxdata.com/influxdb/v1.7/concepts/glossary/#retention-policy-rp) found in Influx DB |
 
 ### Grafana Configuration
 
