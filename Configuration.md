@@ -84,6 +84,6 @@ For service-to-service authentication please refer to [S2S Authentication](https
 | **http.handshakeTimeout** | Return the maximum time in millisecond an Http client waits until the client-service handshake is completed. |
 | **http.requestTimeout** | Return the maximum time in millisecond an Http client waits until the response is completed. |
 
-### Accessing Configurations
+### Accessing Configurations in Simulations
 
-The configurations can be access through SimulationConfig instance in Simulation instances which provides static getter methods. 
+The configurations can be access through [SimulationConfig](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/SimulationConfig.html) instance in Simulation instances which provides static getter methods. 
