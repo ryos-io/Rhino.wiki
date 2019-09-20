@@ -76,9 +76,9 @@ For service-to-service authentication please refer to [S2S Authentication](https
 |  Property | Description |
 |---|---|
 | **db.influx.url** |  Influx DB endpoint. |
-| **db.influx.dbName** | Metrics db name. |
-| **db.influx.username** | DB username. |
-| **db.influx.password** |  DB Password. |
+| **db.influx.dbName** | Database name. |
+| **db.influx.username** | Influx DB username. |
+| **db.influx.password** |  Influx DB Password. |
 | **db.influx.batch.actions** | The number of metrics sent in batches.  |
 | **db.influx.batch.duration** | Wait time till the batch will be sent regardless of the size of it. |
 | **db.influx.policy** |  [Retention policy](https://docs.influxdata.com/influxdb/v1.7/concepts/glossary/#retention-policy-rp) found in Influx DB. |
