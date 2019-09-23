@@ -15,7 +15,7 @@ The simulation above does nothing unless test developer add some *Scenarios* or 
 runner.parallelisim=10
 ```
 
-If you prefer to use DSLs, then the DSL methods annotated with `@Dsl` annotations, will be materialised into reactive components.
+If you prefer to use DSLs, then the DSL methods which are annotated with `@Dsl` annotation, will be materialised into reactive components, so you will not need to control the parallelization level since the reactive framework will take care about it for you. 
 
 ### Working with Scenarios 
 
