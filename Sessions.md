@@ -29,7 +29,7 @@ Sessions contain also information about the user:
 
 ## Simulation Sessions
 
-Simulation session is a contextual object to store information during the simulation's lifetime. The data stored in the simulation session is available during the testing session. It is accessible through user session instances which are injected into the scenario methods: 
+Simulation session is a contextual object to store information during the simulation's lifetime. In contrast to the user sessions, the data stored in the simulation session is available during the testing session. It is accessible through user session instances which are injected into the scenario methods: 
 
 ```java
    userSession.getSimulationSession()
