@@ -8,20 +8,14 @@ public class PerformanceTestingExample {
 }
 ```
 
-The simulation above does nothing unless test developer add some *Scenarios* or *DSLs* into it. A scenario is a method annotated with `@Scenario` annotation and contains the actual load generator implementation whereas a DSL is the definition of a test i.e describing how to run tests. Scenario methods is run by the framework threads sequentially. The number of threads can be configured in framework's configuration file: 
+The simulation above does nothing unless test developer add some *Scenarios* or *DSLs* into it. A scenario is a method annotated with `@Scenario` annotation and contains the actual load generator implementation whereas a DSL is the definition of a test i.e describing how to run tests. Scenario methods is run by the framework threads sequentially. Number of threads in scenario mode can be configured in framework's configuration file: 
 
 ```properties
 # Number of threads will be employed to run scenarios.
 runner.parallelisim=10
 ```
 
-If you prefer to use DSLs, then the DSL methods which are annotated with `@Dsl` annotation, will be materialised into reactive components, so you will not need to control the parallelization level since the reactive framework will take care about it for you. 
-
-### Working with Scenarios 
-
-A `Simulation` entity starts with `@Simulation` annotation with a name attribute, that indicates which test to run, and at the same time identifies the simulation in reporting. The name must be unique. The `@Simulation` annotation is followed by `@UserRepository`. 
-
-A `Simulation` might consist of multiple scenarios which are sequentially executed during simulation:
+A `Simulation` entity starts with `@Simulation` annotation with a name attribute, that indicates which test to run, and at the same time identifies the simulation in reporting. The name must be unique. The `@Simulation` annotation is followed by `@UserRepository`:
 
 ```java
 @Simulation(name = "Server-Status Simulation")
@@ -46,6 +40,15 @@ public class RhinoEntity {
 
 The name of the simulation is important. In a performance and load testing project, probably 
 you would create multiple simulations so Rhino does need to know once it starts which simulation is to be run by the simulation name provided, so they must be unique. 
+
+If you prefer to use DSLs, then the DSL methods which are annotated with `@Dsl` annotation, will be materialised into reactive components, so you will not need to control the parallelization level since the reactive framework will take care about it for you:
+
+```java
+  @Dsl(name = "Upload File")
+  public LoadDsl singleTestDsl() {
+  }
+```
+More about [Load DSL](https://github.com/ryos-io/Rhino/wiki/Reactive-Tests-and-Load-DSL).
 
 ### Users in Simulations
 
@@ -118,6 +121,7 @@ public class ReactiveBasicHttpGetSimulation {
 If you omit the `Runner` annotation then the default mode is the Scenario-mode. 
 
 > **_NOTE_**: The reactive runner and the Load DSL is still in Beta. Mehr information on [LoadDSL](https://github.com/ryos-io/Rhino/wiki/Reactive-Tests-and-Load-DSL).
+
 ### Preparing and Cleaning up
 
 You can also add an initialisation step by providing a set-up method which is annotated with `@Before` annotation that is run before every scenario in every loop. It is handy to have a `@Before` method to allocate some resources, that your scenario might depend upon. Like `@Before` the Rhino framework also provides an `@After` annotation is used to clean-up resources. `@After` method is run after every scenario method. 
