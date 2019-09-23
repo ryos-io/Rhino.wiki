@@ -1,4 +1,4 @@
-Rhino supports multi-test scenarios by providing secondary user with ** OAuthUserProvider** injection. To write cross-region tests in your simulations, you need to inject a second user by using [@UserProvider](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/UserProvider.html) annotation which has to be in another region than the one provided by the simulation, that is the primary user: 
+Rhino supports multi-user test scenarios by creating secondary users through ** OAuthUserProvider**. To write cross-region tests in your simulations, you need to inject a secondary user into Simulation by using [@UserProvider](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/UserProvider.html) annotation which must be in another region than the primary user provided by the simulation: 
 
 ```java
 @Simulation(name = "Cross region test", userRegion = "US")
