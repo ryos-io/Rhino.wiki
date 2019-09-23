@@ -52,7 +52,7 @@ More about [Load DSL](https://github.com/ryos-io/Rhino/wiki/Reactive-Tests-and-L
 
 ### Users in Simulations
 
-The framework streams [User](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/users/data/User.html) instances as tokens through the load generation loop. It creates a token in the loop for each user and having the user representation itself, we call that token [UserSession](https://github.com/ryos-io/Rhino/wiki/Sessions), and let the tokens loop through the load generation pipeline. Load generation loop consists of user defined scenarios which are executed with the [UserSession](https://github.com/ryos-io/Rhino/wiki/Sessions). Once all scenarios are executed, the framework starts from the beginning with a fresh token. 
+The framework streams [UserSession](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/data/UserSession.html) instances as tokens through the load generation loop. It creates a new [UserSession](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/data/UserSession.html) for each user and let them loop through the load generation cycle. Load generation cycle consists of user created scenarios which are executed with the [UserSession](https://github.com/ryos-io/Rhino/wiki/Sessions). Once all scenarios are executed in the load generation cycle, the framework starts from the beginning with a new user session. 
 
 User sessions are also contextual object which can be used to store data to share among scenarios. After a loop completes, the user session will be discarded and for the next loop a fresh instance will be created. 
 
