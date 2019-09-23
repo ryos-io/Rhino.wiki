@@ -1,4 +1,4 @@
-If you don't run the load tests in a distributed environment, starting Grafana and Influx DB docker containers on local machine might be cumbersome. In this case, it might be handy to generate simulation reports for local load testing purposes. The Rhino framework provides simulation logging feature to write simulation metrics into a flat file on the disk. To enable simulation logging you will use [@Logging](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/Logging.html) on the Simulation entity.
+The Rhino framework provides simulation logging feature to write simulation metrics into a flat file on the disk. To enable simulation logging you will use [@Logging](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/Logging.html) on the Simulation entity.
 
 You can use as logging formatter [GatlingSimulationLogFormatter](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/reporting/GatlingSimulationLogFormatter.html) to generate Gatling simulation log files:
 
