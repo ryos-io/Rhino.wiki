@@ -1,4 +1,4 @@
-Rhino can send simulation metrics to Influx DB instance over Influx DB API. To enable Influx DB integration, you can use `@InfluxDB` annotation on simulation entity:
+Rhino can send simulation metrics to Influx DB by using Influx DB API. To enable Influx DB integration, you need to add `@InfluxDB` annotation on simulation entity:
 
 ```java
 @Simulation(name = "Server-Status Simulation Without User")
