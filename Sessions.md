@@ -4,7 +4,7 @@ Sessions are contextual objects to keep state during scenario and simulation exe
 
 Rhino creates [UserSession](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/data/UserSession.html) instances as tokens to loop through the load generation pipeline to generate load. The framework creates a new UserSession for each user. It lets UserSession instances stream through the load generation loop. Load generation loop consists of user created scenario methods which are executed for the active UserSession. Once all scenarios are executed, the framework starts from the beginning with a new token, so the UserSession instance will be discarded. 
 
-User sessions are also contextual object which can be used to store data to share among scenarios. After a loop completes, the user session will be discarded and for the next loop a fresh instance will be created. In non-reactive mode, a simulation might contain multiple scenarios in its scope. The scenario methods will then be executed sequentially by the framework while accepting the session instances as method arguments. This will give test developers the opportunity to add some object into the sessions context where the next scenarios are able to pick up from:
+User sessions are contextual object which can be used to store data to share among scenario methods. In non-reactive mode (scenario mode), a simulation might contain multiple scenario methods in its scope. The scenario methods will then be executed sequentially by the framework while passing the user session instances as method arguments. This will give test developers the opportunity to add some object into the sessions context where the next scenarios are able to pick up from:
 
 ```java
   @Scenario(name = "Scenario 1")
