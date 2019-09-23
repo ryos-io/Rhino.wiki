@@ -8,7 +8,14 @@ public class PerformanceTestingExample {
 }
 ```
 
-The simulation above does nothing unless test developer add some *Scenarios* or *DSLs* into it. A scenario is a method annotated with `@Scenario` annotation and contains the actual load generator implementation whereas a DSL is the definition of the test i.e describing how to run tests whereas scenarios contain what to run. Scenario methods will be run by the framework threads sequentially. The number of threads can be configured in framework's configuration file. If you prefer to use DSLs, then the DSL methods annotated with `@Dsl` annotations, will be materialised into reactive components.
+The simulation above does nothing unless test developer add some *Scenarios* or *DSLs* into it. A scenario is a method annotated with `@Scenario` annotation and contains the actual load generator implementation whereas a DSL is the definition of a test i.e describing how to run tests. Scenario methods is run by the framework threads sequentially. The number of threads can be configured in framework's configuration file: 
+
+```properties
+# Number of threads will be employed to run scenarios.
+runner.parallelisim=10
+```
+
+If you prefer to use DSLs, then the DSL methods annotated with `@Dsl` annotations, will be materialised into reactive components.
 
 ### Working with Scenarios 
 
