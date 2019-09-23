@@ -14,6 +14,6 @@ Scenarios are the methods which contain the load testing implementation. A simul
   }
 ```
 
-In this example the scenario method is supposed to make a get request on target with request header defined. You can use arbitrary code snippet in scenario methods. 
+In this example above, the scenario method will make a get request on target with request header defined. You can use arbitrary code snippet in scenario methods. 
 
 The scenarios will be executed by threads leased from the threadpool underlying the framework of which number of threads can be configured in properties file. Please refer to [Parallelization](https://github.com/ryos-io/Rhino/wiki/Parallelization) section. 
