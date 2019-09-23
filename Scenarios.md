@@ -1,4 +1,4 @@
-Scenarios are the methods which enclose the load testing implementation. A simulation might contain multiple scenarios which are run sequentially. The scenario methods are to be annotated with [@Scenario](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/Scenario.html) annotation in simulations which takes a name attribute. The name will be used in measurements and reporting, respectively.  
+Scenarios are the methods which enclose the load testing implementation. A simulation might contain multiple scenarios which are run sequentially. The scenario methods are to be annotated with [@Scenario](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/Scenario.html) annotation in simulations which takes a name attribute. The name will be used in measurements and reporting, respectively, thus it is mandatory.  
 
 ```java
   @Scenario(name = "Health")
