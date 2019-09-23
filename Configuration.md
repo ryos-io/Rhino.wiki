@@ -1,4 +1,4 @@
-The Rhino projects require `rhino.properties` test configuration file which contain configuration properties and must be located in load testing project's classpath or in the file system.The configuration file's path will be passed to the factory method while creating a new Simulation instance.
+The Rhino projects require `rhino.properties` test configuration file which contain configuration properties and must be located in load testing project's classpath or in the file system. The configuration file's path will be passed to the factory method while creating a new Simulation instance:
 
 ```java
   public static void main(String... args) {
@@ -40,7 +40,7 @@ grafana.endpoint=http://localhost:3000
 grafana.token="<token with write access obtained from Grafana."
 
 ```
-Please keep in mind that "auth.*" properties are bound to environments. So, they must be prefixed by environment labels: **dev**, **stage** or **prod** are valid values.
+Please keep in mind that some properties like "auth.*" are bound to environments. So, they must be prefixed by environment labels: **dev**, **stage** or **prod** are valid values (as of 1.8.0).
 
 |  Property | Description |
 |---|---|
