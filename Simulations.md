@@ -1,5 +1,5 @@
 Simulations are annotated test entities which will be executed by test runners and generate synthetic load depending on their 
-implementation (or specification, if reactive Rhino is used) against an instance under test e.g a web service. 
+implementation (or specification, if Load DSL is used) against an instance under test e.g a web service. 
 So as to create a new simulation entity, create a plain Java object with `@Simulation` annotation: 
 
 ```java
