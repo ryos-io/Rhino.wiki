@@ -1,4 +1,4 @@
-Scenarios are the methods which contain the load testing implementation. A simulation might contain multiple scenarios which are run in parallel. The scenario methods are to be annotated with `@Scenario` annotation, that takes a name attribute. The name will be then used in measurements and reporting respectively.  
+Scenarios are the methods which enclose the load testing implementation. A simulation might contain multiple scenarios which are run sequentially. The scenario methods are to be annotated with [@Scenario](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/Scenario.html) annotation in simulations which takes a name attribute. The name will be used in measurements and reporting, respectively.  
 
 ```java
   @Scenario(name = "Health")
@@ -14,6 +14,6 @@ Scenarios are the methods which contain the load testing implementation. A simul
   }
 ```
 
-In this example above, the scenario method will make a get request on target with request header defined. You can use arbitrary code snippet in scenario methods. 
+In the example above, the scenario method will make a HTTP GET request on target with the request header defined. You can use arbitrary implementation in scenario methods. 
 
-The scenarios will be executed by threads leased from the threadpool underlying the framework of which number of threads can be configured in properties file. Please refer to [Parallelization](https://github.com/ryos-io/Rhino/wiki/Parallelization) section. 
+The scenarios will be executed by threads leased from the threadpool underlying the framework of which number can be configured in configuration file. Please refer to [Parallelization](https://github.com/ryos-io/Rhino/wiki/Parallelization) section. 
