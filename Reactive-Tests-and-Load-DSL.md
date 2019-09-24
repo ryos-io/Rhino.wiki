@@ -61,7 +61,7 @@ Start.dsl()
 
 ## Specs
 
-Specs are instances to be run by runners so like an [HttpSpec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) describing how a Http request might look like:
+Specs are instances describing the operation to be run by spec runners e.g [HttpSpec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) specifies in DSL how an HTTP request should look like:
 
 ```java
 return Start.dsl()
