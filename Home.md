@@ -33,7 +33,7 @@ With Influx DB and Grafana Integration, you can also monitor the current load te
 * 1.0.12 F/OSS Transfer Release
 
 ### Blog Articles
-* [Rhino: Load DSL](http://bagdemir.com/v2/LoadDSL/)
+* [Rhino: Load DSL](http://bagdemir.com/v2/LoadDSL/), "A declarative way to implement Load and Performance Tests in Java"
 
 ### Related Projects
 
