@@ -25,8 +25,8 @@ With Influx DB and Grafana Integration, you can also monitor the current load te
 * [Gatling Integration](https://github.com/ryos-io/Rhino/wiki/Generating-Gatling-Reports) - To create Gatling simulation reports.
 
 ### Releases
-* [1.8.0.RC](https://github.com/ryos-io/Rhino/milestone/7?closed=1) - Latest RC release. 
-* [1.7.2](https://github.com/ryos-io/Rhino/milestone/6?closed=1) - Latest major stable release. 
+* [1.8.0](https://github.com/ryos-io/Rhino/milestone/7?closed=1) - Latest major stable release. 
+* [1.7.2](https://github.com/ryos-io/Rhino/milestone/6?closed=1)
 * [1.6.0](https://github.com/ryos-io/Rhino/milestone/5?closed=1)
 * [1.5.0](https://github.com/ryos-io/Rhino/milestone/4?closed=1)
 * [1.1.0](https://github.com/ryos-io/Rhino/milestone/2?closed=1)
