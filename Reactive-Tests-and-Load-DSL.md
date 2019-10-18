@@ -216,3 +216,19 @@ The runner repeats the execution of [Spec](http://ryos.io/static/javadocs/io/ryo
 ### ensure(Predicate<UserSession>, String reason)
 
 The runner ensures the output of preceding runner by predicate. If the ensure does not succeed, the simulation will be terminated. 
+
+```java
+  @Dsl(name = "Upload File")
+  public LoadDsl singleTestDsl() {
+    return Start
+        .dsl()
+        .run(http("GET on Files")
+            .header(c -> from(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
+            .header(X_API_KEY, SimulationConfig.getApiKey())
+            .auth()
+            .endpoint(FILES_ENDPOINT)
+            .get()
+            .saveTo("result2"))
+        .ensure((s) -> s.get("result").isPresent(), "No result object in session!");
+  }
+```
