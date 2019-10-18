@@ -103,7 +103,7 @@ Since the DSL-methods will be called only once at the beginning, if you need to 
 
 The runners accept [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) instances like [HttpSpec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) describing an HTTP request. Let's first have a look at runner methods:
 
-### run
+### run(Spec)
 
 Most times, you will work with this runner. The `run()` method basically runs a spec. It accepts `Spec` instances as parameter: 
 
@@ -119,7 +119,7 @@ run(http("Discovery")
 
 The runner above executes [HttpSpec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) discovery. 
 
-### runIf
+### runIf(Predicate<UserSession> predicate, Spec spec)
 
 The `runIf` is a conditional runner. You might want to execute some specs if a conditional holds, e.g:
 
@@ -144,7 +144,7 @@ return Start.dsl()
 
 In the DSL above, the second run will be executed, if the first run returns an HTTP 200. The predicate expects a parameter of UserSession. More about sessions, please refer to [Sessions](https://github.com/ryos-io/Rhino/wiki/Sessions).
 
-### wait
+### wait(Duration)
 
 Wait runner holds the pipeline for the duration given:
 ```java
@@ -153,7 +153,7 @@ Start.dsl()
 ``` 
 
 
-### map
+### map(MapperBuilder<R, T> mapper)
 
 Map runner together with map builder is used to transform one runner's result into another object.
 
@@ -173,7 +173,7 @@ Start.dsl()
 
 In the example, we are mapping the HttpResponse type into Integer by calling getStatusCode()- method on it. 
 
-### forEach
+### forEach(ForEachBuilder<E, R> forEachBuilder)
 
 forEach runner is used to iterate over `Iterable<T>` instances stored in the user session:
 
