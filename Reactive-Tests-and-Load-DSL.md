@@ -212,3 +212,7 @@ runAsLongAs-runner runs a [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sd
 ### repeat(Spec)
 
 The runner repeats the execution of [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) infinitely. 
+
+### ensure(Predicate<UserSession>, String reason)
+
+The runner ensures the output of preceding runner by predicate. If the ensure does not succeed, the simulation will be terminated. 
