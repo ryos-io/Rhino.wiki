@@ -223,7 +223,6 @@ The runner ensures the output of preceding runner by predicate. If the ensure do
     return Start
         .dsl()
         .run(http("GET on Files")
-            .header(c -> from(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
             .header(X_API_KEY, SimulationConfig.getApiKey())
             .auth()
             .endpoint(FILES_ENDPOINT)
