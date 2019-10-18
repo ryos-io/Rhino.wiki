@@ -208,3 +208,7 @@ runUntil-runner runs a [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/d
 ### runAsLongAs(Predicate<UserSession>, Spec)
 
 runAsLongAs-runner runs a [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) instance  as long as the prediction holds.  
+
+### repeat(Spec)
+
+The runner repeats the execution of [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) infinitely. 
