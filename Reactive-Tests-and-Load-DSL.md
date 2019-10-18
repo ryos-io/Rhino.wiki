@@ -215,7 +215,7 @@ The runner repeats the execution of [Spec](http://ryos.io/static/javadocs/io/ryo
 
 ### ensure(Predicate<UserSession>, String reason)
 
-The runner ensures the output of preceding runner by predicate. If the ensure does not succeed, the simulation will be terminated. 
+The runner ensures the output of preceding runner by predicate. If the ensure does not succeed, the simulation will be terminated immediately:
 
 ```java
   @Dsl(name = "Upload File")
