@@ -203,7 +203,34 @@ The first run of [HttpSpec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl
 
 ### runUntil(Predicate<UserSession>, Spec)
 
-runUntil-runner runs a [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) instance  until the prediction holds.  
+runUntil-runner runs a [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) instance  until the prediction holds:
+```java
+  @Dsl(name = "Upload File")
+  public LoadDsl singleTestDsl() {
+    return Start
+        .dsl()
+        .runUntil(ifStatusCode(200),
+            http("PUT Request")
+                .header(c -> from(X_REQUEST_ID, "Rhino-" + uuidProvider.take()))
+                .header(X_API_KEY, SimulationConfig.getApiKey())
+                .auth()
+                .upload(() -> file("classpath:///test.txt"))
+                .endpoint((c) -> FILES_ENDPOINT)
+                .put()
+                .saveTo("result"))
+        .run(http("GET on Files")
+            .header(c -> from(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
+            .header(X_API_KEY, SimulationConfig.getApiKey())
+            .auth()
+            .endpoint(FILES_ENDPOINT)
+            .get()
+            .saveTo("result2"));
+  }
+
+  private Predicate<UserSession> ifStatusCode(int statusCode) {
+    return s -> s.<Response>get("result").map(Response::getStatusCode).orElse(-1) == statusCode;
+  }
+```
 
 ### runAsLongAs(Predicate<UserSession>, Spec)
 
