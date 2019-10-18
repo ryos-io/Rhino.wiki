@@ -238,7 +238,21 @@ runAsLongAs-runner runs a [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sd
 
 ### repeat(Spec)
 
-The runner repeats the execution of [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) infinitely. 
+The runner repeats the execution of [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) infinitely:
+```java
+  @Dsl(name = "Upload File")
+  public LoadDsl singleTestDsl() {
+    return Start
+        .dsl()
+        .repeat(http("GET on Files")
+            .header(c -> from(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
+            .header(X_API_KEY, SimulationConfig.getApiKey())
+            .auth()
+            .endpoint(FILES_ENDPOINT)
+            .get()
+            .saveTo("result"));
+  }
+```
 
 ### ensure(Predicate<UserSession>, String reason)
 
