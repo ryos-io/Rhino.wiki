@@ -55,7 +55,7 @@ Start.dsl()
 
 ## Specs
 
-Specs are instances describing the operation to be run by spec runners e.g [HttpSpec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) specifies in DSL how an HTTP request should look like:
+Specs are instances describing the operation to be run by spec runners e.g [HttpSpec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) specifies how a specific HTTP request would look like:
 
 ```java
 return Start.dsl()
@@ -70,7 +70,7 @@ return Start.dsl()
 
 ### HttpSpec
 
-[HttpSpec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) describes how a Http request looks like. The spec begins with `http(< measurement point >)` and followed by chained builder methods. Measurement point is the identifier and used in reporting. It is the measurement name under which the measurement is recorded.   
+[HttpSpec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) describes how Http request looks like which will be run by runners. The spec begins with `http(< measurement point >)` and followed by chained builder methods. Measurement point is the identifier and used in reporting. It is the measurement name under which the measurement is recorded.   
 
 ```java
 http("Files Request")
@@ -101,11 +101,11 @@ Since the DSL-methods will be called only once at the beginning, if you need to 
 
 ## Runners  
 
-The runners accept [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) instances like [HttpSpec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) describing an HTTP request. As of 1.6.0 there are two runners in the DSL, `run()` and `runIf()` for conditional executions. 
+The runners accept [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) instances like [HttpSpec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) describing an HTTP request. Let's first have a look at runner methods:
 
 ### run
 
-Most times, you will work with this runner. It accepts `Spec` instances as parameter: 
+Most times, you will work with this runner. The `run()` method basically runs a spec. It accepts `Spec` instances as parameter: 
 
 ```java
 run(http("Discovery")
