@@ -234,7 +234,27 @@ runUntil-runner runs a [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/d
 
 ### runAsLongAs(Predicate<UserSession>, Spec)
 
-runAsLongAs-runner runs a [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) instance  as long as the prediction holds.  
+runAsLongAs-runner runs a [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) instance  as long as the prediction holds:
+```java
+    @Dsl(name = "Upload File")
+    public LoadDsl singleTestDsl() {
+        return Start
+            .dsl()
+            .runAsLongAs(ifStatusCode(200),
+                        http("PUT Request")
+                        .header(c -> from(X_REQUEST_ID, "Rhino-" + uuidProvider.take()))
+                        .header(X_API_KEY, SimulationConfig.getApiKey())
+                        .auth()
+                        .upload(() -> file("classpath:///test.txt"))
+                        .endpoint((c) -> FILES_ENDPOINT)
+                        .put()
+                        .saveTo("result"));
+    }
+
+  private Predicate<UserSession> ifStatusCode(int statusCode) {
+    return s -> s.<Response>get("result").map(Response::getStatusCode).orElse(-1) == statusCode;
+  }
+```
 
 ### repeat(Spec)
 
