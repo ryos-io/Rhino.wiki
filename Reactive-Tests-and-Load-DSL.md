@@ -200,3 +200,11 @@ forEach runner is used to iterate over `Iterable<T>` instances stored in the use
 ```
 
 The first run of [HttpSpec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) returns a list of URIs which are extracted by the method `getURIs(response)` and passed as list of URIs to the forEach runner. forEach runner looks Iterable instances up in the context with the key `in(<key>)` and applies subsequently the spec passed as parameter. 
+
+### runUntil(Predicate<UserSession>, Spec)
+
+runUntil-runner runs a [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) instance  until the prediction holds.  
+
+### runAsLongAs(Predicate<UserSession>, Spec)
+
+runAsLongAs-runner runs a [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) instance  as long as the prediction holds.  
