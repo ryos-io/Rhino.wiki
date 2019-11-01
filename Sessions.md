@@ -104,4 +104,4 @@ If the Load DSL does encompass multiple runners, you can use session objects to 
   }
 ```
 
-With `session("userB", () -> userProvider.take())` we are storing a new user instance provided by userProvider in the current user session with the key "userB". In the second HTTP spec following the first spec, we can then use the **userB** in auth() which makes the framework use the second user in HTTP request. 
+With line ① we are storing a new user instance provided by userProvider in the current user session with the key "userB". In the second HTTP spec following the first spec, we can then use the **userB** in auth() which makes the framework use the second user in HTTP request. 
