@@ -79,7 +79,7 @@ The endpoint will take the value from the simulation session.
 
 ## Sessions in Load DSL
 
-If the Load DSL encompasses multiple runners, you can use session objects to exchange information between specs. Take a look at the following example:
+If the Load DSL does encompass multiple runners, you can use session objects to exchange information between specs. To store information use `session(key, object supplier)` runner. Take a look at the following example:
 
 ```java
   @Dsl(name = "Upload and Get")
