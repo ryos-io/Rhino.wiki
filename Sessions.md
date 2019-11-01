@@ -85,9 +85,9 @@ If the Load DSL does encompass multiple runners, you can use session objects to 
   @Dsl(name = "Upload and Get")
   public LoadDsl loadTestPutAndGetFile() {
     return Start.dsl()
-        .session("userB", () -> userProvider.take())
-        .run(http("PUT text.txt")
-            .header(session -> from(X_REQUEST_ID, "Rhino-" + userProvider.take()))
+        .session("userB", () -> userProvider.take()) // ①
+        .run(http("PUT text.txt") // ② 
+            .header(session -> from(X_REQUEST_ID, "Rhino-" + userProvider.take())) // ③
             .header(X_API_KEY, SimulationConfig.getApiKey())
             .auth()
             .endpoint(session -> FILES_ENDPOINT)
@@ -97,8 +97,8 @@ If the Load DSL does encompass multiple runners, you can use session objects to 
         .run(http("GET text.txt")
             .header(c -> from(X_REQUEST_ID, "Rhino-" + userProvider.take()))
             .header(X_API_KEY, SimulationConfig.getApiKey())
-            .auth(session("userB"))
-            .endpoint(session("PUT text.txt", "endpoint"))
+            .auth(session("userB")) // ④
+            .endpoint(session("PUT text.txt", "endpoint")) // ⑤
             .get()
             .saveTo("result"));
   }
