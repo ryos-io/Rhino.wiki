@@ -76,3 +76,32 @@ In Load DSL you can access the Simulation session over user sessions:
 The endpoint will take the value from the simulation session. 
 
 > **_WARNING_** While calling `saveTo()` if there is no scope is defined the default one is the user scope. 
+
+## Sessions in Load DSL
+
+If the Load DSL encompasses multiple runners, you can use session objects to exchange information between specs. Take a look at the following example:
+
+```java
+  @Dsl(name = "Upload and Get")
+  public LoadDsl loadTestPutAndGetFile() {
+    return Start.dsl()
+        .session("userB", () -> userProvider.take())
+        .run(http("PUT text.txt")
+            .header(session -> from(X_REQUEST_ID, "Rhino-" + userProvider.take()))
+            .header(X_API_KEY, SimulationConfig.getApiKey())
+            .auth()
+            .endpoint(session -> FILES_ENDPOINT)
+            .upload(() -> file("classpath:///test.txt"))
+            .put()
+            .saveTo("result"))
+        .run(http("GET text.txt")
+            .header(c -> from(X_REQUEST_ID, "Rhino-" + userProvider.take()))
+            .header(X_API_KEY, SimulationConfig.getApiKey())
+            .auth(session("userB"))
+            .endpoint(session("PUT text.txt", "endpoint"))
+            .get()
+            .saveTo("result"));
+  }
+```
+
+With `session("userB", () -> userProvider.take())` we are storing a new user instance provided by userProvider in the current user session with the key "userB". In the second HTTP spec following the first spec, we can then use the **userB** in auth() which makes the framework use the second user in HTTP request. 
