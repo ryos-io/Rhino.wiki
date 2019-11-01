@@ -104,4 +104,4 @@ If the Load DSL does encompass multiple runners, you can use session objects to 
   }
 ```
 
-With line ① we are storing a new user instance provided by userProvider in the current user session with the key "userB". In the second HTTP spec following the first spec, we can then use the **userB** in auth() which makes the framework use the second user in HTTP request. 
+With line ① we are storing a new user instance provided by userProvider in the current user session with the key "userB". In the second HTTP spec in line ④, we can then use the **userB** in auth() which makes the framework use the second user in HTTP request. `header()` methods in HttpSpec take functions as parameter which takes session instances ③, so you can access user session to pick up information. 
