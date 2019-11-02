@@ -168,7 +168,7 @@ with **DSL** :
 
 ```java
   @Prepare
-  public static LoadDsl prepare(UserSession userSession) {
+  public static LoadDsl prepare() {
     return Start.dsl()
         .run(http("Create Resource")
             .header(c -> from(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
@@ -180,7 +180,7 @@ with **DSL** :
   }
 
   @CleanUp
-  public static LoadDsl cleanUp(UserSession userSession) {
+  public static LoadDsl cleanUp() {
     return Start.dsl()
         .run(http("Clean-up Resource")
             .header(c -> from(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
