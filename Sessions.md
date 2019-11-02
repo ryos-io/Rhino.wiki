@@ -85,9 +85,9 @@ If the Load DSL does encompass multiple runners, you can use session objects to 
   @Dsl(name = "Upload and Get")
   public LoadDsl loadTestPutAndGetFile() {
     return Start.dsl()
-        .session("userB", () -> userProvider.take()) ①
-        .run(http("PUT text.txt")  ② 
-            .header(session -> from(X_REQUEST_ID, "Rhino-" + userProvider.take())) ③
+        .session("userB", () -> userProvider.take()) ❶
+        .run(http("PUT text.txt")  ❷ 
+            .header(session -> from(X_REQUEST_ID, "Rhino-" + userProvider.take())) ❸
             .header(X_API_KEY, SimulationConfig.getApiKey())
             .auth()
             .endpoint(session -> FILES_ENDPOINT)
@@ -97,11 +97,11 @@ If the Load DSL does encompass multiple runners, you can use session objects to 
         .run(http("GET text.txt")
             .header(c -> from(X_REQUEST_ID, "Rhino-" + userProvider.take()))
             .header(X_API_KEY, SimulationConfig.getApiKey())
-            .auth(session("userB")) ④
-            .endpoint(session("PUT text.txt", "endpoint")) ⑤
+            .auth(session("userB")) ❹
+            .endpoint(session("PUT text.txt", "endpoint")) ❺
             .get()
             .saveTo("result"));
   }
 ```
 
-With line ① we are storing a new user instance provided by userProvider in the current user session with the key "userB". In the second HTTP spec in line ④, we can then use the **userB** in auth() which makes the framework use the second user in HTTP request. `header()` methods in HttpSpec take functions as parameter which takes session instances ③, so you can access user session to pick up information. 
+With line ❶ we are storing a new user instance provided by userProvider in the current user session with the key "userB". In the second HTTP spec in line ❹, we can then use the **userB** in auth() which makes the framework use the second user in HTTP request. `header()` methods in HttpSpec take functions as parameter which takes session instances ❸, so you can access user session to pick up information. 
