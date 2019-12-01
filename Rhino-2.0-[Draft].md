@@ -11,7 +11,7 @@ With Influx DB and Grafana Integration, you can also monitor the current load te
 # Table of Contents
 
 * [Getting started](#)
-  * [What you need before you start](#)
+  * [Prerequisites](#)
   * [Creating your first project](#)
   * [Your first Simulation](#)
   * [Building the Docker container](#)
@@ -67,7 +67,7 @@ developers to create new Rhino performance testing projects from the scratch:
 $ mvn archetype:generate \
   -DarchetypeGroupId=io.ryos.rhino \
   -DarchetypeArtifactId=rhino-archetype \
-  -DarchetypeVersion=1.8.2 \
+  -DarchetypeVersion=2.0.0 \
   -DgroupId=com.acme \
   -DartifactId=my-foo-load-tests
 ```
@@ -82,7 +82,7 @@ You may choose to create a Rhino project without using the Rhino archetype. In t
 <dependency>
   <groupId>io.ryos.rhino</groupId>
   <artifactId>rhino-core</artifactId>
-  <version>1.8.2</version>
+  <version>2.0.0</version>
 </dependency>
 ```
 
