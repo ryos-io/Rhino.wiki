@@ -6,7 +6,9 @@ Rhino Load and Performance Testing Framework is Rhino's one of the sub-project a
 <img src="http://ryos.io/static/integration.jpg" width="640"/>
 </p>
 
-With Influx DB and Grafana Integration, you can also monitor the current load testing and watch how services under test behaves under certain load pattern.  
+With Influx DB and Grafana Integration, you can also monitor the current load testing and watch how services under test behaves under certain load pattern. 
+
+
 
 # Table of Contents
 
@@ -17,6 +19,8 @@ With Influx DB and Grafana Integration, you can also monitor the current load te
   * [Building the Docker container](#)
 * [Simulations](#)
   * [Simulation life-cycle](#)
+  * [Users](#)
+  * [Storing objects in sessions](#)
 * [Load DSL](#)
   * [Get started with DSL](#)
   * [Runners](#)
@@ -33,6 +37,8 @@ With Influx DB and Grafana Integration, you can also monitor the current load te
   * [Service-to-service authentication and service tokens](#)
   * [Customizing authentication framework](#)
 * [Measurements](#)
+  * [Cumulative measurements](#)
+  * [Disabling measurements](#)
 * [Reporting](#)
 * [Rhino Extensions](#)
   * [Grafana](#)
