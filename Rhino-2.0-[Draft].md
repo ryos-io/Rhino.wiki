@@ -25,6 +25,8 @@ With Influx DB and Grafana Integration, you can also monitor the current load te
   * [Get started with DSL](#)
   * [Runners](#)
   * [Load specs](#)
+    * [HttpSpec: Describe your HTTP requests](#)
+    * [SomeSpec: Execute an arbitrary code](#)
 * [Providers](#)
   * [Built-in providers](#)
   * [Creating custom providers](#)
