@@ -88,7 +88,7 @@ You may choose to create a Rhino project without using the Rhino archetype. In t
 
 [rhino-hello-world](https://github.com/ryos-io/Rhino/tree/master/rhino-hello-world) located in the project's root, might be a good starting point if you want to play around. 
 
-### Writing your first Simulation with Scenarios
+### Writing your first Simulation
 
 Rhino projects do consist of a main-method to run simulations and simulation 
 entities which are annotated with Rhino annotations. An example application might look as follows: 
@@ -124,30 +124,6 @@ public class RhinoEntity {
   @Provider(factory = UUIDProvider.class)
   private UUIDProvider uuidProvider;
 
-  @Scenario(name = "Health")
-  public void performHealth(Measurement measurement) {
-    var response = client
-            .target(TARGET)
-            .request()
-            .header(X_REQUEST_ID, "Rhino-" + uuidProvider.take())
-            .get();
-
-    measurement.measure("Health API Call", String.valueOf(response.getStatus()));
-  }
-}
-```
-
-In the example above, we mark the simulation entity with `@Simulation` annotation with a unique name attribute. The simulation entity is a container for the scenario methods which are run by the Rhino runtime and annotated with @Scenario annotation. Each scenario method must have a name which is used in performance measurements and reporting, so the scenario method takes the name "Health" for healthcheck test. The scenario methods will take `Measurement instance to let load testing developers add measurement points. In the example, we measure the time elapsed between the method execution and http request completion. A scenario method might contain multiple measurement points. 
-
-Once you start the Rhino main method, the framework will start to call the performHealth- method repeatedly and after each call, it will measure the time elapsed. 
-
-Alternatively you may choose the reactive style and implements a [Load DSL](https://github.com/ryos-io/Rhino/wiki/Reactive-Tests-and-Load-DSL):
-
-```java
-@Simulation(name = "Reactive Sleep Test")
-@Runner(clazz = ReactiveHttpSimulationRunner.class)
-public class ReactiveSleepTestSimulation {
-
   @Dsl(name = "Health")
   public LoadDsl performHealth() {
     return Start
@@ -160,7 +136,8 @@ public class ReactiveSleepTestSimulation {
   }
 }
 ```
-To enable the DSL mode, you need to add `ReactiveHttpSimulationRunner` to your Simulation. In this mode, the load testing developers describe how a load test is to be run instead of providing the implementation what to run. 
+
+In the example above, we mark the simulation entity with `@Simulation` annotation with a unique name attribute. The simulation entity is a container for the DSL methods which are run by the Rhino runtime and annotated with @DSL annotation. Each DSL method must have a name which is used in performance measurements and reporting, so the DSL method takes the name "Health" for healthcheck test. In the example, the framework materializes the DSL into reactive components of a streaming pipeline which generates a synthetic load against an instance under test.
 
 The properties file does contain application configuration like, in which package the framework should search for Simulation entities. A simple **rhino.properties** might look as follows:
 
