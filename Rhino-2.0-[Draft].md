@@ -234,64 +234,6 @@ The prepare and clean-up steps will be run for each user right before the simula
 
 Your test scenarios might not require any users, in this case the framework creates synthetic users under the hood to make the load generation loop run. 
 
-### Scenarios vs. DSL
-
-> **_NOTE_**: The Scenario-mode is the default one unless you explicitly set the reactive runner `ReactiveHttpSimulationRunner`. In order to use the DSL mode, you need to add the `@Runner` annotation with the runner instance `ReactiveHttpSimulationRunner` to your Simulation class. 
-
-Scenarios are default load testing instances in Rhino load testing framework. In addition to Scenarios, load tests can be written in terms of a domain-specific language which is Load DSL.  DSLs describe how the load will be generated against an instance under test. DSL methods are annotated with `@Dsl` whereas the scenarios with `@Scenario` annotation. The main difference is that the DSL methods are called just once to evaluate the DSL described in the method, the framework will then materialize the DSL into reactive components. However, `@Scenario` methods will be run every time the framework needs to generate load. 
-
-```java
-  @Scenario(name = "Foo")
-  public void runFooTest(Measurement measurement, UserSession userSession) {
-   /*
-    your code generating load.
-    */
-    measurement.measure("My API Call", "200");
-  }
-```
-
-A scenario method is structured in two parts, load generating lines and a measurement line, so that the scenario is able to report how long the load generating part took. If you want not to report, so you can omit the measurement part. 
-
-A DSL method looks a bit different: 
-
-```java
-  @Dsl(name = "Upload File")
-  public LoadDsl singleTestDsl() {
-    return Start
-        .dsl()
-        .run(http("Upload")
-            .header(c -> from(X_REQUEST_ID, "Rhino-" + uuidProvider.take()))
-            .header(X_API_KEY, SimulationConfig.getApiKey())
-            .auth()
-            .upload(() -> file("classpath:///test.txt"))
-            .endpoint((c) -> FILES_ENDPOINT)
-            .put()
-            .saveTo("result"))
-        .run(http("Monitor")
-            .header(c -> from(X_REQUEST_ID, "Rhino-" + uuidProvider.take()))
-            .header(X_API_KEY, SimulationConfig.getApiKey())
-            .auth()
-            .endpoint((c) -> MONITOR_ENDPOINT)
-            .get()
-            .saveTo("result")
-            .retryIf((httpResponse) -> httpResponse.getStatusCode() != 200, 2));
-  }
-```
-
-The method returns a [LoadDsl](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/LoadDsl.html) instance describing how load will be generated. To enable DSL mode you need to add the `@Runner` annotation with the runner instance `ReactiveHttpSimulationRunner`: 
-
-```java
-@Simulation(name = "Reactive Test", durationInMins = 1)
-@Runner(clazz = ReactiveHttpSimulationRunner.class)
-public class ReactiveBasicHttpGetSimulation {
-    // your simulation implementation
-}
-```
-
-If you omit the `Runner` annotation then the default mode is the Scenario-mode. 
-
-> **_NOTE_**: The reactive runner and the Load DSL is still in Beta. Mehr information on [LoadDSL](https://github.com/ryos-io/Rhino/wiki/Reactive-Tests-and-Load-DSL).
-
 ### Preparing and Cleaning up
 
 You can also add an initialisation step by providing a set-up method which is annotated with `@Before` annotation that is run before every scenario in every loop. It is handy to have a `@Before` method to allocate some resources, that your scenario might depend upon. Like `@Before` the Rhino framework also provides an `@After` annotation is used to clean-up resources. `@After` method is run after every scenario method. 
