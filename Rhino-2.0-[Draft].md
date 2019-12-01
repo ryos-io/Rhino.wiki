@@ -13,7 +13,7 @@ With Influx DB and Grafana Integration, you can also monitor the current load te
 # Table of Contents
 
 * [Getting started](#)
-  * [Prerequisites](#)
+  * [What you need](#)
   * [Creating your first project](#)
   * [Your first Simulation](#)
   * [Building the Docker container](#)
