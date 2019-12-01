@@ -1,7 +1,7 @@
 > **Work in progress**
 
 * [Getting Started](#)
-  * [What you need](#)
+  * [What you need before you start](#)
   * [Creating your first project](#)
   * [Your first Simulation](#)
   * [Building the Docker container](#)
@@ -22,3 +22,4 @@
 * [Measurements](#)
 * [Reporting](#)
 * [Rhino Extensions](#)
+  * [Grafana](#)
