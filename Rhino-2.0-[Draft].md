@@ -1,30 +1,20 @@
-> **Work in progress** We are currently working in the second major release of Rhino. This page will get updated.
-
-Rhino Load and Performance Testing Framework is Rhino's one of the sub-project and an SDK which enables developers to write load and performance tests in JUnit style. With annotation based development model, the load test developers can provide the framework with metadata required for running tests. The Rhino is developed under Apache 2.0.
-
-<p align="center">
-<img src="http://ryos.io/static/integration.jpg" width="640"/>
-</p>
-
-With Influx DB and Grafana Integration, you can also monitor the current load testing and watch how services under test behaves under certain load pattern. 
 
 
+## Table of Contents
 
-# Table of Contents
-
-* [Getting started](#)
+* [Getting started with Rhino Load and Performance Testing Framework](#)
   * [What you need](#)
   * [Creating your first project](#)
   * [Your first Simulation](#)
-  * [Building the Docker container](#)
+  * [Building a deployable artifact](#)
 * [Simulations](#)
-  * [Simulation life-cycle](#)
-  * [Users](#)
-  * [Storing objects in sessions](#)
-* [Load DSL](#)
+  * [Understanding simulation life-cycle](#)
+  * [Users in Simulations](#)
+  * [Session Management: Storing objects in sessions](#)
+* [Load DSL: A DSL to write Load and Performance Test in Java](#)
   * [Get started with DSL](#)
   * [Runners](#)
-  * [Load specs](#)
+  * [Load Specs](#)
     * [HttpSpec: Describe your HTTP requests](#)
     * [SomeSpec: Execute an arbitrary code](#)
 * [Providers](#)
@@ -39,38 +29,54 @@ With Influx DB and Grafana Integration, you can also monitor the current load te
   * [User authentication and access tokens](#)
   * [Service-to-service authentication and service tokens](#)
   * [Customizing authentication framework](#)
+  * [Storing User and Service Credentials in Vault](#)
 * [Measurements](#)
   * [Cumulative measurements](#)
   * [Disabling measurements](#)
 * [Reporting](#)
+  * [Using Gatling to create reports](#)
 * [Rhino Extensions](#)
   * [Grafana](#)
 
 
-# Getting started
-
-The goal of this document is provide a comprehensive guide for test developers who want to write load and performance tests by using Rhino testing framework.
-
-## Prerequisites
 
 
-Before you get started:
+
+## Getting Started
+
+The goal of this document is to provide a comprehensive guide for test developers who want to write load and performance tests in Java by using Rhino Load and Performance Testing framework and to deploy them as Docker containers to the load testing environment. 
+
+Rhino Load and Performance Testing Framework is Rhino's one of the sub-project and an SDK which enables developers to write load and performance tests in JUnit style. With the annotation-based development model, load test developers are expected to provide metadata to the framework which is required to define a load simulation. A simulation is an entity holding the information about the test, that is then materialized into a runnable load testing artifact in runtime. 
+
+During load testing, Rhino collect load metrics and writes them into the stdout so you can follow the progress at the same time. In addition to that, with InfluxDB and Grafana support, you can store load metrics of runnings simulation in the time series database and monitor the running load testing session on Grafana, in real-time.
+
+
+
+<p align="center">
+<img src="http://ryos.io/static/integration.jpg" width="640"/>
+</p>
+
+
+
+
+
+### What you need, before you start
+
+
+Before you get started, 
 
 * Rhino framework is compiled with JDK 11. So, the dependencies attached to your project must be compatible with JDK 11. 
 
 * Rhino projects are built as Docker containers, so you will need Docker installed on your computer to be able to test your simulations.
 
-## What is Rhino ?
+### What is Rhino ?
 
-Rhino Load and Performance Testing Framework is a sub-project of the Rhino umbrella project and an SDK which 
-enables developers to write load and performance tests in JUnit style. With annotation 
-based development model, the load test developers can provide the framework with metadata required for running tests. The Rhino is developed under Apache 2.0. 
+Rhino Load and Performance Testing Framework is a sub-project of the Rhino umbrella project and an SDK which enables developers to write load and performance tests in JUnit style. With annotation-based development model, the load test developers can provide the framework with metadata required for running tests. The Rhino is an open source project and it is developed under Apache 2.0. 
 
 
-## Creating your first project
+### Creating your first project
 
-You can create Rhino projects by using Rhino Archetype. The Maven Archetype project allows 
-developers to create new Rhino performance testing projects from the scratch:
+Rhino Load and Performance Testing projects are plain Maven projects with Rhino dependencies defined in the POM files. You can create a new project by creating a simple Maven project and add required dependencies manually into your POM file or more convenient way, is simply by running Rhino Maven archetype. The Maven Archetype allows developers to create a new project without building up one from the scratch:
 
 ```bash
 $ mvn archetype:generate \
@@ -81,11 +87,9 @@ $ mvn archetype:generate \
   -DartifactId=my-foo-load-tests
 ```
 
-For the groupId, you need to set your project's groupId, that is specific to your project and organization e.g `com.yourcompany.testing` and the 
-artifactId is some artifact id used to identify your project e.g `my-test-project`. 
-After entering the mvn command above, the project will be created by Maven which can be imported into IDE. 
+In the example above, for the groupId you need to set your project's groupId which is an identifier specific to your Maven project and organization e.g `com.yourcompany.testing` and the artifactId is some artifact id used by your project to identify the artifact e.g `my-test-project`. After hitting the Maven command above in your terminal, the project will be created automatically which can be imported into your IDE. 
 
-You may choose to create a Rhino project without using the Rhino archetype. In this case, you can add the Rhino core dependency into your Maven project:
+You may choose to create a Rhino project without using the Rhino archetype. In this case, it is required to add the Rhino core dependency into your Maven project, manually:
 
 ```xml
 <dependency>
@@ -95,12 +99,12 @@ You may choose to create a Rhino project without using the Rhino archetype. In t
 </dependency>
 ```
 
-[rhino-hello-world](https://github.com/ryos-io/Rhino/tree/master/rhino-hello-world) located in the project's root, might be a good starting point if you want to play around. 
 
-## Writing your first Simulation
+Please note that [rhino-hello-world](https://github.com/ryos-io/Rhino/tree/master/rhino-hello-world) located in the project's root, might be a good starting point if you want to play around with the project. It includes a baseline set-up to build your custom simulation upon. 
 
-Rhino projects do consist of a main-method to run simulations and simulation 
-entities which are annotated with Rhino annotations. An example application might look as follows: 
+### Writing your first Simulation
+
+Rhino projects are plain Java applications and consist of a Java main()-method to run simulations and simulation entities which are annotated with Rhino annotations. An example application might look as follows: 
 
 ```java
 import io.ryos.rhino.sdk.Simulation;
@@ -110,45 +114,13 @@ public class Rhino {
     private static final String PROPS = "classpath:///rhino.properties";
     private static final String SIM_NAME = "Server-Status Simulation";
 
-    public static void main(String ... args) {
-        Simulation.create(PROPS, SIM_NAME).start();
+    public static void main(String ... args) { 
+        Simulation.create(PROPS, MySimulation.class).start(); ❶
     }
 }
 ```
 
-`Simulation` is the load testing controller instance which requires a configuration file in the classpath ( therefore `classpath://<absolute path to configuration file>` prefix is important) and the name of the simulation to be run. You can also put the properties file outside of the classpath e.g somewhere on your disk: "file:///home/user/rhino.properties"
-
-
-The name of the simulation must match the name, set in Simulation annotation so that the Simulation controller can locate the Simulation entity:
-
-```java
-@Simulation(name = "Server-Status Simulation")
-public class RhinoEntity {
-
-  private static final String TARGET = "http://localhost:8089/api/status";
-  private static final String X_REQUEST_ID = "X-Request-Id";
-  
-  private Client client = ClientBuilder.newClient();
-
-  @Provider(factory = UUIDProvider.class)
-  private UUIDProvider uuidProvider;
-
-  @Dsl(name = "Health")
-  public LoadDsl performHealth() {
-    return Start
-        .dsl()
-        .run(http("Health API Call")
-            .header(c -> from(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
-            .endpoint(TARGET)
-            .get()
-            .saveTo("result"));
-  }
-}
-```
-
-In the example above, we mark the simulation entity with `@Simulation` annotation with a unique name attribute. The simulation entity is a container for the DSL methods which are run by the Rhino runtime and annotated with @DSL annotation. Each DSL method must have a name which is used in performance measurements and reporting, so the DSL method takes the name "Health" for healthcheck test. In the example, the framework materializes the DSL into reactive components of a streaming pipeline which generates a synthetic load against an instance under test.
-
-The properties file does contain application configuration like, in which package the framework should search for Simulation entities. A simple **rhino.properties** might look as follows:
+❶ *Simulation* is the load testing controller which takes an absolute path to configuration file as parameter (in the example above, the properties file is in the classpath, therefore `classpath://<absolute path to configuration file>`) and the class type of the simulation which is to be run. Alternatively, you can put the properties file outside of the classpath e.g somewhere on your disk: "*file:///etc/init.d/rhino.properties*". The Java properties file contains application configuration, that is needed to run the load testing application. A minimal **rhino.properties** might look as follows:
 
 ```properties
 # Where to find simulations
@@ -161,20 +133,62 @@ runner.parallelisim=1
 http.maxConnections=10
 http.readTimeout=15000
 
-# node name
+# Node name
 node=docker-dev
 ```
 
-Please refer to [Configuration](https://github.com/bagdemir/rhino/wiki/Configuration) for detailed list of available configuration options. 
+Please refer to [Configuration](https://github.com/bagdemir/rhino/wiki/Configuration) section for the complete list of available configuration options. 
 
-Once the your simulation entity is created, you can run the simulation by running the main() - method.
 
-The project is in its early development stage. Please feel free to join the community, use Rhino in your load test projects and create issues on [Github](https://github.com/ryos-io/Rhino/). We appreciate your contributions on the project.
+Let us have a look at a Simulation example:
 
-# Simulations 
+```java
+@Simulation(name = "Server-Status Simulation") ❶
+public class RhinoEntity {
 
-Simulations are annotated test entities which will be executed by test runners and generate synthetic load depending on their 
-implementation against an instance under test e.g a web service. 
+  private static final String TARGET = "http://localhost:8089/api/status";
+  private static final String X_REQUEST_ID = "X-Request-Id";
+  
+  private Client client = ClientBuilder.newClient();
+
+  @Provider(factory = UUIDProvider.class)
+  private UUIDProvider uuidProvider;
+
+  @Dsl(name = "Health") ❷
+  public LoadDsl performHealth() {
+    return Start.dsl() ❸
+        .run(http("Health API Call") ❹
+            .header(c -> from(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
+            .endpoint(TARGET)
+            .get()
+            .saveTo("result"));
+  }
+}
+```
+
+In the example above, ❶ we mark the simulation entity with `@Simulation` annotation with a unique name attribute. ❷ The simulation entity is a container for the DSL methods which are materialized and run by the Rhino runtime and annotated with @Dsl annotation. Every DSL method must have a unique name which is used in performance measurements and reporting e.g the DSL method above is called "Health" for healthcheck load test and must return a LoadDsl instance. ❸ To create a new Load DSL instance you use  chained method calls ❹ of *runners* e.g by calling run() method, which takes Spec instances as parameter. By using Specs you can define, for instance, how an HTTP request look like, that is made during the load testing session. 
+
+### Creating a deployable artifact
+
+A Docker container is the artifact you will get if you run the Maven package goal:
+
+```shell
+mvn -e clean install
+```
+
+After building the docker artifact, you can run with CLI: 
+
+```shel
+docker run -it your-project:latest
+```
+
+
+
+
+## Simulations 
+
+Simulations are annotated test entities which will be executed by test runners and generate synthetic load depending on their implementation against an instance under test e.g a web service. 
+
 So as to create a new simulation entity, create a plain Java object with [@Simulation](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/Simulation.html) annotation: 
 
 ```java
@@ -229,7 +243,7 @@ public class ReactiveMonitorWaitSimulation {
 The name of the simulation is important. In a performance and load testing project, probably 
 you would create multiple simulations so Rhino does need to know once it starts which simulation is to be run by the simulation name provided, so they must be unique. DSL methods which are annotated with `@Dsl` annotation, will be materialised into reactive components, so you will not need to control the parallelization level since the reactive framework will take care about it for you. More about [Load DSL](https://github.com/ryos-io/Rhino/wiki/Reactive-Tests-and-Load-DSL).
 
-## Simulation life-cycle
+### Simulation life-cycle
 
 The framework streams [UserSession](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/data/UserSession.html) instances as tokens through the load generation loop. It creates a new [UserSession](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/data/UserSession.html) for each user and let them loop through the load generation cycle. Load generation cycle consists of user created scenarios which are executed with the [UserSession](https://github.com/ryos-io/Rhino/wiki/Sessions). Once all scenarios are executed in the load generation cycle, the framework starts from the beginning with a new user session. 
 
@@ -243,7 +257,7 @@ The prepare and clean-up steps will be run for each user right before the simula
 
 Your test scenarios might not require any users, in this case the framework creates synthetic users under the hood to make the load generation loop run. 
 
-### Preparing and Cleaning up
+#### Preparing and Cleaning up
 
 You can also add an initialisation step by providing a set-up method which is annotated with `@Before` annotation that is run before every scenario in every loop. It is handy to have a `@Before` method to allocate some resources, that your scenario might depend upon. Like `@Before` the Rhino framework also provides an `@After` annotation is used to clean-up resources. `@After` method is run after every scenario method. 
 
@@ -310,15 +324,15 @@ with **DSL** :
             .delete();
   }
 ```
- 
+
 Please pay attention to that the prepare and clean-up methods are static ones. They will be executed once in simulation and for every user. Therefore, the information added into [UserSession](https://github.com/ryos-io/Rhino/wiki/Sessions) can not be used in generation loop i.e in scenario method since after every load generation cycle the user session will be cleaned up. If you have data to be initialised in Prepare-method and to make it available during the simulation, you need to use the global session, that is [SimulationSession](https://github.com/ryos-io/Rhino/wiki/Sessions) which is available during the Simulation. 
 
 
-## Sessions
+### Sessions
 
 Sessions are contextual objects to keep state during scenario and simulation executions. Sessions are used to share data between scenarios/or DSLs if ReactiveSimulationRunner is used. There are two implementations of sessions:
 
-### User Sessions
+#### User Sessions
 
 Rhino creates [UserSession](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/data/UserSession.html) instances as tokens to loop through the load generation pipeline to generate load. The framework creates a new UserSession for each user. It lets UserSession instances stream through the load generation loop. Load generation loop consists of user created scenario methods which are executed for the active UserSession. Once all scenarios are executed, the framework starts from the beginning with a new token, so the UserSession instance will be discarded. 
 
@@ -345,7 +359,7 @@ Sessions contain also information about the user:
   userSession.getUser();
 ```
 
-### Simulation Sessions
+#### Simulation Sessions
 
 Simulation session is a contextual object to store information during the simulation's lifetime. In contrast to the user sessions, the data stored in the simulation session is available during the testing session. It is accessible through user session instances which are injected into the scenario methods: 
 
@@ -395,7 +409,7 @@ The endpoint will take the value from the simulation session.
 
 > **_WARNING_** While calling `saveTo()` if there is no scope is defined the default one is the user scope. 
 
-### Session Management in Load DSL
+#### Session Management in Load DSL
 
 If the Load DSL does encompass multiple runners, you can use session objects to exchange information between specs. To store information use `session(key, object supplier)` runner. Take a look at the following example:
 
@@ -425,7 +439,11 @@ If the Load DSL does encompass multiple runners, you can use session objects to 
 With line ❶ we are storing a new user instance provided by userProvider in the current user session with the key "userB". In the second HTTP spec in line ❹, we can then use the **userB** in auth() which makes the framework use the second user in HTTP request. `header()` methods in HttpSpec take functions as parameter which takes session instances ❸, so you can access user session to pick up information. 
 
 
-# Load DSL
+
+
+
+
+## Load DSL
 
 > **_NOTE_**: The reactive runner and the Load DSL is still in Beta. 
 
@@ -470,7 +488,7 @@ public class ReactiveBasicHttpGetSimulation {
 
 If [ReactiveHttpSimulationRunner](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/runners/ReactiveHttpSimulationRunner.html) is not selected explicitly by adding the Runner annotation, then the [DefaultSimulationRunner](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/runners/DefaultSimulationRunner.html) will be used in simulations which looks for scenario methods.  
 
-## Writing your first DSL
+### Writing your first DSL
 
 Each DSL begins with `Start.dsl()` followed by runners. Runners are methods to run the spec instances defined in them. Runners can be chained together, they will then run by the same thread sequentially.
 
@@ -479,11 +497,11 @@ Start.dsl()
     .run(<some-spec>)
     .runIf(<some-spec>)
     .forEach(<some-spec>)...
-``` 
+```
 
 Rhino provides two main specs to test web services, HttpSpec and SomeSpec. Furthermore, you can extend the Rhino spec framework by adding new specs which fit to your testing use cases. Let's first have a look at Specs which come out of box:
 
-## Specs
+### Specs
 
 Specs are instances describing the operation to be run by spec runners e.g [HttpSpec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) specifies how a specific HTTP request would look like:
 
@@ -496,9 +514,9 @@ return Start.dsl()
           .endpoint(FILES_ENDPOINT)
           .get()
           .saveTo("result"))
-``` 
+```
 
-## HttpSpec
+### HttpSpec
 
 [HttpSpec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) describes how Http request looks like which will be run by runners. The spec begins with `http(< measurement point >)` and followed by chained builder methods. Measurement point is the identifier and used in reporting. It is the measurement name under which the measurement is recorded.   
 
@@ -529,11 +547,11 @@ Since the DSL-methods will be called only once at the beginning, if you need to 
 
 **auth()** call enables authorization headers to be sent in the Http request which requires a repository of authorised users e.g `@UserRepository(factory = OAuthUserRepositoryFactory.class)` on the simulation, so the authorised users can be employed in the simulation. **saveTo("result")** call stores the response object in the context with the key "result" for the next specs in the chain.
 
-## Runners  
+### Runners  
 
 The runners accept [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) instances like [HttpSpec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) describing an HTTP request. Let's first have a look at runner methods:
 
-### run(Spec)
+#### run(Spec)
 
 Most times, you will work with this runner. The `run()` method basically runs a spec. It accepts `Spec` instances as parameter: 
 
@@ -545,11 +563,11 @@ run(http("Discovery")
     .endpoint(DISCOVERY_ENDPOINT)
     .get()
     .saveTo("result"))
-``` 
+```
 
 The runner above executes [HttpSpec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) discovery. 
 
-### runIf(Predicate<UserSession> predicate, Spec spec)
+#### runIf(Predicate<UserSession> predicate, Spec spec)
 
 The `runIf` is a conditional runner. You might want to execute some specs if a conditional holds, e.g:
 
@@ -574,16 +592,16 @@ return Start.dsl()
 
 In the DSL above, the second run will be executed, if the first run returns an HTTP 200. The predicate expects a parameter of UserSession. More about sessions, please refer to [Sessions](https://github.com/ryos-io/Rhino/wiki/Sessions).
 
-### wait(Duration)
+#### wait(Duration)
 
 Wait runner holds the pipeline for the duration given:
 ```java
 Start.dsl()
     .wait(Duration.ofSeconds(1))
-``` 
+```
 
 
-### map(MapperBuilder<R, T> mapper)
+#### map(MapperBuilder<R, T> mapper)
 
 Map runner together with map builder is used to transform one runner's result into another object.
 
@@ -603,7 +621,7 @@ Start.dsl()
 
 In the example, we are mapping the HttpResponse type into Integer by calling getStatusCode()- method on it. 
 
-### forEach(ForEachBuilder<E, R> forEachBuilder)
+#### forEach(ForEachBuilder<E, R> forEachBuilder)
 
 forEach runner is used to iterate over `Iterable<T>` instances stored in the user session:
 
@@ -631,7 +649,7 @@ forEach runner is used to iterate over `Iterable<T>` instances stored in the use
 
 The first run of [HttpSpec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) returns a list of URIs which are extracted by the method `getURIs(response)` and passed as list of URIs to the forEach runner. forEach runner looks Iterable instances up in the context with the key `in(<key>)` and applies subsequently the spec passed as parameter. 
 
-### runUntil(Predicate<UserSession>, Spec)
+#### runUntil(Predicate<UserSession>, Spec)
 
 runUntil-runner runs a [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) instance  until the prediction holds:
 ```java
@@ -662,7 +680,7 @@ runUntil-runner runs a [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/d
   }
 ```
 
-### runAsLongAs(Predicate<UserSession>, Spec)
+#### runAsLongAs(Predicate<UserSession>, Spec)
 
 runAsLongAs-runner runs a [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) instance  as long as the prediction holds:
 ```java
@@ -686,7 +704,7 @@ runAsLongAs-runner runs a [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sd
   }
 ```
 
-### repeat(Spec)
+#### repeat(Spec)
 
 The runner repeats the execution of [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) infinitely:
 ```java
@@ -704,7 +722,7 @@ The runner repeats the execution of [Spec](http://ryos.io/static/javadocs/io/ryo
   }
 ```
 
-### ensure(Predicate<UserSession>, String reason)
+#### ensure(Predicate<UserSession>, String reason)
 
 The runner ensures the output of preceding runner by predicate. If the ensure does not succeed, the simulation will be terminated immediately:
 
@@ -723,7 +741,11 @@ The runner ensures the output of preceding runner by predicate. If the ensure do
   }
 ```
 
-# Providers
+
+
+
+
+## Providers
 
 Providers are used in load testing simulations to feed information into test entities at injection points. There are standard providers provided by the framework, like [UUIDProvider](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/providers/UUIDProvider.html) and [OAuthUserProvider](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/providers/OAuthUserProvider.html), which can be used to feed user information into the tests.
 
@@ -769,7 +791,7 @@ public class UUIDProvider implements Provider<String> {
 
 In the `com.adobe.rhino.sdk.providers` package, you will find some useful feeder implementations e.g UUIDProvider, that you can use in your projects. 
 
-### @UserProvider
+### User Provider
 
 [@UserProvider](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/UserProvider.html) is used to provide a secondary user to the simulation to realise testing scenarios require more than one user. The primary user, that is injected into scenario methods, is the one that flows through the load generator's pipeline. You can inject a second user through [OAuthUserProvider](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/providers/OAuthUserProvider.html):
 
@@ -786,7 +808,12 @@ public class PerformanceTestingExample {
 [@UserProvider](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/UserProvider.html) takes a region attribute to select those users that are in the region the attribute specifies.
 
 
-# Configuration
+
+
+
+
+
+## Configuration
 
 The Rhino projects require `rhino.properties` test configuration file which contain configuration properties and must be located in load testing project's classpath or in the file system. The configuration file's path will be passed to the factory method while creating a new Simulation instance:
 
@@ -797,7 +824,7 @@ The Rhino projects require `rhino.properties` test configuration file which cont
 ```
 
 An example simulation configuration might look as follows:
- 
+
 
 ```properties
 packageToScan=io.ryos.rhino.sdk
@@ -831,7 +858,7 @@ grafana.token="<token with write access obtained from Grafana."
 
 ```
 
-## Managing Environments
+### Managing Environments
 
 Rhino simulations are environment-aware so you can start your simulations targeting a certain environment by passing the application parameter with **-Dprofile=DEV**. Environment-aware configurations are prefixed with `<env>.<configuration>=<configuration value>`:
 
@@ -843,7 +870,7 @@ dev.oauth.service.clientSecret=123-secret
 
 Supported environment profiles, in uppercase, **DEV**, **STAGE**, **PROD** whereas the prefix in properties file are all lowercase.
 
-## Cross-region Tests
+### Cross-region Tests
 
 Rhino supports multi-user test scenarios by creating secondary users through **OAuthUserProvider**. To write cross-region tests in your simulations, you need to inject a secondary user into Simulation by using [@UserProvider](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/UserProvider.html) annotation which must be in another region than the primary user provided by the simulation: 
 
@@ -869,7 +896,7 @@ The user provider will then provides with a new EU user every time the take() me
 
 Please note that as of 1.6.* the cross-region tests are only supported in scenario mode. 
 
-## Ramp-up and Throttling
+### Ramp-up and Throttling
 
 The number of requests the framework is to make, can be limited with `@Throttle` annotation on simulation entity classes. 
 The `@RampUp` annotation is used to control the request volume while load testing starts. 
@@ -900,7 +927,7 @@ at this time, the number of request, that the framework is to make, is limited b
 
 
 
-## Table of Configurations
+### Table of Configurations
 
 Please keep in mind that some properties like "auth.*" are bound to environments. So, they must be prefixed by environment labels: **dev**, **stage** or **prod** are valid values (as of 1.8.0).
 
@@ -909,7 +936,7 @@ Please keep in mind that some properties like "auth.*" are bound to environments
 | **packageToScan** | Package name where annotated simulation entities are to be located. Wildcards not supported. The simulation scan is not recursive.  |
 
 
-### OAuth Configuration
+#### OAuth Configuration
 
 |  Property | Description |
 |---|---|
@@ -933,7 +960,7 @@ For service-to-service authentication please refer to [S2S Authentication](https
 | **{env}.oauth.bearer** | Bearer token type, "user" for user token or "service" for service token. |
 | **{env}.oauth.headerName** | The name of the custom header e.g X-User-Token if bearer is used for service token. |
 
-### Influx DB Configuration
+#### Influx DB Configuration
 
 |  Property | Description |
 |---|---|
@@ -945,20 +972,20 @@ For service-to-service authentication please refer to [S2S Authentication](https
 | **db.influx.batch.duration** | Wait time till the batch will be sent regardless of the size of it. |
 | **db.influx.policy** |  [Retention policy](https://docs.influxdata.com/influxdb/v1.7/concepts/glossary/#retention-policy-rp) found in Influx DB. |
 
-### Grafana Configuration
+#### Grafana Configuration
 
 |  Property | Description |
 |---|---|
 | **grafana.endpoint** | Grafana endpoint, e.g http://localhost:3000 . |
 | **grafana.token** | Grafana access token. |
 
-### Parallelism in Scenario-mode 
+#### Parallelism in Scenario-mode 
 
 |  Property | Description |
 |---|---|
 | **runner.parallelisim** | Number of threads in non-reactive mode that a client is allowed to spawn. |
 
-### Http Client Configurations (from 1.6.0) 
+#### Http Client Configurations (from 1.6.0) 
 
 |  Property | Description |
 |---|---|
@@ -968,37 +995,40 @@ For service-to-service authentication please refer to [S2S Authentication](https
 | **http.handshakeTimeout** | Return the maximum time in millisecond an Http client waits until the client-service handshake is completed. |
 | **http.requestTimeout** | Return the maximum time in millisecond an Http client waits until the response is completed. |
 
-## Accessing Configurations in Simulations
+### Accessing Configurations in Simulations
 
 The configurations can be access through [SimulationConfig](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/SimulationConfig.html) instance in Simulation instances which provides static getter methods. 
 
-# Authentication and Authorization
+
+
+
+
+## Authentication and Authorization
 
 Each Rhino Simulation is run by a single user (primary user) which is the consumer of the API, so every simulation needs user sources to run. A user source provides with a list of users with some attributes like login credentials, in case of that they need to log in before they are able to make a request, region, etc. Depending on the type of the user source, users might be stored in a Database, Vault, or flat file which is distributed with the Docker container along with the load testing executable.
 
+
+
 <p align="center">
-<img src="https://github.com/ryos-io/Rhino/blob/master/rhino-wiki/uml_users.jpg" width="480"/>
+<img src="images/uml_users.jpg" width="480"/>
 </p>
+
+
 
 Users are provided by user sources and managed by user repositories. User repositories controls the life cycle of users i.e they decide when a user is to be returned upon a request from Simulations. Every Simulation instance requires a user repository regardless of test scenarios that might not need any user to generate load. If you omit the user repository, the framework creates a default repository instance to generate pseudo users which make the load generation pipeline work.
 
-The test users might be subject to authorization to perform operations provided by the web service, therefore the framework does 
-provide developers with `OAuthUserRepository` implementation to log in users against an 
-authorization server. In this case, user's access token is to be sent as 
-`Bearer` token in Authorization header in load tests scenarios. To enable authorised users for your simulation, simulation entities must have `@UserRepostory` annotation and declare the `OAuthUserRepositoryFactory.class` factory for repository implementation:
+The test users might be subject to authorization to perform operations provided by the web service, therefore the framework does provide developers with `OAuthUserRepository` implementation to log in users against an authorization server. In this case, user's access token is to be sent as `Bearer` token in Authorization header in load tests scenarios. To enable authorised users for your simulation, simulation entities must have `@UserRepostory` annotation and declare the `OAuthUserRepositoryFactory.class` factory for repository implementation:
 
 ```java
 @UserRepository(factory = OAuthUserRepositoryFactory.class)
 ```
 
 You can run load and performance tests without users though. In this case, you just need to omit 
-`@UserRepostory` annotation. Testing without users is handy if you want to 
-generate loads for API endpoints like healthcheck which does not require any authentication.  
+`@UserRepostory` annotation. Testing without users is handy if you want to generate loads for API endpoints like healthcheck which does not require any authentication.  
 
-## Enable Users in Simulations
+### Enable Users in Simulations
 
-If you are testing web services, the workflows implemented in the service are triggered by users or other client services, that are authorised to do so. In an enterprise services landscape, OAuth is a broadly used framework to authorise users and clients which want to perform some actions on server resources. Rhino load testing framework is capable to manage load testing users, and make them logged in against an authorization server under the hood. OAuth users are stored managed in user repository from which the framework queries so many users as configured 
-in `@Simulation` annotation:
+If you are testing web services, the workflows implemented in the service are triggered by users or other client services, that are authorised to do so. In an enterprise services landscape, OAuth is a broadly used framework to authorise users and clients which want to perform some actions on server resources. Rhino load testing framework is capable to manage load testing users, and make them logged in against an authorization server under the hood. OAuth users are stored managed in user repository from which the framework queries so many users as configured in `@Simulation` annotation:
 
 ```java
 @Simulation(name = "Sample-Simulation", maxNumberOfUsers=10)
@@ -1011,8 +1041,7 @@ public class PerformanceTestingExample {
 [@Simulation](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/Simulation.html) annotation accepts **maxNumberOfUsers** attribute which defines how many users the simulation requires and **userRegion** that is the region of the primary user injected to the scenario-methods (or carried in the user session throughout the load generation loop). 
 
 UserRepository annotation defines a factory attribute, that you can provide with a factory for user 
-repositories. If the annotation is omitted, then the default factory implementation which creates a new instance of 
-DefaultUserRepositoryImpl, generates pseudo users to get test run:
+repositories. If the annotation is omitted, then the default factory implementation which creates a new instance of DefaultUserRepositoryImpl, generates pseudo users to get test run:
 
 ```java
 @Simulation(name = "Sample-Simulation")
@@ -1020,7 +1049,7 @@ public class PerformanceTestingExample {
 }
 ```
 
-## User Sources
+### User Sources
 
 A user source is an instance e.g database, flat file, etc. where users can be loaded into user repositories where their life cycle will be managed. The type of user source and the location of it are configured in the properties file depending on the environment (dev, stage, prod):
 
@@ -1034,7 +1063,9 @@ prod.auth.userSource=files:///usr/local/myrhino/test_users.csv
 
 **stage.users.source=file** indicates that the user source type is file based so the users can be located in the file set by **stage.auth.userSource**. 
 
-## CSV files as User Source
+
+
+### CSV files as User Source
 
 CSV user source does contain a list of users with username, password, scope and region:
 
@@ -1062,7 +1093,9 @@ testuser_eu2@ryos.io;password123;openid;EU
 testuser_eu3@ryos.io;password123;openid;EU
 ```
 
-## Accessing Users in Tests
+
+
+### Accessing Users in Tests
 
 A user session is a context object shared by scenario instances within a simulation. The framework will then pass context between scenarios as sessions objects, so the scenario has access to the objects put into the context by a former scenario:
 
@@ -1113,7 +1146,9 @@ The default user provider searches for CSV file in your project's classpath. You
 {env}.auth.userSource=classpath:///test_users.csv
 ```
 
-## Service-to-service Authorization
+
+
+### Service-to-Service Authentication and Authorization
 
 This section is pertaining to the **Load DSL mode**, and demonstrates how to use service to service authentication for OAuth enabled services. In **Scenario mode** you send authorization headers by using your HTTP client and its header methods.  Please refer to the HTTP client's documentation of your choice. 
 
@@ -1147,7 +1182,7 @@ This section is pertaining to the **Load DSL mode**, and demonstrates how to use
   }
 ```
 
-#### Please Note
+##### Please Note
 Since accessing service token has been so painful, Rhino provides a new provider, OAuthServiceProvider,  available from the version [1.8.0](https://github.com/ryos-io/Rhino/pull/130).
 
 ```java
@@ -1158,7 +1193,8 @@ Since accessing service token has been so painful, Rhino provides a new provider
 ```
 
 
-## Using S2S in Load DSL
+
+### Using S2S in Load DSL
 
 In web services environment, it is a common practice that client services send a service token along with the user' access tokens to APIs being tested. In this case, one of the tokens is used in `Authorization` header as `Bearer` token whereas the other token is sent in a custom header to the backend, e.g `X-Service-Token`. Other option is to send the service token with Authorization header and to use a custom one for the user's access token. The test developer can set the type of the **Bearer** which is sent in Authorization header with the configuration: `dev.oauth.bearer` whereas the `dev.oauth.headerName` defines the name of the non-bearer token. The following example demonstrates the service token being as bearer, whereas the `X-User-Token` is being used for the user token:
 
@@ -1191,14 +1227,18 @@ Start.dsl()
 
 Please note that, the service tokens cannot be sent unattended. They must be accompanied by user tokens in requests. How to deal with test users in simulations, you can refer to [Test Users](https://github.com/ryos-io/Rhino/wiki/Testing-with-Users).
 
-## Customizing Authentication Framework
+### Customizing Authentication Framework
 
 TBD
 
-# Measurements
+
+
+
+
+## Measurements
 
 While simulations are running, test metrics can be collected by using [Measurement](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/reporting/Measurement.html) instances, that are passed as method parameter to the scenario methods. The metrics collected include execution time of scenarios and the name of the measurement point, it is used in reporting and monitoring and the status of the execution which is an arbitrary *java.util.String* representation. This way you can define your own success or fail description. Measurement instance will then store the time elapsed. Each load generator scenario gets a Measurement instance passed as an argument, so the metrics can be collected in the Measurement instances. The following example scenario measures the service response along with the step name:
- 
+
 ```java
   @Scenario(name = "Health")
   public void performHealth(Measurement measurement) {
@@ -1214,9 +1254,10 @@ While simulations are running, test metrics can be collected by using [Measureme
 
 After the test run, the metrics collected will be used for reports and monitoring. 
 
+
+
 As simulations might have multiple scenarios, a scenario might consist of multiple steps that are 
-run sequentially. After every load generative action/or step you may choose to record the metrics for that action. The values of the scenarios 
-will be broken down in multiple charts on dashboards: 
+run sequentially. After every load generative action/or step you may choose to record the metrics for that action. The values of the scenarios will be broken down in multiple charts on dashboards: 
 
 ```java
   @Scenario(name = "Health")
@@ -1239,7 +1280,11 @@ will be broken down in multiple charts on dashboards:
   } 
 ```
 
-# Reporting 
+
+
+
+
+## Reporting 
 
 If you don't run the load tests in an distributed environment, starting Grafana and Influx DB docker containers on local machine might be cumbersome. In this case, it might be handy to generate simulation reports for local load testing purposes. The Rhino framework provides simulation logging feature to write simulation metrics into a flat file on the disk. To enable simulation logging you will use [@Logging](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/Logging.html) on the Simulation entity. So as to enable simulation logging, you need to add `@Logging` annotation to the class:
 
@@ -1251,11 +1296,7 @@ public class PerformanceTestingExample {
 }
 ````
 
-Formatter attribute specify the format of the log file you want to use. The framework supports Gatling simulation file format with
-GatlingLogFormatter, so that the Gatling simulation reports can be generated by using Gatling
- tooling. You can omit the formatter parameter to employ the default formatting.  In addition, you can write your 
- own formatter by implementing the `LogFormatter` interface and develop your own tooling to create 
- simulation reports.
+Formatter attribute specify the format of the log file you want to use. The framework supports Gatling simulation file format withGatlingLogFormatter, so that the Gatling simulation reports can be generated by using Gatling tooling. You can omit the formatter parameter to employ the default formatting.  In addition, you can write your own formatter by implementing the `LogFormatter` interface and develop your own tooling to create simulation reports.
 
 Moreover, during the load testing run, Rhino will also report the report into the stdout to show his heartbeat: 
 
@@ -1286,11 +1327,15 @@ Elapsed : 1 secs ETA : 20:50:35 (duration 5 mins)
 ==========================================================================
 ```
 
-Please beware of that simulation log file rotation is still an issue: https://github.com/ryos-io/Rhino/issues/11. So the log file will not be rotated unless you do employ another tool like logrotate. 
+Please beware of that simulation log file rotation is still an issue: https://github.com/ryos-io/Rhino/issues/11. So the log file will not be rotated unless you do employ another tool like logrotate.
 
-# Rhino Extensions
+ 
 
-## Grafana
+
+
+## Rhino Extensions
+
+### Grafana
 
 
 > **_NOTE:_** Grafana Integration is available from 1.5.0
@@ -1322,5 +1367,5 @@ public class RhinoEntity {
 Once the test is started, the dashboard with the id, `$SIM_ID` will get created by the framework, if it does not exist, otherwise the dashboard will be re-used:
 
 <p align="center">
-  <img src="https://github.com/bagdemir/rhino/blob/master/rhino_grafana.png"  width="712"/>
+  <img src="images/screen_grafana.png"  width="712"/>
 </p>
