@@ -111,23 +111,19 @@ import io.ryos.rhino.sdk.Simulation;
 
 public class Rhino {
 
-    private static final String PROPS = "classpath:///rhino.properties";
-    private static final String SIM_NAME = "Server-Status Simulation";
-
+    private static final String PROPS= "classpath:///rhino.properties";❶ 
+    
     public static void main(String ... args) { 
-        Simulation.create(PROPS, MySimulation.class).start(); ❶
+        Simulation.create(PROPS, MySimulation.class).start(); ❷
     }
 }
 ```
 
-❶ *Simulation* is the load testing controller which takes an absolute path to configuration file as parameter (in the example above, the properties file is in the classpath, therefore `classpath://<absolute path to configuration file>`) and the class type of the simulation which is to be run. Alternatively, you can put the properties file outside of the classpath e.g somewhere on your disk: "*file:///etc/init.d/rhino.properties*". The Java properties file contains application configuration, that is needed to run the load testing application. A minimal **rhino.properties** might look as follows:
+❷ *Simulation* is the load testing controller which takes an absolute path to configuration file ❶ as parameter (in the example above, the properties file is in the classpath, therefore `classpath://<absolute path to configuration file>`) and the class type of the simulation which is to be run. Alternatively, you can put the properties file outside of the classpath e.g somewhere on your disk: "*file:///etc/init.d/rhino.properties*". The Java properties file contains application configuration, that is needed to run the load testing application. A minimal **rhino.properties** might look as follows:
 
 ```properties
 # Where to find simulations
 packageToScan=io.ryos.rhino.sdk.simulations
-
-# Number of threads will be used to run scenarios.
-runner.parallelisim=1
 
 # Http client configurations
 http.maxConnections=10
@@ -176,7 +172,7 @@ A Docker container is the artifact you will get if you run the Maven package goa
 mvn -e clean install
 ```
 
-After building the docker artifact, you can run with CLI: 
+After building the docker artifact, you can run the Docker artifact in CLI: 
 
 ```shel
 docker run -it your-project:latest
@@ -184,49 +180,36 @@ docker run -it your-project:latest
 
 
 
-
 ## Simulations 
 
-Simulations are annotated test entities which will be executed by test runners and generate synthetic load depending on their implementation against an instance under test e.g a web service. 
-
-So as to create a new simulation entity, create a plain Java object with [@Simulation](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/Simulation.html) annotation: 
-
-```java
-@Simulation(name = "Example Simulation")
-public class PerformanceTestingExample {
-}
-```
-
-The simulation above does nothing unless test developer add some *DSLs* methods into it. 
-
-A **Simulation** entity starts with [@Simulation](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/Simulation.html) annotation with a name attribute, that indicates which test to run, and at the same time identifies the simulation in reporting. The name must be unique. The [@Simulation](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/Simulation.html) annotation is followed by [@UserRepository](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/UserRepository.html):
+Simulations are annotated test entities which will be materialized into reactive components and run by the reactive pipeline to generate synthetic load depending on the implementation against an instance under test. So as to create a new simulation entity, create a plain Java object with [@Simulation](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/Simulation.html) annotation. The simulation class does nothing unless the test developer add **DSL** instances to it. A **Simulation** entity starts with [@Simulation](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/Simulation.html) annotation with a name attribute, that identifies the simulation in reporting. The name should be unique:
 
 ```java
 @Simulation(name = "Reactive Monitor Test")
-public class ReactiveMonitorWaitSimulation {
+public class MonitorWaitSimulation {
 
   private static final String FILES_ENDPOINT = getEndpoint("files");
   private static final String MONITOR_ENDPOINT = getEndpoint("monitor");
   private static final String X_REQUEST_ID = "X-Request-Id";
   private static final String X_API_KEY = "X-Api-Key";
 
-  @UserProvider(region = "US")
+  @UserProvider(region = "US") ❶
   private OAuthUserProvider userProvider;
 
-  @Provider(clazz = UUIDProvider.class)
+  @Provider(clazz = UUIDProvider.class) ❷
   private UUIDProvider uuidProvider;
 
-  @Dsl(name = "Upload File")
+  @Dsl(name = "Upload File") ❸ 
   public LoadDsl uploadAndWaitLoadTest() {
-    return Start.dsl()
-        .run(http("Upload")
+    return Start.dsl() 
+        .run(http("Upload") ❹
             .header(session -> from(X_REQUEST_ID, "Rhino-" + uuidProvider.take()))
             .header(X_API_KEY, SimulationConfig.getApiKey())
             .auth()
             .upload(() -> file("classpath:///test.txt"))
             .endpoint(session -> FILES_ENDPOINT)
             .put()
-            .saveTo("result"))
+            .saveTo("result"))❺
         .run(http("Monitor")
             .header(session -> from(X_REQUEST_ID, "Rhino-" + uuidProvider.take()))
             .header(X_API_KEY, SimulationConfig.getApiKey())
@@ -240,97 +223,56 @@ public class ReactiveMonitorWaitSimulation {
 }
 ```
 
-The name of the simulation is important. In a performance and load testing project, probably 
-you would create multiple simulations so Rhino does need to know once it starts which simulation is to be run by the simulation name provided, so they must be unique. DSL methods which are annotated with `@Dsl` annotation, will be materialised into reactive components, so you will not need to control the parallelization level since the reactive framework will take care about it for you. More about [Load DSL](https://github.com/ryos-io/Rhino/wiki/Reactive-Tests-and-Load-DSL).
+❶ Injects a UserProvider instance into the injection point. Simulation classes may contain provider injection points to inject built-in or custom providers. Providers are factory instances to create objects which are to be used in load test implementations like UUIDs ❷ created by UUIDProvider. ❸ DSL methods which are annotated with `@Dsl` annotation, will be materialised into reactive components, so you will not need to control the parallelization level since the reactive framework will take care about it for you. More about [Load DSL](https://github.com/ryos-io/Rhino/wiki/Reactive-Tests-and-Load-DSL).  ❹ DSL methods consist of chained method calls to create LoadDSL instances. The first call `Start.dsl()` returns a `Runnable`. Runnable interface provides with runner methods run load execution specs like Http request spec.  ❺ After a spec execution the result can be stored in the session context.
 
 ### Simulation life-cycle
 
-The framework streams [UserSession](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/data/UserSession.html) instances as tokens through the load generation loop. It creates a new [UserSession](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/data/UserSession.html) for each user and let them loop through the load generation cycle. Load generation cycle consists of user created scenarios which are executed with the [UserSession](https://github.com/ryos-io/Rhino/wiki/Sessions). Once all scenarios are executed in the load generation cycle, the framework starts from the beginning with a new user session. 
+The framework streams [UserSession](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/data/UserSession.html) instances as tokens through the load generation loop. It creates a new [UserSession](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/data/UserSession.html) for each user and let them loop through the load generation cycle. Load generation cycle consists of materialized reactive components through which the [UserSession](https://github.com/ryos-io/Rhino/wiki/Sessions) flow. Once all reactive components are run in the load generation cycle, the framework starts from the beginning with a clean user session. 
 
-User sessions are also contextual object which can be used to store data to share among scenarios. After a loop completes, the user session will be discarded and for the next loop a fresh instance will be created. 
+User sessions are contextual objects which can be used to store data to share between reactive components. After a load generation loop completes, the user session will be discarded and for the next cycle a new session instance will be created. 
 
 <p align="center">
   <img src="http://ryos.io/static/load_loop.jpg" />
 </p>
 
-The prepare and clean-up steps will be run for each user right before the simulation starts, and after the simulation completes. Prepare and clean-up steps are handy if you want to set up simulations and clean up resources after the simulation.
+The preparation and clean-up steps will run for each user before a simulation starts and after it completes. These steps are handy if you want to set up simulations by creating new resources and clean up the allocated resources after the simulation completes.
 
-Your test scenarios might not require any users, in this case the framework creates synthetic users under the hood to make the load generation loop run. 
+Please note that, if your simulation does not require any users, the framework creates synthetic users under the hood anyway to make the load generation loop run. Users, and user session instances respectively, are used as tokens.
 
-#### Preparing and Cleaning up
+#### Preparing and Cleaning up with @Before/@After
 
-You can also add an initialisation step by providing a set-up method which is annotated with `@Before` annotation that is run before every scenario in every loop. It is handy to have a `@Before` method to allocate some resources, that your scenario might depend upon. Like `@Before` the Rhino framework also provides an `@After` annotation is used to clean-up resources. `@After` method is run after every scenario method. 
-
-```java
-  @Before
-  public void setUp(UserSession session) {
-    userSession.add("number", 1);
-  }
-
-  @Scenario(name="Increment")
-  public void scenario(UserSession session) {
-    var newNumber = userSession. <Integer> get("number").map(n -> n+1).orElse(0);
-    userSession.add("number", newNumber);
-  }
-
-  @After
-  public void tearDown(UserSession session) {
-    userSession. <Integer> get("number").ifPresent(n -> System.out.println(n));
-  }
-```
-
-You can also use [UserSession](https://github.com/ryos-io/Rhino/wiki/Sessions) object to pass information to the scenarios/or DSLs. In the example above, we use the before method to initialise an Integer-object which we increment in scenario and update the value in UserSession, and then we finally recall the value in after()-method.
-
-In addition to `@Before` and `@After` the framework also provides `@Prepare` and `@CleanUp` static methods to prepare the simulation and clean up resources after simulation:
+You can add an initialisation step by providing a set-up method which is annotated with `@Before` annotation and it is run before every DSL instance in the loop. It is handy to have a method with `@Before` to allocate resources you need in your simulation. Like `@Before` the framework does provide an `@After` annotation which is used to clean-up resources allocated during the simulation. `@After` method is run after every loop generation loop. `@Before`/`@After` methods like DSL methods return a Load DSL instance:
 
 ```java
-  @Prepare
-  public static void prepare(UserSession userSession) {
-    var webTarget = client.target("http://localhost:8080/my-resource");
-    var invocationBuilder = webTarget.request(MediaType.APPLICATION_JSON);
-    Response response = invocationBuilder.post(Entity.entity(employee, MediaType.APPLICATION_JSON));
-  }
-
-  @CleanUp
-  public static void cleanUp(UserSession userSession) {
-    var webTarget = client.target("http://localhost:8080/my-resource");
-    var invocationBuilder = webTarget.request(MediaType.APPLICATION_JSON);
-    Response response = invocationBuilder.delete();
-  }
-```
-
-with **DSL** :
-
-```java
-  @Prepare
-  public static LoadDsl prepare() {
+  @Before ❶
+  public LoadDsl setUp() { ❷
     return Start.dsl()
-        .run(http("Create Resource")
-            .header(c -> from(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
+        .run(http("Prepare by PUT text.txt") ❸
+            .header(session -> from(X_REQUEST_ID, "Rhino-" + userProvider.take()))
+            .header(X_API_KEY, SimulationConfig.getApiKey())
             .auth()
-            .endpoint("http://myservice/foo.txt")
-            .upload(() -> file("file:///home/me/foo.txt"))
-            .put()
-            .saveTo("result", Scope.SIMULATION));
-  }
-
-  @CleanUp
-  public static LoadDsl cleanUp() {
-    return Start.dsl()
-        .run(http("Clean-up Resource")
-            .header(c -> from(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
+            .endpoint(session -> FILES_ENDPOINT)
+            .upload(() -> file("classpath:///test.txt"))
+            .put().saveTo("Prepare by PUT text.txt", Scope.SIMULATION)) ❹
+        .session("files", ReactiveMultiUserCollabSimulation::getFiles) 
+        .forEach("test for each", in(session("files")) ❺
+        .doRun(file -> http("PUT in Loop") 
+            .header(X_API_KEY, SimulationConfig.getApiKey())
             .auth()
-            .endpoint("http://myservice/foo.txt")
-            .delete();
+            .endpoint(session -> FILES_ENDPOINT + "/" + file)
+            .upload(() -> file("classpath:///test.txt"))
+            .put()).saveTo("uploads", Scope.SIMULATION));
   }
 ```
 
-Please pay attention to that the prepare and clean-up methods are static ones. They will be executed once in simulation and for every user. Therefore, the information added into [UserSession](https://github.com/ryos-io/Rhino/wiki/Sessions) can not be used in generation loop i.e in scenario method since after every load generation cycle the user session will be cleaned up. If you have data to be initialised in Prepare-method and to make it available during the simulation, you need to use the global session, that is [SimulationSession](https://github.com/ryos-io/Rhino/wiki/Sessions) which is available during the Simulation. 
+Let us have a look at the example above. ❶ The preparation method starts with `@Before` annotation. You can call the method what you want. The `@Before` method must return ❷ a LoadDsl instance which is created by chained DSL calls starting with ❸. The output of HTTP specs can be stored in sessions  ❹ and they can be accessed in following HTTP calls by access the objects with their session keys ❺. You can use [UserSession](https://github.com/ryos-io/Rhino/wiki/Sessions) object to pass information among the DSL instances.
+
+
 
 
 ### Sessions
 
-Sessions are contextual objects to keep state during scenario and simulation executions. Sessions are used to share data between scenarios/or DSLs if ReactiveSimulationRunner is used. There are two implementations of sessions:
+Sessions are contextual objects to keep the state of load test execution and to share data between DSL runners. There are two types of session objects for two different life-cycles:
 
 #### User Sessions
 
@@ -339,14 +281,23 @@ Rhino creates [UserSession](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dat
 User sessions are contextual object which can be used to store data to share among scenario methods. In non-reactive mode (scenario mode), a simulation might contain multiple scenario methods in its scope. The scenario methods will then be executed sequentially by the framework while passing the user session instances as method arguments. This will give test developers the opportunity to add some object into the sessions context where the next scenarios are able to pick up from:
 
 ```java
-  @Scenario(name = "Scenario 1")
-  public void performScenario1(Measurement measurement, UserSession session) {
-      session.add("variable", 1);
-  }
-
-  @Scenario(name = "Scenario 2")
-  public void performScenario2(Measurement measurement, UserSession session) {
-      session.get("variable").ifPresent(var -> out.println(var));
+  @Before
+  public LoadDsl setUp() {
+    return Start.dsl()
+        .run(http("Prepare by PUT text.txt")
+            .header(session -> from(X_REQUEST_ID, "Rhino-" + userProvider.take()))
+            .header(X_API_KEY, SimulationConfig.getApiKey())
+            .auth()
+            .endpoint(session -> FILES_ENDPOINT)
+            .upload(() -> file("classpath:///test.txt"))
+            .put().saveTo(Scope.SIMULATION))
+        .session("files", ReactiveMultiUserCollabSimulation::getFiles)
+        .forEach("test for each", in(session("files")).doRun(file -> http("PUT in Loop")
+            .header(X_API_KEY, SimulationConfig.getApiKey())
+            .auth()
+            .endpoint(session -> FILES_ENDPOINT + "/" + file)
+            .upload(() -> file("classpath:///test.txt"))
+            .put()).saveTo("uploads", Scope.SIMULATION));
   }
 
 ```
@@ -408,6 +359,8 @@ In Load DSL you can access the Simulation session over user sessions:
 The endpoint will take the value from the simulation session. 
 
 > **_WARNING_** While calling `saveTo()` if there is no scope is defined the default one is the user scope. 
+
+
 
 #### Session Management in Load DSL
 
