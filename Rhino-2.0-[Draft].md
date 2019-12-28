@@ -241,7 +241,7 @@ Please note that, if your simulation does not require any users, the framework c
 
 #### Preparing and Cleaning up with @Before/@After
 
-You can add an initialisation step by providing a set-up method which is annotated with `@Before` annotation and it is run before every DSL instance in the loop. It is handy to have a method with `@Before` to allocate resources you need in your simulation. Like `@Before` the framework does provide an `@After` annotation which is used to clean-up resources allocated during the simulation. `@After` method is run after every loop generation loop. `@Before`/`@After` methods like DSL methods return a Load DSL instance:
+You can take advantage of adding an initialisation step by providing a set-up method which is annotated with `@Before` annotation and it is run before every DSL instance in the loop. It is handy to have a method with `@Before` to allocate resources you need in your simulation. Like `@Before` the framework does provide an `@After` annotation which is used to clean-up resources allocated during the simulation. `@After` method is run after every loop generation loop. `@Before`/`@After` methods like DSL methods return a Load DSL instance:
 
 ```java
   @Before ❶
@@ -265,7 +265,7 @@ You can add an initialisation step by providing a set-up method which is annotat
   }
 ```
 
-Let us have a look at the example above. ❶ The preparation method starts with `@Before` annotation. You can call the method what you want. The `@Before` method must return ❷ a LoadDsl instance which is created by chained DSL calls starting with ❸. The output of HTTP specs can be stored in sessions  ❹ and they can be accessed in following HTTP calls by access the objects with their session keys ❺. You can use [UserSession](https://github.com/ryos-io/Rhino/wiki/Sessions) object to pass information among the DSL instances.
+Let us have a look at the example above. ❶ The preparation method starts with `@Before` annotation. You can call the method what you want. The `@Before` method must return ❷ a LoadDsl instance which is created by chained DSL calls starting with ❸. The output of HTTP specs can be stored in sessions  ❹ and they can be accessed in following HTTP calls by access the objects with their session keys ❺. 
 
 
 
