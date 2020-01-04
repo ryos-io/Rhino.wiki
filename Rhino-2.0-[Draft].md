@@ -65,9 +65,16 @@ During load testing, Rhino collect load metrics and writes them into the stdout 
 
 Before you get started, 
 
-* Rhino framework is compiled with JDK 11. So, the dependencies attached to your project must be compatible with JDK 11. 
-
+* Rhino framework is compiled with JDK 11. So, the dependencies attached to your project must be compatible with JDK 11+. 
 * Rhino projects are built as Docker containers, so you will need Docker installed on your computer to be able to test your simulations.
+
+### Upgrading from 1.x
+
+Please note that there are some major changes beginning from the version 2.0 and if you want to upgrade to the newest version of Rhino, we strongly recommend evaluating your decision before you move on. The biggest change in the new versions is that the scenario mode is not supported anymore. If your load tests rely on scenarios, methods annotated with @Scenario, then you will need to translate the tests to the Load DSL. The reason why we discarded the scenarios is, because of the concurrency management. The scenario mode was implemented in classical blocking model and threads might get blocked instead of doing their jobs, namely generating load.  
+
+Let's imagine a load testing scenario in which our load tests upload big files through the API. If you used scenarios prior to 2.0 and your load test framework is configured to have max. 100 threads, depending on the bandwidth and I/O performance, the threads will be busy with uploading 100 files at a certain point of time. But, in reactive mode the framework needs much less threads to achive a similar job and get the job done more efficently. Because, the reactive pipeline will take new chunks of bytes to upload as the capacity in the reactive pipeline allows so and if the pipeline reaches its limits, the consumers requesting data will signal the providers for on-hold till the capacity becomes available on the consumer side again. So, in reactive mode the number of threads will not define your limits and become the bottleneck and but the capacity of your service under test. It is what we want achive with load tests.
+
+If you want to stick with scenario mode, you must use the Rhino 1.x in your projects. If you plan to write new load tests with Rhino, we highly recommend using the DSL from the reasons which we tried to explain, above. 
 
 ### What is Rhino ?
 
@@ -169,13 +176,13 @@ In the example above, ❶ we mark the simulation entity with `@Simulation` annot
 A Docker container is the artifact you will get if you run the Maven package goal:
 
 ```shell
-mvn -e clean install
+$ mvn -e clean install
 ```
 
 After building the docker artifact, you can run the Docker artifact in CLI: 
 
-```shel
-docker run -it your-project:latest
+```shell
+$ docker run -it your-project:latest
 ```
 
 
@@ -241,7 +248,7 @@ Please note that, if your simulation does not require any users, the framework c
 
 #### Preparing and Cleaning up with @Before/@After
 
-You can take advantage of adding an initialisation step by providing a set-up method which is annotated with `@Before` annotation and it is run before every DSL instance in the loop. It is handy to have a method with `@Before` to allocate resources you need in your simulation. Like `@Before` the framework does provide an `@After` annotation which is used to clean-up resources allocated during the simulation. `@After` method is run after every loop generation loop. `@Before`/`@After` methods like DSL methods return a Load DSL instance:
+You can take advantage of adding an initialisation step by providing a set-up method which is annotated with `@Before` annotation and it is run before every Simulation. It is handy to have a method with `@Before` to allocate resources you need in your simulation. Like `@Before` the framework does provide an `@After` annotation which is used to clean-up resources allocated during the simulation. `@After` method is run after Simulation completes. `@Before`/`@After` methods like DSL methods return a Load DSL instance:
 
 ```java
   @Before ❶
@@ -341,19 +348,19 @@ One way you can access objects in simulation session by using the handle of user
   }
 ```
 
-Another way is to use builders which facilitate working with DSLs and are incorporated with DSL elements. In the following example, the forEach runner reads a list of objects from the global session context, that is simulation session and runs the spec for each item in the list:
+Another way is to use builders which are provided by the framework and facilitate working with DSLs. In the following example, the forEach runner reads a list of objects from the global session context, that is simulation session and runs the spec for each item in the list:
 
 ```java
 forEach("test for each", in(global("files")).doRun(/* spec to run */)
 ```
 
-If you want to access the user session, then use session() builder method instead of global():
+You may want to access the user session, then use session() builder method instead of global():
 
 ```java
 forEach("test for each", in(session("files")).doRun(/* spec to run */)
 ```
 
-> **_WARNING_** While calling `saveTo()` if there is no scope is defined the default one is the user scope. 
+> **_WARNING_** While calling `saveTo()` if there is no scope is defined the default one is the user session scope. 
 
 Simulation session becomes handy if you plan to store objects which need to be stored throughout the simulation. For instance, you may want to initialize a resources hierarchy before the simulation execution in preparation step, that is to be accessed in the load testing scenario. 
 
@@ -362,65 +369,52 @@ Simulation session becomes handy if you plan to store objects which need to be s
 
 ## Load DSL
 
-> **_NOTE_**: The reactive runner and the Load DSL is still in Beta. 
+In contrast to blocking thread model in which threads will be created in Threadpools and run load tests, Rhino offers reactive-mode in which test methods become specifications, that describe how a load test is to be executed in a declarative way rather than implementing what to run. With reactive approach and the DSL, the test developers do not necessarily need to deal with concurrency or HTTP client configuration. The framework materializes the DSL into reactive components and takes care of thread and connection management.
 
-In addition to blocking approach in which runner threads will be created in simulation's Threadpool and runs the scenarios for a single user,  Rhino does offer reactive-mode in which scenarios become specifications, that describe how a load test is to be executed in a declarative way rather, and not what to run. The specification can be created by using Rhino Load DSL which will be materialized by the framework. 
-
-To enable reactive pipeline, you need to select [ReactiveHttpSimulationRunner](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/runners/ReactiveHttpSimulationRunner.html) runner in the simulation:
+Similar to Java's stream framework, the load DSLs will be defined as chained method calls. The DSL method returns a Load DSL instance:
 
 ```java
 @Simulation(name = "Reactive Test", durationInMins = 5)
-@Runner(clazz = ReactiveHttpSimulationRunner.class)
 @UserRepository(factory = OAuthUserRepositoryFactory.class)
 public class ReactiveBasicHttpGetSimulation {
-
+  
+  @UserProvider
+  private OAuthUserProvider userProvider;
+  
   @Dsl(name = "Discovery")
   public LoadDsl singleTestDsl() {
-    return Start.dsl()
-        .run(http("Discovery")
+    return Start.dsl() ❶
+        .run( ❷
+           http("Discovery") ❸
             .header(c -> from(X_REQUEST_ID, "Rhino-" + userProvider.take()))
             .header(X_API_KEY, SimulationConfig.getApiKey())
             .auth()
             .endpoint(DISCOVERY_ENDPOINT)
             .get()
-            .saveTo("result"))
-        .run(some("Output").as(userSession -> {
-          userSession.<Response>get("result").ifPresent(r -> System.out.println(r.getStatusCode()));
-          return "OK";
-        }));
-  }
-
-  @Prepare
-  public static void prepare() {
-    System.out.println("Preparation in progress.");
-  }
-
-  @CleanUp
-  public static void cleanUp() {
-    System.out.println("Clean-up in progress.");
+            .saveTo("result"));
   }
 }
 
 ```
 
-If [ReactiveHttpSimulationRunner](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/runners/ReactiveHttpSimulationRunner.html) is not selected explicitly by adding the Runner annotation, then the [DefaultSimulationRunner](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/runners/DefaultSimulationRunner.html) will be used in simulations which looks for scenario methods.  
+The specification can be created by using Rhino Load DSL which will be materialized by the framework.  DSL methods starts with DSL builder ❶ which is followed by runners, the methods run the Specs ❷. Runners accept load testing specifications like HttpSpec ❸ which will be materialized as reactive components in the load testing pipeline.
 
 ### Writing your first DSL
 
-Each DSL begins with `Start.dsl()` followed by runners. Runners are methods to run the spec instances defined in them. Runners can be chained together, they will then run by the same thread sequentially.
+Every DSL begins with `Start.dsl()` builder, that is followed by runner methods. Runner methods are such that used to describe how to run spec instances which are passed to them as parameters. Runners can be chained together to build more complex DSL structures:
 
-```
+```java
 Start.dsl()
-    .run(<some-spec>)
-    .runIf(<some-spec>)
-    .forEach(<some-spec>)...
+    .run(/*<some-spec>*/)
+    .runIf(/*<some-spec>*/)
+    .forEach(/*<some-spec>*/); /* more runners */
 ```
 
-Rhino provides two main specs to test web services, HttpSpec and SomeSpec. Furthermore, you can extend the Rhino spec framework by adding new specs which fit to your testing use cases. Let's first have a look at Specs which come out of box:
+Rhino provides two spec types to test web services, the HttpSpec, that is used to describe the HTTP calls against services, and the SomeSpec, that allows developers to execute arbitrary code snippets, Runners. Furthermore, you can extend the Rhino spec framework by adding custom specs which fit to your testing use cases. Before we take a deeper look at Runner methods, let us first start with Specs:
 
 ### Specs
 
-Specs are instances describing the operation to be run by spec runners e.g [HttpSpec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) specifies how a specific HTTP request would look like:
+Specs are instances describing the operation to be run by runners e.g [HttpSpec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) specifies how a specific HTTP request would look like:
 
 ```java
 return Start.dsl()
@@ -433,7 +427,7 @@ return Start.dsl()
           .saveTo("result"))
 ```
 
-### HttpSpec
+#### HttpSpec
 
 [HttpSpec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) describes how Http request looks like which will be run by runners. The spec begins with `http(< measurement point >)` and followed by chained builder methods. Measurement point is the identifier and used in reporting. It is the measurement name under which the measurement is recorded.   
 
@@ -464,11 +458,17 @@ Since the DSL-methods will be called only once at the beginning, if you need to 
 
 **auth()** call enables authorization headers to be sent in the Http request which requires a repository of authorised users e.g `@UserRepository(factory = OAuthUserRepositoryFactory.class)` on the simulation, so the authorised users can be employed in the simulation. **saveTo("result")** call stores the response object in the context with the key "result" for the next specs in the chain.
 
+#### SomeSpec
+
+TBD
+
+
+
 ### Runners  
 
 The runners accept [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) instances like [HttpSpec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) describing an HTTP request. Let's first have a look at runner methods:
 
-#### run(Spec)
+#### run
 
 Most times, you will work with this runner. The `run()` method basically runs a spec. It accepts `Spec` instances as parameter: 
 
@@ -484,7 +484,7 @@ run(http("Discovery")
 
 The runner above executes [HttpSpec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) discovery. 
 
-#### runIf(Predicate<UserSession> predicate, Spec spec)
+#### runIf
 
 The `runIf` is a conditional runner. You might want to execute some specs if a conditional holds, e.g:
 
@@ -509,7 +509,7 @@ return Start.dsl()
 
 In the DSL above, the second run will be executed, if the first run returns an HTTP 200. The predicate expects a parameter of UserSession. More about sessions, please refer to [Sessions](https://github.com/ryos-io/Rhino/wiki/Sessions).
 
-#### wait(Duration)
+#### wait
 
 Wait runner holds the pipeline for the duration given:
 ```java
@@ -538,7 +538,7 @@ Start.dsl()
 
 In the example, we are mapping the HttpResponse type into Integer by calling getStatusCode()- method on it. 
 
-#### forEach(ForEachBuilder<E, R> forEachBuilder)
+#### forEach
 
 forEach runner is used to iterate over `Iterable<T>` instances stored in the user session:
 
@@ -566,7 +566,7 @@ forEach runner is used to iterate over `Iterable<T>` instances stored in the use
 
 The first run of [HttpSpec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) returns a list of URIs which are extracted by the method `getURIs(response)` and passed as list of URIs to the forEach runner. forEach runner looks Iterable instances up in the context with the key `in(<key>)` and applies subsequently the spec passed as parameter. 
 
-#### runUntil(Predicate<UserSession>, Spec)
+#### runUntil
 
 runUntil-runner runs a [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) instance  until the prediction holds:
 ```java
@@ -597,7 +597,7 @@ runUntil-runner runs a [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/d
   }
 ```
 
-#### runAsLongAs(Predicate<UserSession>, Spec)
+#### runAsLongAs
 
 runAsLongAs-runner runs a [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) instance  as long as the prediction holds:
 ```java
@@ -621,7 +621,7 @@ runAsLongAs-runner runs a [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sd
   }
 ```
 
-#### repeat(Spec)
+#### repeat
 
 The runner repeats the execution of [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) infinitely:
 ```java
@@ -639,7 +639,7 @@ The runner repeats the execution of [Spec](http://ryos.io/static/javadocs/io/ryo
   }
 ```
 
-#### ensure(Predicate<UserSession>, String reason)
+#### ensure
 
 The runner ensures the output of preceding runner by predicate. If the ensure does not succeed, the simulation will be terminated immediately:
 
@@ -664,7 +664,7 @@ The runner ensures the output of preceding runner by predicate. If the ensure do
 
 ## Providers
 
-Providers are used in load testing simulations to feed information into test entities at injection points. There are standard providers provided by the framework, like [UUIDProvider](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/providers/UUIDProvider.html) and [OAuthUserProvider](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/providers/OAuthUserProvider.html), which can be used to feed user information into the tests.
+Providers are factory instances which are used in load testing simulations to create and feed data to the test entities at injection points. The load testing framework works like an Inversion-of-Control container to inject dependencies into the simulation instances. The built-in providers, [UUIDProvider](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/providers/UUIDProvider.html) and [OAuthUserProvider](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/providers/OAuthUserProvider.html) are embedded in the framework and ready to use, still you can create your custom providers by implementing [Provider]() interface to extend the framework.
 
 The provider instances are injected to class fields annotated with [@Provider](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/Provider.html) annotation except the user provider which has its own annotation, [@UserProvider](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/UserProvider.html):
 
