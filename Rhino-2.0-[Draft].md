@@ -251,25 +251,25 @@ Please note that, if your simulation does not require any users, the framework c
 You can take advantage of adding an initialisation step by providing a set-up method which is annotated with `@Before` annotation and it is run before every Simulation. It is handy to have a method with `@Before` to allocate resources you need in your simulation. Like `@Before` the framework does provide an `@After` annotation which is used to clean-up resources allocated during the simulation. `@After` method is run after Simulation completes. `@Before`/`@After` methods like DSL methods return a Load DSL instance:
 
 ```java
-  @Before ❶
-  public LoadDsl setUp() { ❷
-    return Start.dsl()
-        .run(http("Prepare by PUT text.txt") ❸
-            .header(session -> from(X_REQUEST_ID, "Rhino-" + userProvider.take()))
-            .header(X_API_KEY, SimulationConfig.getApiKey())
-            .auth()
-            .endpoint(session -> FILES_ENDPOINT)
-            .upload(() -> file("classpath:///test.txt"))
-            .put().saveTo("Prepare by PUT text.txt", Scope.SIMULATION)) ❹
-        .session("files", ReactiveMultiUserCollabSimulation::getFiles) 
-        .forEach("test for each", in(session("files")) ❺
-        .doRun(file -> http("PUT in Loop") 
-            .header(X_API_KEY, SimulationConfig.getApiKey())
-            .auth()
-            .endpoint(session -> FILES_ENDPOINT + "/" + file)
-            .upload(() -> file("classpath:///test.txt"))
-            .put()).saveTo("uploads", Scope.SIMULATION));
-  }
+@Before ❶
+public LoadDsl setUp() { ❷
+  return Start.dsl()
+    .run(http("Prepare by PUT text.txt") ❸
+      .header(session -> from(X_REQUEST_ID, "Rhino-" + userProvider.take()))
+      .header(X_API_KEY, SimulationConfig.getApiKey())
+      .auth()
+      .endpoint(session -> FILES_ENDPOINT)
+      .upload(() -> file("classpath:///test.txt"))
+      .put().saveTo("Prepare by PUT text.txt", Scope.SIMULATION)) ❹
+    .session("files", ReactiveMultiUserCollabSimulation::getFiles) 
+    .forEach("test for each", in(session("files")) ❺
+    .doRun(file -> http("PUT in Loop") 
+      .header(X_API_KEY, SimulationConfig.getApiKey())
+      .auth()
+      .endpoint(session -> FILES_ENDPOINT + "/" + file)
+      .upload(() -> file("classpath:///test.txt"))
+      .put()).saveTo("uploads", Scope.SIMULATION));
+}
 ```
 
 Let us have a look at the example above. ❶ The preparation method starts with `@Before` annotation. You can call the method what you want. The `@Before` method must return ❷ a LoadDsl instance which is created by chained DSL calls starting with ❸. The output of HTTP specs can be stored in sessions  ❹ and they can be accessed in following HTTP calls by access the objects with their session keys ❺. 
@@ -286,25 +286,24 @@ Sessions are contextual objects to maintain state during load test execution and
 Rhino creates [UserSession](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/data/UserSession.html) instances as tokens which loop through the load generation pipeline and used to generate synthetic load on services. The framework creates a new UserSession for each user instance. It lets UserSession instances stream through the load generation loop to generate synthetic load. Load generation loop consists of user created DSL components which are part of reactive pipeline and the framework sends a new token as pipeline event, so the existing UserSession instance will be discarded after completion of load generation loop. 
 
 ```java
-  @Before
-  public LoadDsl setUp() {
-    return Start.dsl()
-        .run(http("Prepare by PUT text.txt")
-            .header(session -> from(X_REQUEST_ID, "Rhino-" + userProvider.take()))
-            .header(X_API_KEY, SimulationConfig.getApiKey())
-            .auth()
-            .endpoint(session -> FILES_ENDPOINT)
-            .upload(() -> file("classpath:///test.txt"))
-            .put().saveTo(Scope.SIMULATION)) ❶
-        .session("files", ReactiveMultiUserCollabSimulation::getFiles) ❷
-        .forEach("test for each", in(session("files")).doRun(file -> http("PUT in Loop")
-            .header(X_API_KEY, SimulationConfig.getApiKey())
-            .auth()
-            .endpoint(session -> FILES_ENDPOINT + "/" + file)
-            .upload(() -> file("classpath:///test.txt"))
-            .put()).saveTo("uploads", Scope.SIMULATION));
-  }
-
+@Before
+public LoadDsl setUp() {
+  return Start.dsl()
+      .run(http("Prepare by PUT text.txt")
+          .header(session -> from(X_REQUEST_ID, "Rhino-" + userProvider.take()))
+          .header(X_API_KEY, SimulationConfig.getApiKey())
+          .auth()
+          .endpoint(session -> FILES_ENDPOINT)
+          .upload(() -> file("classpath:///test.txt"))
+          .put().saveTo(Scope.SIMULATION)) ❶
+      .session("files", ReactiveMultiUserCollabSimulation::getFiles) ❷
+      .forEach("test for each", in(session("files")).doRun(file -> http("PUT in Loop")
+          .header(X_API_KEY, SimulationConfig.getApiKey())
+          .auth()
+          .endpoint(session -> FILES_ENDPOINT + "/" + file)
+          .upload(() -> file("classpath:///test.txt"))
+          .put()).saveTo("uploads", Scope.SIMULATION));
+}
 ```
 
 A new session instance will be created every time a testing cycle is started. After all DSL components processed the user session instance in the reactive pipeline, the session object and its state, respectively, will be discarded. For the next turn, a newly created session instance will be created and passed through the reactive components. If you want to keep a state during the whole simulation execution, [simulation session](https://github.com/ryos-io/Rhino/wiki/Sessions#simulation-sessions) is the right place to retain the data throughout the simulation. 
@@ -332,20 +331,20 @@ Like user session, you can use DSL methods like saveTo() and session() to store 
 One way you can access objects in simulation session by using the handle of user sessions: 
 
 ```java
-  @Dsl(name = "Shop Benchmarks")
-  public LoadDsl singleTestDsl() {
-    return Start.dsl()
-        .run(http("Files Request")
-            .header(X_API_KEY, SimulationConfig.getApiKey())
-            .header(session -> from(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
-            .auth()
-            .endpoint(session -> session.getSimulationSession().<HttpResponse> get("result")
-                .map(r -> r.getResponse().getUri())
-                .map(Uri::toString)
-                .orElseThrow())
-            .get()
-            .saveTo("result"));
-  }
+@Dsl(name = "Shop Benchmarks")
+public LoadDsl singleTestDsl() {
+  return Start.dsl()
+    .run(http("Files Request")
+      .header(X_API_KEY, SimulationConfig.getApiKey())
+      .header(session -> from(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
+      .auth()
+      .endpoint(session -> session.getSimulationSession().<HttpResponse> get("result")
+          .map(r -> r.getResponse().getUri())
+          .map(Uri::toString)
+          .orElseThrow())
+          .get()
+          .saveTo("result"));
+}
 ```
 
 Another way is to use builders which are provided by the framework and facilitate working with DSLs. In the following example, the forEach runner reads a list of objects from the global session context, that is simulation session and runs the spec for each item in the list:
@@ -460,9 +459,19 @@ Since the DSL-methods will be called only once at the beginning, if you need to 
 
 #### SomeSpec
 
-TBD
+SomeSpec can be used to run arbitrary code in runners. SomeSpec is handy if you want to test something within the reactive pipeline, but you need to pay attention to that your code is not blocking so the pipeline does not get blocked. 
 
+```java
+@Dsl(name = "Random in memory file")
+public LoadDsl testRandomFiles() {
+  return Start.dsl()
+      .run(some("test").as(s -> {
+        return "OK";
+      }));
+  }
+```
 
+SomeSpec's `as()` DSL takes a lambda function which contains the code which is to be executed and returns a String object which describes the status of code execution, that will be used in reporting. 
 
 ### Runners  
 
@@ -518,7 +527,7 @@ Start.dsl()
 ```
 
 
-#### map(MapperBuilder<R, T> mapper)
+#### map
 
 Map runner together with map builder is used to transform one runner's result into another object.
 
@@ -543,25 +552,25 @@ In the example, we are mapping the HttpResponse type into Integer by calling get
 forEach runner is used to iterate over `Iterable<T>` instances stored in the user session:
 
 ```java
-  @Dsl(name = "Load DSL Request")
-  public LoadDsl singleTestDsl() {
-    return Start.dsl()
-        .run(http("Files Request")
-            .header(c -> from(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
-            .header(X_API_KEY, SimulationConfig.getApiKey())
-            .auth()
-            .endpoint(FILES_ENDPOINT)
-            .get()
-            .saveTo("result"))
-        .map(MapperBuilder.<Response, List<Integer>> from("result")
-            .doMap(response -> getURIs(response)))
-        .forEach(in("result").apply(uri -> some("measurement")
-            .as((session) -> {
-              System.out.println(uri);
-              return "OK";
-            }))
-            .saveTo("result"));
-  }
+@Dsl(name = "Load DSL Request")
+public LoadDsl singleTestDsl() {
+  return Start.dsl()
+      .run(http("Files Request")
+          .header(c -> from(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
+          .header(X_API_KEY, SimulationConfig.getApiKey())
+          .auth()
+          .endpoint(FILES_ENDPOINT)
+          .get()
+          .saveTo("result"))
+      .map(MapperBuilder.<Response, List<Integer>> from("result")
+          .doMap(response -> getURIs(response)))
+      .forEach(in("result").apply(uri -> some("measurement")
+          .as((session) -> {
+            System.out.println(uri);
+            return "OK";
+          }))
+          .saveTo("result"));
+}
 ```
 
 The first run of [HttpSpec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) returns a list of URIs which are extracted by the method `getURIs(response)` and passed as list of URIs to the forEach runner. forEach runner looks Iterable instances up in the context with the key `in(<key>)` and applies subsequently the spec passed as parameter. 
@@ -570,72 +579,70 @@ The first run of [HttpSpec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl
 
 runUntil-runner runs a [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) instance  until the prediction holds:
 ```java
-  @Dsl(name = "Upload File")
-  public LoadDsl singleTestDsl() {
-    return Start
-        .dsl()
-        .runUntil(ifStatusCode(200),
-            http("PUT Request")
-                .header(c -> from(X_REQUEST_ID, "Rhino-" + uuidProvider.take()))
-                .header(X_API_KEY, SimulationConfig.getApiKey())
-                .auth()
-                .upload(() -> file("classpath:///test.txt"))
-                .endpoint((c) -> FILES_ENDPOINT)
-                .put()
-                .saveTo("result"))
-        .run(http("GET on Files")
-            .header(c -> from(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
-            .header(X_API_KEY, SimulationConfig.getApiKey())
-            .auth()
-            .endpoint(FILES_ENDPOINT)
-            .get()
-            .saveTo("result2"));
-  }
+@Dsl(name = "Upload File")
+public LoadDsl singleTestDsl() {
+  return Start
+      .dsl()
+      .runUntil(ifStatusCode(200),
+          http("PUT Request")
+              .header(c -> from(X_REQUEST_ID, "Rhino-" + uuidProvider.take()))
+              .header(X_API_KEY, SimulationConfig.getApiKey())
+              .auth()
+              .upload(() -> file("classpath:///test.txt"))
+              .endpoint((c) -> FILES_ENDPOINT)
+              .put()
+              .saveTo("result"))
+      .run(http("GET on Files")
+          .header(c -> from(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
+          .header(X_API_KEY, SimulationConfig.getApiKey())
+          .auth()
+          .endpoint(FILES_ENDPOINT)
+          .get()
+          .saveTo("result2"));
+}
 
-  private Predicate<UserSession> ifStatusCode(int statusCode) {
-    return s -> s.<Response>get("result").map(Response::getStatusCode).orElse(-1) == statusCode;
-  }
+private Predicate<UserSession> ifStatusCode(int statusCode) {
+  return s -> s.<Response>get("result").map(Response::getStatusCode).orElse(-1) == statusCode;
+}
 ```
 
 #### runAsLongAs
 
 runAsLongAs-runner runs a [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) instance  as long as the prediction holds:
 ```java
-    @Dsl(name = "Upload File")
-    public LoadDsl singleTestDsl() {
-        return Start
-            .dsl()
-            .runAsLongAs(ifStatusCode(200),
-                        http("PUT Request")
-                        .header(c -> from(X_REQUEST_ID, "Rhino-" + uuidProvider.take()))
-                        .header(X_API_KEY, SimulationConfig.getApiKey())
-                        .auth()
-                        .upload(() -> file("classpath:///test.txt"))
-                        .endpoint((c) -> FILES_ENDPOINT)
-                        .put()
-                        .saveTo("result"));
+@Dsl(name = "Upload File")
+public LoadDsl singleTestDsl() {
+  return Start.dsl()
+     .runAsLongAs(ifStatusCode(200),
+       http("PUT Request")
+         .header(c -> from(X_REQUEST_ID, "Rhino-" + uuidProvider.take()))
+         .header(X_API_KEY, SimulationConfig.getApiKey())
+         .auth()
+         .upload(() -> file("classpath:///test.txt"))
+         .endpoint((c) -> FILES_ENDPOINT)
+         .put()
+         .saveTo("result"));
     }
 
-  private Predicate<UserSession> ifStatusCode(int statusCode) {
-    return s -> s.<Response>get("result").map(Response::getStatusCode).orElse(-1) == statusCode;
-  }
+private Predicate<UserSession> ifStatusCode(int statusCode) {
+  return s -> s.<Response>get("result").map(Response::getStatusCode).orElse(-1) == statusCode;
+}
 ```
 
 #### repeat
 
 The runner repeats the execution of [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) infinitely:
 ```java
-  @Dsl(name = "Upload File")
-  public LoadDsl singleTestDsl() {
-    return Start
-        .dsl()
-        .repeat(http("GET on Files")
-            .header(c -> from(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
-            .header(X_API_KEY, SimulationConfig.getApiKey())
-            .auth()
-            .endpoint(FILES_ENDPOINT)
-            .get()
-            .saveTo("result"));
+@Dsl(name = "Upload File")
+public LoadDsl singleTestDsl() {
+  return Start.dsl()
+     .repeat(http("GET on Files")
+        .header(c -> from(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
+        .header(X_API_KEY, SimulationConfig.getApiKey())
+        .auth()
+        .endpoint(FILES_ENDPOINT)
+        .get()
+        .saveTo("result"));
   }
 ```
 
@@ -644,17 +651,16 @@ The runner repeats the execution of [Spec](http://ryos.io/static/javadocs/io/ryo
 The runner ensures the output of preceding runner by predicate. If the ensure does not succeed, the simulation will be terminated immediately:
 
 ```java
-  @Dsl(name = "Upload File")
-  public LoadDsl singleTestDsl() {
-    return Start
-        .dsl()
-        .run(http("GET on Files")
-            .header(X_API_KEY, SimulationConfig.getApiKey())
-            .auth()
-            .endpoint(FILES_ENDPOINT)
-            .get()
-            .saveTo("result2"))
-        .ensure((s) -> s.get("result").isPresent(), "No result object in session!");
+@Dsl(name = "Upload File")
+public LoadDsl singleTestDsl() {
+  return Start.dsl()
+     .run(http("GET on Files")
+        .header(X_API_KEY, SimulationConfig.getApiKey())
+        .auth()
+        .endpoint(FILES_ENDPOINT)
+        .get()
+        .saveTo("result2"))
+        .ensure(s -> s.get("result").isPresent(), "No result object in session!");
   }
 ```
 
@@ -702,8 +708,6 @@ public class UUIDProvider implements Provider<String> {
     return UUID.randomUUID().toString();
   }
 }
-
-
 ```
 
 In the `com.adobe.rhino.sdk.providers` package, you will find some useful feeder implementations e.g UUIDProvider, that you can use in your projects. 
@@ -1040,7 +1044,6 @@ public class BlockingJerseyClientLoadTestSimulation {
     measurement.measure("Health API Call", String.valueOf(response.getStatus()));
   }
 }
-
 ```
 
 In addition to the users provided by the framework as method arguments in scenario methods and carried in user sessions, in multi-user tests scenarios you might want to have additional users. In this case, use can use the @UserProvider annotation and user provider injection: 
@@ -1071,32 +1074,31 @@ This section is pertaining to the **Load DSL mode**, and demonstrates how to use
 
 
 ```java
-  @Scenario(name = "Discovery API")
-  public void performHealth(Measurement measurement, UserSession session) {
+@Scenario(name = "Discovery API")
+public void performHealth(Measurement measurement, UserSession session) {
+  User user = session.getUser();
+  OAuthUser oauthUser = null;
+  if (user instanceof OAuthUser) {
+    oauthUser = ((OAuthUser) session.getUser());
+  }
 
-    User user = session.getUser();
-    OAuthUser oauthUser = null;
-    if (user instanceof OAuthUser) {
-      oauthUser = ((OAuthUser) session.getUser());
-    }
+  assert oauthUser != null;
 
-    assert oauthUser != null;
+  String serviceAccessToken = null;
+  if (oauthUser.getOAuthService() != null) {
+    serviceAccessToken = oauthUser.getOAuthService().getAccessToken();
+  }
 
-    String serviceAccessToken = null;
-    if (oauthUser.getOAuthService() != null) {
-      serviceAccessToken = oauthUser.getOAuthService().getAccessToken();
-    }
-
-    var response = client
-        .target(TARGET)
-        .request()
-        .header(X_REQUEST_ID, "Rhino-" + uuid)
-        .header("Authorization", "Bearer " + serviceAccessToken)
-        .header("X-User-Token", oauthUser.getAccessToken())
-        .get();
+  var response = client
+      .target(TARGET)
+      .request()
+      .header(X_REQUEST_ID, "Rhino-" + uuid)
+      .header("Authorization", "Bearer " + serviceAccessToken)
+      .header("X-User-Token", oauthUser.getAccessToken())
+      .get();
 
     measurement.measure("Discovery API Call", String.valueOf(response.getStatus()));
-  }
+}
 ```
 
 ##### Please Note
