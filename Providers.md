@@ -1,6 +1,6 @@
-Providers are used in load testing simulations to feed information into test entities at injection points. There are standard providers provided by the framework, like [UUIDProvider](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/providers/UUIDProvider.html) and [OAuthUserProvider](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/providers/OAuthUserProvider.html), which can be used to feed user information into the tests.
+Providers are used to feed data into test entities. Rhino framework is capable inject provider instances into injection points, that are class fields annotated with @Provider annotations. Provider interface's take() method newly created objects which can be used in DSLs. There are standard providers provided by the framework, like UUIDProvider and UserProvider, which can be used to feed user information into the tests.
 
-The provider instances are injected to class fields annotated with [@Provider](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/Provider.html) annotation except the user provider which has its own annotation, [@UserProvider](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/UserProvider.html):
+The provider instances are injected to class fields annotated with `@Provider` annotation, except the user providers which have their own annotation `@UserProvider`:
 
 ```java
 @Simulation(name = "Server-Status Simulation")
@@ -13,20 +13,25 @@ public class PerformanceTestingExample {
   private UUIDProvider uuidProvider;
 }
 ```
-
-In addition to standard providers, the developers may wish to add their custom providers. In this case, the `@Provider` annotation expects a provider class:
+Now, you can use the providers to create new objects:
 
 ```java
-@Simulation(name = "Reactive Sleep Test")
-public class ReactiveSleepTestSimulation {
-
-  @Provider(factory = UUIDProvider.class)
-  private UUIDProvider provider;
-
-}
+  @Dsl(name = "Upload File")
+  public LoadDsl testUploadAndGetFile() {
+    return Start
+        .dsl()
+        .session("2. User", () -> userProvider.take())
+        .run(http("PUT text.txt")
+            .header(session -> from(X_REQUEST_ID, "Rhino-" + uuidProvider.take()))
+            .header(X_API_KEY, SimulationConfig.getApiKey())
+            .auth()
+            .endpoint(session -> FILES_ENDPOINT)
+            .upload(() -> file("classpath:///test.txt"))
+            .put());
+  }
 ```
 
-and the provider itself:
+In addition to standard providers, the developers may wish to create their custom providers by implementing the interface `Provider<T>`:
 
 ```java
 public class UUIDProvider implements Provider<String> {
@@ -36,24 +41,6 @@ public class UUIDProvider implements Provider<String> {
     return UUID.randomUUID().toString();
   }
 }
-
-
 ```
 
-In the `com.adobe.rhino.sdk.providers` package, you will find some useful feeder implementations e.g UUIDProvider, that you can use in your projects. 
-
-### @UserProvider
-
-[@UserProvider](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/UserProvider.html) is used to provide a secondary user to the simulation to realise testing scenarios require more than one user. The primary user, that is injected into scenario methods, is the one that flows through the load generator's pipeline. You can inject a second user through [OAuthUserProvider](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/providers/OAuthUserProvider.html):
-
-```java
-@Simulation(name = "Server-Status Simulation")
-public class PerformanceTestingExample {
-
-  @UserProvider(region="US")
-  private OAuthUserProvider userProvider;
-
-}
-```
-
-[@UserProvider](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/annotations/UserProvider.html) takes a region attribute to select those users that are in the region the attribute specifies.
+In the `com.adobe.rhino.sdk.providers` package, you will find some useful provider implementations, that you can use in your projects. 
