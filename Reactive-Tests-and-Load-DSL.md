@@ -214,7 +214,7 @@ in(session("object's key")).doRun(obj -> spec());
 
 Which translates into, look up an object with the key "object's key" in the session, and do run for each object the spec, passed in the lambda of doRun. The object in the sessions must be a java.lang.Iterable.
 
-### runUntil
+### until
 
 runUntil is a loop DSL which runs a [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) instance until the prediction holds:
 ```java
@@ -244,7 +244,7 @@ private Predicate<UserSession> ifStatusCode(int statusCode) {
 }
 ```
 
-### runAsLongAs
+### asLongAs
 
 runAsLongAs-runner runs a [Spec](http://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) instance  as long as the prediction holds:
 ```java
