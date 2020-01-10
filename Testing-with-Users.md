@@ -10,11 +10,16 @@ Each Rhino Simulation is run by a single user (primary user) which is the consum
 
 Users are provided by user sources and managed by user repositories. User repositories controls the life cycle of users i.e they decide when a user is to be returned upon a request from Simulations. Every Simulation instance requires a user repository regardless of test scenarios that might not need any user to generate load. If you omit the user repository, the framework creates a default repository instance to generate pseudo users which make the load generation pipeline work.
 
-The test users might be subject to authorization to perform operations provided by the web service, therefore the framework does provide developers with `OAuthUserRepository` implementation to log in users against an authorization server. In this case, user's access token is to be sent as `Bearer` token in Authorization header in load tests scenarios. To enable authorised users for your simulation, simulation entities must have `@UserRepostory` annotation and a factory for repository implementation, e.g `BasicUserRepositoryFactoryImpl`,  `OAuthUserRepositoryFactory.class` etc. for repository implementation:
+The test users might be subject to authorization to perform operations provided by the web service, therefore the framework does provide developers with `OAuthUserRepository` implementation to log in users against an authorization server. In this case, user's access token is to be sent as `Bearer` token in Authorization header in load tests scenarios. To enable authorised users for your simulation, simulation entities must be annotated with  `@UserRepostory` annotation and a repository factory depending on authorisation strategy, e.g `BasicUserRepositoryFactory.class` for basic authentication and `OAuthUserRepositoryFactory.class` for OAuth 2.0 etc. for repository implementation:
 
 ```java
 @UserRepository(factory = OAuthUserRepositoryFactory.class)
 ```
+and for basic authentication:
+```java
+@UserRepository(factory = BasicUserRepositoryFactory.class)
+```
+
 
 You can run load and performance tests without users though. In this case, you just need to omit 
 `@UserRepostory` annotation. Testing without users is handy if you want to generate loads for API endpoints like healthcheck which does not require any authentication.  In this case, the framework will generate dummy users to make the pipeline work. 
