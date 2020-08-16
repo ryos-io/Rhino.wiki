@@ -106,7 +106,7 @@ public DslBuilder testRandomFiles() {
 
 SomeSpec's `as()` DSL takes a lambda function which contains the code which is to be executed and returns a String object which describes the status of code execution, that will be used in reporting. 
 
-## Runner DSL Elements  
+## DSL Expressions  
 
 Runners accept [Spec](https://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) instances like [HttpSpec](https://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) describing an HTTP request and materialises them into reactive components. They define how to run Spec instances which are passed to them. Runners are used in chained method calls and they are run subsequently. Simple runners take only spec instances as parameters whereas more complex ones may take spec builders, that are helpers to build runner instances. Let us take a closer look at the runners, first:
 
