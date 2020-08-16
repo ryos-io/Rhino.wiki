@@ -28,7 +28,7 @@ During load testing, Rhino collect load metrics and writes them into the stdout 
     - [Specs](Load-DSL-Reference#specs) 
         * [HttpSpec](Load-DSL-Reference#httpspec)
         * [SomeSpec](Load-DSL-Reference#somespec) 
-    - [DSL Expressions](Load-DSL-Reference#runner-dsl-elements)
+    - [DSL Expressions](Load-DSL-Reference#dsl-expressions)
         * [run()](Load-DSL-Reference#run)
         * [runIf()](Load-DSL-Reference#runif)
         * [wait()](Load-DSL-Reference#wait)
