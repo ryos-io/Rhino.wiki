@@ -32,7 +32,7 @@ grafana.token="<token with write access obtained from Grafana>"
 
 ```
 
-## Environments 
+### Environments 
 
 Rhino simulations are environment-aware so you can start your simulations targeting a certain environment by passing the application parameter with **-Dprofile=DEV**. Environment-aware configurations are prefixed with `<env>.<configuration>=<configuration value>`:
 
