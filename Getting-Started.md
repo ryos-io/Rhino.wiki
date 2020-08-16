@@ -9,7 +9,8 @@ During load testing, Rhino collect load metrics and writes them into the stdout 
 ### Table of Contents
 ---
 
-* [Your first project](First-Project) - Create your first project.
+* Create your first project.
+    - [Upgrading from 1.x](First-Project#upgrading-from-1x)
     - [Creating your first project](First-Project#creating-your-first-project) 
     - [Writing your first Simulation](First-Project#writing-your-first-simulation) 
     - [Debugging your simulations](First-Project#debugging-your-simulations) 
