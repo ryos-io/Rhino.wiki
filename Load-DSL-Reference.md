@@ -196,18 +196,10 @@ return dsl()
       .endpoint(FILES_ENDPOINT)
       .get()
       .saveTo("result"))
-    .map(MapperBuilder.<Response, List<Integer>> from("result")
-      .doMap(response -> getURIs(response)))
+    .map(MapperBuilder.<Response, List<Integer>> from("result").doMap(response -> getURIs(response)))
     .forEach("test for each", in(session("files")).doRun(uri -> 
       some("output").as(outputSpec(uri))));
 }
-
-private Function<UserSession, String> outputSpec(Object uri) {
-return session -> {
-  System.out.println(uri);
-  return "OK";
-};
-} 
 ```
 
 forEach DSL takes a name parameter which is used in reporting, and a builder which is used to create the DSL expressions instance itself. The builder is created as follows:
