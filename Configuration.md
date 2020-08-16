@@ -31,7 +31,18 @@ grafana.endpoint=http://localhost:3000
 grafana.token="<token with write access obtained from Grafana>"
 
 ```
-Please keep in mind that some properties are environment aware, e.g "auth.*" and are bound to environments. So, they must be prefixed by environment labels: **dev**, **stage** or **prod** are valid values (as of 1.8.0).
+
+## Environments 
+
+Rhino simulations are environment-aware so you can start your simulations targeting a certain environment by passing the application parameter with **-Dprofile=DEV**. Environment-aware configurations are prefixed with `<env>.<configuration>=<configuration value>`:
+
+```properties
+dev.oauth2.service.authentication=true
+dev.oauth2.service.clientId=TestService
+dev.oauth2.service.clientSecret=123-secret
+```
+
+Supported environment profiles, in uppercase, **DEV**, **STAGE**, **PROD** whereas the prefix in properties file are all lowercase.
 
 In addition to the configurations in properties file, there are also configuration options that are available in SDK annotations. Let us take a closer look at these options:
 
