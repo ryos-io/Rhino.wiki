@@ -15,7 +15,10 @@ During load testing, Rhino collect load metrics and writes them into the stdout 
     - [Writing your first Simulation](First-Project#writing-your-first-simulation) 
     - [Debugging your simulations](First-Project#debugging-your-simulations) 
     - [Creating a deployable artifact](First-Project#creating-a-deployable-artifact)        
-* [Simulations](/doc_simulations/) - Working with annotated load testing entities.
+* [Simulations](Simulations) - Working with annotated load testing entities.
+    - [Simulation's life-cycle](Simulations#simulation-life-cycle)
+    - [Preparing and Cleaning up with @Before/@After](Simulations#preparing-and-cleaning-up-with-beforeafter) 
+    - [Ramp-up and Throttling](Simulations#ramp-up-and-throttling) 
 * [Providers](/doc_providers/) - Object providers used at injection points in Simulations.
 * [Sessions](/doc_sessions/) - Contextual objects to store objects during testing.
 * [Load DSL](/doc_dsl/) - The DSL to write your load tests.
