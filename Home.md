@@ -53,10 +53,8 @@ During load testing, Rhino collect load metrics and writes them into the stdout 
 * [Collecting Metrics](/doc_measurements) - Collecting metrics and reporting.
     - [Defining custom measurement points](/doc_measurements/#a_selective_measurements)
     - [Handling retries in Metrics](/doc_measurements/#handling_retries)
-
-### Integrations
----
-* [Persisting Metrics into Influx DB Integration](/doc_integration_influx/) - Push the metrics into Influx DB. 
-* [Create Grafana dashboards for results](/doc_integration_grafana/) - Show the metrics on Grafana. 
-* [Generating Gatling metrics](h/doc_integration_gatling/) - Create Gatling simulation reports.
-* [Vault Integration](/doc_integration_gatling/) - Store user crendentials in Vault.
+* Integrations
+    - [Persisting Metrics into Influx DB Integration](Integrations#storing-metrics-in-influx-db) - Push the metrics into Influx DB. 
+    - [Create Grafana dashboards for results](Integrations#grafana-integration) - Show the metrics on Grafana. 
+    - [Generating Gatling metrics](Integrations#creating-reports-with-gatling) - Create Gatling simulation reports.
+    - [Vault Integration](/doc_integration_gatling/) - Store user crendentials in Vault.
