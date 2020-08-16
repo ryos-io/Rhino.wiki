@@ -198,6 +198,7 @@ forEach-DSL is used to iterate over `Iterable<T>` instances, that are put in the
   }
 
   private HttpRetriableDsl getMetadata(Object response) {
+
      return http("GET metadata")
         .header(c -> headerValue(X_REQUEST_ID, "TwoUsersUploadDownloadSimulationTest-" + uuidProvider.take()))
         .auth()
@@ -218,15 +219,15 @@ forEach-DSL is used to iterate over `Iterable<T>` instances, that are put in the
 }
 ```
 
-The first argument of the forEach-expression is the `Function<UserSession, R> iterableExtractor`, that is a function takes a `UserSession` instance as argument and returns a Iterable instance over which the forEach will iterate through. The second argument is a function `Function<E, T>`, that is evaluated for each item of type E in the list and returns an instance of `MaterializableDslItem`, that is a DSL expression instance as methods' uploadFile and getMetadata return types. And the last argument is the name of the session key, where the resulting objects need to be stored. The resulting objects will be kept in a list in the session.
+The first argument of the forEach-expression is the `Function<UserSession, R> iterableExtractor`, that is a function takes a `UserSession` instance as argument and returns a Iterable instance over which the forEach will iterate through. The second argument is a function `Function<E, T>`, that is evaluated for each item of type E in the list and returns an instance of `MaterializableDslItem`, that is a DSL expression instance as methods' uploadFile and getMetadata return types. And the last argument is the name of the session key, where the resulting objects need to be stored. The resulting objects will be kept in a list in the session and can be accessed by the following DSL expressions.
 
-forEach DSL takes a name parameter which is used in reporting, and a builder which is used to create the DSL expressions instance itself. The builder is created as follows:
+You can use `ForEachBuilder` for convenience instead of three parameter variant. The following one would do the same as above:
 
 ```java
-in(session("object's key")).doRun(obj -> spec());
+forEach(in(session("files")).doRun(this:: uploadFile).collect("uploadedFiles"));
 ```
 
-Which translates into, look up an object with the key "object's key" in the session, and do run for each object the spec, passed in the lambda of doRun. The object in the sessions must be a java.lang.Iterable.
+Which translates into, read files items in session, do run for each the upload file, and collect the results in "uploadedFiles" session object. The resulting object in the sessions must be a java.lang.Iterable.
 
 ### runUntil
 
