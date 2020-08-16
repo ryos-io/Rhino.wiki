@@ -218,7 +218,7 @@ forEach-DSL is used to iterate over `Iterable<T>` instances, that are put in the
 }
 ```
 
-The first argument of the forEach-expression is the `Function<UserSession, R> iterableExtractor`, that is a function takes a `UserSession` instance as argument and returns a Iterable instance over which the forEach will iterate through. The second argument is a function `Function<E, T>`, that is evaluated for each item of type E in the list and returns an instance of `MaterializableDslItem`, that is a DSL expression instance as methods' uploadFile and getMetadata return types.
+The first argument of the forEach-expression is the `Function<UserSession, R> iterableExtractor`, that is a function takes a `UserSession` instance as argument and returns a Iterable instance over which the forEach will iterate through. The second argument is a function `Function<E, T>`, that is evaluated for each item of type E in the list and returns an instance of `MaterializableDslItem`, that is a DSL expression instance as methods' uploadFile and getMetadata return types. And the last argument is the name of the session key, where the resulting objects need to be stored. The resulting objects will be kept in a list in the session.
 
 forEach DSL takes a name parameter which is used in reporting, and a builder which is used to create the DSL expressions instance itself. The builder is created as follows:
 
