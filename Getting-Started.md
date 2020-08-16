@@ -1,0 +1,34 @@
+The goal of this document is to provide a comprehensive guide for test developers who want to write load and performance tests in Java by using Rhino Load and Performance Testing framework and to deploy them as Docker containers to the load testing environment. 
+
+Rhino Load and Performance Testing Framework is Rhino's one of the sub-project and an SDK which enables developers to write load and performance tests in JUnit style. With the annotation-based development model, load test developers are expected to provide metadata to the framework which is required to define a load simulation. A simulation is an entity holding the information about the test, that is then materialized into a runnable load testing artifact in runtime. 
+
+During load testing, Rhino collect load metrics and writes them into the stdout so you can follow the progress at the same time. In addition to that, with InfluxDB and Grafana support, you can store load metrics of runnings simulation in the time series database and monitor the running load testing session on Grafana, in real-time.
+
+
+
+### Table of Contents
+---
+
+* [Your first project](/doc_first_project/) - Create your first project.
+    - [Creating your first project](/doc_first_project/#first_project) 
+    - [Writing your first Simulation](/doc_first_project/#first_simulation) 
+    - [Debugging your simulations](/doc_first_project/#debugging) 
+    - [Creating a deployable artifact](/doc_first_project/#deployable_artifact)    
+
+    
+* [Simulations](/doc_simulations/) - Working with annotated load testing entities.
+* [Providers](/doc_providers/) - Object providers used at injection points in Simulations.
+* [Sessions](/doc_sessions/) - Contextual objects to store objects during testing.
+* [Load DSL](/doc_dsl/) - The DSL to write your load tests.
+* [Configuration](/doc_configuration/) - Configuration guide for your load testing project.
+* [Test Users](/doc_users/) - Test users in load tests.
+* [Collecting Metrics](/doc_measurements) - Collecting metrics and reporting.
+    - [Defining custom measurement points](/doc_measurements/#a_selective_measurements)
+    - [Handling retries in Metrics](/doc_measurements/#handling_retries)
+
+### Integrations
+---
+* [Persisting Metrics into Influx DB Integration](/doc_integration_influx/) - Push the metrics into Influx DB. 
+* [Create Grafana dashboards for results](/doc_integration_grafana/) - Show the metrics on Grafana. 
+* [Generating Gatling metrics](h/doc_integration_gatling/) - Create Gatling simulation reports.
+* [Vault Integration](/doc_integration_gatling/) - Store user crendentials in Vault.
