@@ -310,3 +310,27 @@ public DslBuilder singleTestDsl() {
         .ensure(s -> s.get("result").isPresent(), "No result object in session!");
   }
 ```
+
+### session
+
+session() expression is used to store objects in user or simulation session. The objects from the session objects can be read and used in DSL expressions. Take the following example in which we first store the files to be uploaded into the session and then iterate over them in forEach() expression:
+
+```java
+  private static final ImmutableList<String> FILES_TO_UPLOAD = ImmutableList.of(
+      "a/",
+      "a/b/",
+      "a/b/c/");
+
+  @Before
+  public DslBuilder setUp() {
+    return dsl()
+        .session("files", FILES_TO_UPLOAD)
+        .forEach(session("files"), this::uploadFile, "uploadedFiles")
+        .forEach(session("files"), this::getMetadata, "metadata")
+        .map(MapperBuilder.in(global("metadata"))
+            .doMap(o -> ((HttpResponse)o).getResponseBodyAsString())
+            .collect("ids", SessionDslItem.Scope.SIMULATION));
+  }
+```
+
+Please do not confuse the session() DSL expression with the static helper method, session() from the SessionUtils class as it is used in the first argument of forEach-DSL, that is used to create lambda expressions. 
