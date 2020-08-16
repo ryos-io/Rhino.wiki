@@ -119,5 +119,4 @@ http("Monitor")
 
 The reporting now gives out all attempts as if they were a single request:
 
-
-<img src="https://ryos.io/assets/img/metrics_5.png">
+<img src="https://user-images.githubusercontent.com/1160613/90333001-38558680-dfc2-11ea-97af-5c2d192d7c5c.png">
