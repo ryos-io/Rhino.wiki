@@ -30,7 +30,7 @@ The specification can be created by using Rhino Load DSL which will be materiali
 
 ## Writing your first DSL
 
-Every DSL begins with `DslBuilder.dsl()` builder, that is followed by runner DSL elements. Runner DSL is such that they are used to accept spec instances that are passed to them as parameters. Runner DSL can be chained together to build more complex DSL structures:
+Every DSL begins with `DslBuilder.dsl()` builder, that is followed by DSL expressions. A DSL expression is such that they are used to accept spec instances that are passed to them as parameters. DSL expressions can be chained together to build more complex DSL structures:
 
 ```java
  dsl()
@@ -39,12 +39,12 @@ Every DSL begins with `DslBuilder.dsl()` builder, that is followed by runner DSL
     .forEach(/*<some-spec>*/); /* more DSL expressions */
 ```
 
-Before we dig into runner runner DSLs, let's take a closer look at specs, which specificies actions to be performed.
+Before we dig into DSL expressions, let's take a closer look at specs, first, which specifies actions to be performed.
 
 
 ## Specs
 
-Rhino provides two spec types to test web services, the HttpSpec, that is used to describe the HTTP calls against services, and the SomeSpec, that allows developers to execute arbitrary code snippets, DSL expressions. Furthermore, you can extend the Rhino spec framework by adding custom specs which fit to your testing use cases. Before we take a deeper look at Runner methods, let us first start with Specs:
+Rhino provides two spec types to test web services, the HttpSpec, that is used to describe the HTTP calls against services, and the SomeSpec, that allows developers to execute arbitrary code snippets, DSL expressions. Furthermore, you can extend the Rhino spec framework by adding custom specs which fit to your testing use cases. Before we take a deeper look at DSL expressions, let us first start with Specs:
 
 Specs are instances describing the operation to be run by DSL expressions e.g [HttpSpec](https://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) specifies how a specific HTTP request would look like:
 
@@ -108,7 +108,7 @@ SomeSpec's `as()` DSL takes a lambda function which contains the code which is t
 
 ## DSL Expressions  
 
-DSL expressions accept [Spec](https://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) instances like [HttpSpec](https://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) describing an HTTP request and materialises them into reactive components. They define how to run Spec instances which are passed to them. DSL expressions are used in chained method calls and they are run subsequently. Simple DSL expressions take only spec instances as parameters whereas more complex ones may take spec builders, that are helpers to build runner instances. Let us take a closer look at the DSL expressions, first:
+DSL expressions accept [Spec](https://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) instances like [HttpSpec](https://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) describing an HTTP request and materialises them into reactive components. They define how to run Spec instances which are passed to them. DSL expressions are used in chained method calls and they are run subsequently. Simple DSL expressions take only spec instances as parameters whereas more complex ones may take spec builders, that are helpers to build complex DSL expressions Let us take a closer look at the DSL expressions, first:
 
 ### run
 
