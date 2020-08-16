@@ -227,7 +227,13 @@ You can use `ForEachBuilder` for convenience instead of three parameter variant.
 forEach(in(session("files")).doRun(this:: uploadFile).collect("uploadedFiles"));
 ```
 
-Which translates into, read files items in session, do run for each the upload file, and collect the results in "uploadedFiles" session object. The resulting object in the sessions must be a java.lang.Iterable.
+Which translates into, read files items in session, do run for each the upload file, and collect the results in "uploadedFiles" session object. The resulting object in the sessions will be a java.lang.Iterable over which the next DSL expressions can iterate as `map()` expression does.
+
+forEach()-expression can iterate on iterables directly without reading them out of session first:
+
+```java
+forEach(ImmutableList.of("file1.jpg", "file2.jpg"), this:: uploadFile, "uploadFileResults");
+```
 
 ### runUntil
 
