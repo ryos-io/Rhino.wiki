@@ -38,9 +38,18 @@ During load testing, Rhino collect load metrics and writes them into the stdout 
         * [runAsLongAs()](Load-DSL-Reference#runaslongas)
         * [repeat()](Load-DSL-Reference#repeat)
         * [ensure()](Load-DSL-Reference#ensure)
-    - [Simulation (global) Sessions](Sessions#simulation-sessions) 
-* [Configuration](/doc_configuration/) - Configuration guide for your load testing project.
+* [Configuration](Configuration) - Configuration guide for your load testing project.
+        * [Simulation Configuration](Configuration#simulation-configuration)
+        * [OAuth 2 Configuraton](Configuration#oauth-configuration)
+        * [Influx DB Configuration](Configuration#influx-db-configuration)
+        * [Grafana Configuration](Configuration#grafana-configuration)
+        * [HTTP Client Configuration](Configuration#http-client-configurations-from-160)
+        * [Accessing configurations in Simulations](Configuration#accessing-configurations-in-simulations)
 * [Test Users](/doc_users/) - Test users in load tests.
+        * [Enable users in Simulations](Test-users-and-services#enable-users-in-simulations)
+        * [User Sources](Test-users-and-services#user-sources)
+        * [Working with multiple users in Simulations](Test-users-and-services#working-with-multiple-users)
+        * [Test services](Test-users-and-services#services-as-test-clients)
 * [Collecting Metrics](/doc_measurements) - Collecting metrics and reporting.
     - [Defining custom measurement points](/doc_measurements/#a_selective_measurements)
     - [Handling retries in Metrics](/doc_measurements/#handling_retries)
