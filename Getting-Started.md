@@ -11,7 +11,7 @@ During load testing, Rhino collect load metrics and writes them into the stdout 
 
 * [Your first project](/doc_first_project/) - Create your first project.
     - [Creating your first project](/doc_first_project/#first_project) 
-    - [Writing your first Simulation](/doc_first_project/#first_simulation) 
+    - [Writing your first Simulation](First-Project#writing-your-first-simulation) 
     - [Debugging your simulations](/doc_first_project/#debugging) 
     - [Creating a deployable artifact](/doc_first_project/#deployable_artifact)        
 * [Simulations](/doc_simulations/) - Working with annotated load testing entities.
