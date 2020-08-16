@@ -13,12 +13,12 @@ An example simulation configuration might look as follows:
 packageToScan=io.ryos.rhino.sdk
 
 # User Authentication
-dev.auth.endpoint=https://auth-endpoint/token
-dev.auth.clientId=YourClientId
-dev.auth.clientSecret=123-abc
-dev.auth.apiKey=YourAPIKey
-dev.auth.grantType=password
-dev.auth.userSource=classpath:///test_users.csv
+dev.oauth2.endpoint=https://auth-endpoint/token
+dev.oauth2.clientId=YourClientId
+dev.oauth2.clientSecret=123-abc
+dev.oauth2.apiKey=YourAPIKey
+dev.oauth2.grantType=password
+dev.oauth2.userSource=classpath:///test_users.csv
 
 # Influx DB Integration
 db.influx.url=http://localhost:8086
