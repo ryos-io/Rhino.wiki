@@ -183,24 +183,23 @@ In the example, we are mapping the HttpResponse object into Integer by calling g
 
 ### forEach
 
-forEach-DSL is used to iterate over `Iterable<T>` instances, that are put in the user session by the preceding DSL expressions or passed as parameter directly to the expression. Let us take a look at the following in example in which we first make an HTTP request of which response will be mapped into a list of URIs and then we output those with a SomeSpec instance:
+forEach-DSL is used to iterate over `Iterable<T>` instances, that are put in the user session by the preceding DSL expressions or passed as parameter directly to the expression. Let us take a look at the following in example in which we first store a list of files to upload into the session, and then we iterate over files list to upload the files, and fetch the metadata of each files uploaded:
 
 ```java
-@Dsl(name = "Load DSL Request")
-public DslBuilder singleTestDsl() {
-return dsl()
-    .run(http("Files Request")
-      .header(c -> from(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
-      .header(X_API_KEY, SimulationConfig.getApiKey())
-      .auth()
-      .endpoint(FILES_ENDPOINT)
-      .get()
-      .saveTo("result"))
-    .map(MapperBuilder.<Response, List<Integer>> from("result").doMap(response -> getURIs(response)))
-    .forEach("test for each", in(session("files")).doRun(uri -> 
-      some("output").as(outputSpec(uri))));
+  @Before
+  public DslBuilder setUp() {
+    return dsl()
+        .session("files", FILES_TO_UPLOAD)
+        .forEach(session("files"), this::uploadFile, "uploadedFiles")
+        .forEach(session("files"), this::getMetadata, "metadata")
+        .map(MapperBuilder.in(global("metadata"))
+            .doMap(o -> ((HttpResponse)o).getResponseBodyAsString())
+            .collect("ids", SessionDslItem.Scope.SIMULATION));
+  }
 }
 ```
+
+The first argument of the forEach-expression is the `Function<UserSession, R> iterableExtractor`, that is a function takes a `UserSession` instance as argument and returns a Iterable instance over which the forEach will iterate through. The second argument is a function `Function<E, T>`, that is evaluated for each item of type E and returns an instance of `MaterializableDslItem`, that is a DSL expression instance.
 
 forEach DSL takes a name parameter which is used in reporting, and a builder which is used to create the DSL expressions instance itself. The builder is created as follows:
 
