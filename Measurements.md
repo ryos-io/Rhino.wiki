@@ -1,6 +1,6 @@
 While simulation is running performance metrics will be collected out of measureable Spec instances defined in your simulations and their DSL methods e.g HttpSpec. A measureable spec create a metric instance for each execution. A metric instance contains the name of the measurement point, that is defined in the measureable spec `http("Discovery Request")` and used in reporting and monitoring. A measurement instance holds the name of the measure point, performance metric e.g execution time and the status of the execution, e.g for HttpSpec the HTTP status codes 200, 404, 500, etc. Rhino creates then a performance report and outputs to stdout:
 
-<img src="https://ryos.io/assets/img/metrics_1.png">
+<img src="https://user-images.githubusercontent.com/1160613/90333060-cdf11600-dfc2-11ea-9e21-6104f614b097.png">
 
 if the full stats option is set in the rhino.properties:
 
@@ -10,7 +10,7 @@ simulation.output.style=full
 
 otherwise, the simple output is the default one, if you omit the configuration:
 
-<img src="https://ryos.io/assets/img/metrics_3.png">
+<img src="https://user-images.githubusercontent.com/1160613/90333065-de08f580-dfc2-11ea-8db5-cee448742874.png">
 
 
  
@@ -79,7 +79,7 @@ As the framework collects metrics from measureable Spec executions, you can stil
 
 In the example above, the outer `measure()` DSL item wraps `discovery()` and `getResource()` calls, while measuring the entire execution time. In this way, you can aggragate the metrics of multiple executions together:
 
-<img src="https://ryos.io/assets/img/metrics_2.png">
+<img src="https://user-images.githubusercontent.com/1160613/90333074-eb25e480-dfc2-11ea-8c31-80249ad626f5.png">
 
 You can check out [DSL](/doc_dsl) documentation for further information.
 
