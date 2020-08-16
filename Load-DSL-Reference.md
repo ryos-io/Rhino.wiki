@@ -196,10 +196,29 @@ forEach-DSL is used to iterate over `Iterable<T>` instances, that are put in the
             .doMap(o -> ((HttpResponse)o).getResponseBodyAsString())
             .collect("ids", SessionDslItem.Scope.SIMULATION));
   }
+
+  private HttpRetriableDsl getMetadata(Object response) {
+     return http("GET metadata")
+        .header(c -> headerValue(X_REQUEST_ID, "TwoUsersUploadDownloadSimulationTest-" + uuidProvider.take()))
+        .auth()
+        .endpoint(session -> FILES_ENDPOINT + "/" + response)
+        .get();
+  }
+
+  private HttpRetriableDsl uploadFile(Object file) {
+
+    return http("File upload")
+        .header(session -> headerValue(X_REQUEST_ID, "TwoUsersUploadDownloadSimulationTest-" + uuidProvider.take()))
+        .auth()
+        .endpoint(session -> FILES_ENDPOINT + "/" + file)
+        .upload(() -> file("classpath:///test.txt"))
+        .put();
+  }
+
 }
 ```
 
-The first argument of the forEach-expression is the `Function<UserSession, R> iterableExtractor`, that is a function takes a `UserSession` instance as argument and returns a Iterable instance over which the forEach will iterate through. The second argument is a function `Function<E, T>`, that is evaluated for each item of type E and returns an instance of `MaterializableDslItem`, that is a DSL expression instance.
+The first argument of the forEach-expression is the `Function<UserSession, R> iterableExtractor`, that is a function takes a `UserSession` instance as argument and returns a Iterable instance over which the forEach will iterate through. The second argument is a function `Function<E, T>`, that is evaluated for each item of type E in the list and returns an instance of `MaterializableDslItem`, that is a DSL expression instance as methods' uploadFile and getMetadata return types.
 
 forEach DSL takes a name parameter which is used in reporting, and a builder which is used to create the DSL expressions instance itself. The builder is created as follows:
 
