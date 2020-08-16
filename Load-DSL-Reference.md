@@ -183,7 +183,7 @@ In the example, we are mapping the HttpResponse object into Integer by calling g
 
 ### forEach
 
-forEach DSL is used to iterate over `Iterable<T>` instances, that are put in the user session by the preceding DSL expressions. Let us take a look at the following in example in which we first make an HTTP request of which response will be mapped into a list of URIs and then we output those with a SomeSpec instance:
+forEach-DSL is used to iterate over `Iterable<T>` instances, that are put in the user session by the preceding DSL expressions or passed as parameter directly to the expression. Let us take a look at the following in example in which we first make an HTTP request of which response will be mapped into a list of URIs and then we output those with a SomeSpec instance:
 
 ```java
 @Dsl(name = "Load DSL Request")
