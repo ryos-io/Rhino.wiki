@@ -27,7 +27,7 @@ Rhino Load and Performance Testing projects are plain Maven projects with Rhino 
 $ mvn archetype:generate \
   -DarchetypeGroupId=io.ryos.rhino \
   -DarchetypeArtifactId=rhino-archetype \
-  -DarchetypeVersion=2.1.3 \
+  -DarchetypeVersion=${RECENT_RELEASE} \
   -DgroupId=com.acme \
   -DartifactId=my-foo-load-tests
 ```
@@ -40,7 +40,7 @@ You may choose to create a Rhino project without using the Rhino archetype. In t
 <dependency>
   <groupId>io.ryos.rhino</groupId>
   <artifactId>rhino-core</artifactId>
-  <version>2.1.3</version>
+  <version>${RECENT_RELEASE}</version>
 </dependency>
 ```
 
@@ -86,6 +86,7 @@ Let us have a look at a Simulation example:
 ```java
 @Simulation(name = "Server-Status Simulation") ❶
 public class RhinoEntity {
+
   @Provider(factory = UUIDProvider.class)
   private UUIDProvider uuidProvider;
 
