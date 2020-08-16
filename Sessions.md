@@ -25,7 +25,7 @@ public LoadDsl setUp() {
 }
 ```
 
-A new session instance will be created every time a testing cycle is started. After all DSL components processed the user session instance in the reactive pipeline, the session object and its state, respectively, will be discarded. For the next turn, a newly created session instance will be created and passed through the reactive components. If you want to keep a state during the whole simulation execution, [simulation session](/static/javadocs/io/ryos/rhino/sdk/data/SimulationSession.html) is the right place to retain the data throughout the simulation. 
+A new session instance will be created every time a testing cycle is started. After all DSL components processed the user session instance in the reactive pipeline, the session object and its state, respectively, will be cleaned up. For the next turn, a newly created session instance will be created and passed through the reactive components. If you want to keep a state during the whole simulation execution, [simulation session](/static/javadocs/io/ryos/rhino/sdk/data/SimulationSession.html) is the right place to retain the data throughout the simulation. 
 
 User session instance contain also information about the user which can be accessed by calling getUser method:
 
