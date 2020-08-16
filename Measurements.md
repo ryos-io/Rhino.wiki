@@ -101,7 +101,7 @@ http("Monitor")
 
 In this case, each Http request within the "Monitor" spec, and the retries will be measured individually in reports:
 
-<img src="https://ryos.io/assets/img/metrics_4.png">
+<img src="https://user-images.githubusercontent.com/1160613/90333012-5e7b2680-dfc2-11ea-9ceb-69cff2633216.png">
 
 However, you may want to see the cummulative execution time of Monitor spec including all retries. By using cummulative() expression, you can tell the framework to measure the entire execution time of the spec including the retries:
 
