@@ -311,7 +311,7 @@ public DslBuilder singleTestDsl() {
   }
 ```
 
-### session(key String, Object instance)
+### session()
 
 session() expression is used to store objects in user or simulation session. The objects from the session objects can be read and used in DSL expressions. Take the following example in which we first store the files to be uploaded into the session and then iterate over them in forEach() expression:
 
