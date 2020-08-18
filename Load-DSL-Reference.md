@@ -352,3 +352,18 @@ session() expression is used to store objects in user or simulation session. The
 ```
 
 Please do not confuse the session() DSL expression with the static helper method, session() from the SessionUtils class as it is used in the first argument of forEach-DSL, that is used to create functions to read the access session objects. 
+
+### eval
+
+Use eval to run arbitrary code snippets:
+
+```java
+  @Dsl(name="test")
+  public DslBuilder setUp() {
+    return dsl()
+        .session("index", () -> ImmutableList.of(1, 2, 3))
+        .eval(session -> System.out.println(session.get("test").orElse("")));
+  }
+```
+
+eval() execution will not be measured and reported. 
