@@ -370,4 +370,20 @@ eval() execution will not be measured and reported.
 
 ### measure
 
-Defines a new measurement scope, that contains measurable DSL expressions of which processing time will be reported cumulatively. 
+Defines a new measurement scope, that contains measurable DSL expressions of which processing time will be reported cumulatively. Let's take a look at the following example:
+
+```
+  @Dsl(name = "Load DSL Discovery and GET")
+  public DslBuilder loadTestDiscoverAndGet() {
+    return dsl()
+        .measure("Discovery Total",
+            dsl()
+                .run(discovery("Discovery Request - 1"))
+                .run(discovery("Discovery Request - 2"))
+                .measure("Get Request Total",
+                    run(getResource())));
+  }
+```
+
+
+<img src="https://user-images.githubusercontent.com/1160613/90690738-85f81a80-e272-11ea-85aa-d6a71f4d7e15.png"/>
