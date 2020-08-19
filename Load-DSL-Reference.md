@@ -367,3 +367,7 @@ Use eval to run arbitrary code snippets:
 ```
 
 eval() execution will not be measured and reported. 
+
+### measure
+
+Defines a new measurement scope, that contains measurable DSL expressions of which processing time will be reported cumulatively. 
