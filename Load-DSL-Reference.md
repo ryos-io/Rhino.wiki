@@ -385,5 +385,3 @@ Defines a new measurement scope, that contains measurable DSL expressions of whi
   }
 ```
 
-
-<img src="https://user-images.githubusercontent.com/1160613/90690738-85f81a80-e272-11ea-85aa-d6a71f4d7e15.png"/>
