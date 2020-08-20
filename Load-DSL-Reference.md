@@ -311,6 +311,12 @@ public DslBuilder singleTestDsl() {
   }
 ```
 
+you can also provide with max repeats,
+
+```
+repeat(<spec>, 3)
+```
+
 ### ensure
 
 The DSL expressions ensures the output of preceding DSL expressions by predicate. If the ensure does not succeed, the simulation will be terminated immediately:
