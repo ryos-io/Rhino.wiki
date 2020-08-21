@@ -30,7 +30,7 @@ The specification can be created by using Rhino Load DSL which will be materiali
 
 ## Writing your first DSL
 
-Every DSL begins with `DslBuilder.dsl()` builder, that is followed by DSL expressions. A DSL expression is such that they are used to accept spec instances that are passed to them as parameters. DSL expressions can be chained together to build more complex DSL structures:
+Every DSL begins with `DslBuilder.dsl()` builder, that is followed by DSL expressions. A DSL expression is such that it is used to accept spec instances - that are passed to DSL expressions as parameters. DSL expressions can be chained together to build more complex DSL structures, e.g:
 
 ```java
  dsl()
@@ -44,7 +44,7 @@ Before we dig into DSL expressions, let's take a closer look at specs, first, wh
 
 ## Specs
 
-Rhino provides two spec types to test web services, the HttpSpec, that is used to describe the HTTP calls against services, and the SomeSpec, that allows developers to execute arbitrary code snippets, DSL expressions. Furthermore, you can extend the Rhino spec framework by adding custom specs which fit to your testing use cases. Before we take a deeper look at DSL expressions, let us first start with Specs:
+Rhino provides two main spec types to test web services, the HttpSpec, that is used to describe the HTTP calls against services, and the SomeSpec, that allows developers to execute arbitrary code snippets, DSL expressions. DSL specs define the action itself like calling a web service or executing the code. You can extend the Rhino spec framework by adding custom specs which fit to your testing use cases. Before we take a deeper look at DSL expressions, let us first start with Specs:
 
 Specs are instances describing the operation to be run by DSL expressions e.g [HttpSpec](https://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) specifies how a specific HTTP request would look like:
 
@@ -375,6 +375,8 @@ Use eval to run arbitrary code snippets:
 eval() execution will not be measured - nor reported. 
 
 ### measure
+
+> Beta: The custom measurement point DSL expression, measure() is in beta. It is discouraged to use nested measure() expressions. 
 
 Defines a new measurement scope, that might contain multiple measurable DSL expressions of which processing time will be reported cumulatively. Let's take a look at the following example:
 
