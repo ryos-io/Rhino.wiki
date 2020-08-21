@@ -385,9 +385,7 @@ Defines a new measurement scope, that might contain multiple measurable DSL expr
         .measure("Discovery Total",
             dsl()
                 .run(discovery("Discovery Request - 1"))
-                .run(discovery("Discovery Request - 2"))
-                .measure("Get Request Total",
-                    run(getResource())));
+                .run(discovery("Discovery Request - 2")));
   }
 ```
 
