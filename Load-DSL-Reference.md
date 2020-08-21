@@ -376,7 +376,7 @@ eval() execution will not be measured - nor reported.
 
 ### measure
 
-Defines a new measurement scope, that contains measurable DSL expressions of which processing time will be reported cumulatively. Let's take a look at the following example:
+Defines a new measurement scope, that might contain multiple measurable DSL expressions of which processing time will be reported cumulatively. Let's take a look at the following example:
 
 ```java
   @Dsl(name = "Load DSL Discovery and GET")
