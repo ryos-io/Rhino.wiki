@@ -88,7 +88,7 @@ http("Upload")
 
 Since the DSL-methods will be called only once at the beginning for materialization, if you need to use some objects out of providers and every time a new instance of that instance, you must use a lambda form in **header()** and **endpoint()** methods. The header will be then evaluated lazily in runtime, not as the materialization occurs. In lambda function, you can also access the session context, to access session objects or to put new objects to the session context. You can refer to [Sessions](https://ryos.io/doc_sessions/) for more about sessions.
 
-**auth()** call enables authorization headers to be sent in the Http request which requires a repository of authorised users e.g `@UserRepository(factory = OAuthUserRepositoryFactory.class)` on the simulation. If your API does not require user authorization, you can omit the auth(). **saveTo("result")** call stores the response object in the context with the key "result" for the next specs in the chain.
+**auth()** call enables authorization headers to be sent in the Http request which requires a repository of authorised users e.g `@UserRepository(factory = OAuthUserRepositoryFactory.class)` on the simulation. If your API does not require user authorization, you can omit the **auth()**. **saveTo("result")** call stores the response object in the context with the key "result" for the next specs in the chain.
 
 ### SomeSpec
 
