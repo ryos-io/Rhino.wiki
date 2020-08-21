@@ -378,7 +378,7 @@ eval() execution will not be measured - nor reported.
 
 Defines a new measurement scope, that contains measurable DSL expressions of which processing time will be reported cumulatively. Let's take a look at the following example:
 
-```
+```java
   @Dsl(name = "Load DSL Discovery and GET")
   public DslBuilder loadTestDiscoverAndGet() {
     return dsl()
