@@ -372,7 +372,7 @@ Use eval to run arbitrary code snippets:
   }
 ```
 
-eval() execution will not be measured and reported. 
+eval() execution will not be measured - nor reported. 
 
 ### measure
 
