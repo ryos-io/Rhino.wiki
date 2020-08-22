@@ -6,8 +6,8 @@ Rhino creates [UserSession](https://javadoc.io/doc/io.ryos.rhino/rhino-core/late
 
 ```java
 @Before
-public LoadDsl setUp() {
-  return Start.dsl()
+public DslBuilder setUp() {
+  return dsl()
       .run(http("Prepare by PUT text.txt")
           .header(session -> from(X_REQUEST_ID, "Rhino-" + userProvider.take()))
           .header(X_API_KEY, SimulationConfig.getApiKey())
