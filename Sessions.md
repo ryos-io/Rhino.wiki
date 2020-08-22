@@ -51,7 +51,7 @@ One way you can access objects in simulation session by using the handle of user
 
 ```java
 @Dsl(name = "Shop Benchmarks")
-public LoadDsl singleTestDsl() {
+public DslBuilder singleTestDsl() {
   return Start.dsl()
     .run(http("Files Request")
       .header(X_API_KEY, SimulationConfig.getApiKey())
