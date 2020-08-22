@@ -2,7 +2,7 @@ Sessions are contextual objects to maintain state during load test execution and
 
 ## User Sessions
 
-Rhino creates [UserSession](https://ryos.io/static/javadocs/io/ryos/rhino/sdk/data/UserSession.html) instances as tokens which loop through the load generation pipeline and used to generate synthetic load on services. The framework creates a new UserSession for each user instance. It lets UserSession instances stream through the load generation loop to generate synthetic load. Load generation loop consists of user created DSL components which are part of reactive pipeline and the framework sends a new token as pipeline event, so the existing UserSession instance will be discarded after completion of load generation loop. 
+Rhino creates [UserSession](https://javadoc.io/doc/io.ryos.rhino/rhino-core/latest/io/ryos/rhino/sdk/data/UserSession.html) instances as tokens which loop through the load generation pipeline and used to generate synthetic load on services. The framework creates a new UserSession for each user instance. It lets UserSession instances stream through the load generation loop to generate synthetic load. Load generation loop consists of user created DSL components which are part of reactive pipeline and the framework sends a new token as pipeline event, so the existing UserSession instance will be discarded after completion of load generation loop. 
 
 ```java
 @Before
@@ -25,7 +25,7 @@ public LoadDsl setUp() {
 }
 ```
 
-A new session instance will be created every time a testing cycle is started. After all DSL components processed the user session instance in the reactive pipeline, the session object and its state, respectively, will be cleaned up. For the next turn, a newly created session instance will be created and passed through the reactive components. If you want to keep a state during the whole simulation execution, [simulation session](/static/javadocs/io/ryos/rhino/sdk/data/SimulationSession.html) is the right place to retain the data throughout the simulation. 
+A new session instance will be created every time a testing cycle is started. After all DSL components processed the user session instance in the reactive pipeline, the session object and its state, respectively, will be cleaned up. For the next turn, a newly created session instance will be created and passed through the reactive components. If you want to keep a state during the whole simulation execution, [simulation session](https://javadoc.io/doc/io.ryos.rhino/rhino-core/latest/io/ryos/rhino/sdk/data/SimulationSession.html) is the right place to retain the data throughout the simulation. 
 
 User session instance contain also information about the user which can be accessed by calling getUser method:
 
