@@ -410,7 +410,11 @@ verify() DSL expression is used to verify the outcome of a test execution holds 
   }
 ```
 
-verify DSL expression takes a **VerifiableDslItem** e.g HttpSpec and a **VerificationInfo** instance as parameters. **VerificationInfo** contains a predicate, that is used in assertion verification and the description in case of verification fails.
+verify DSL expression takes a **VerifiableDslItem** e.g HttpSpec and a **VerificationInfo** instance as parameters. **VerificationInfo** contains a predicate, that is used in assertion verification and the description in case of verification fails. Verification tests need to be started by calling verify() - method:
+
+```java
+    Simulation.getInstance(PROPERTIES_FILE, ReactiveBasicHttpGetSimulation.class).verify();
+``` 
 
 The verification results will be output in verification section of reporting:
 
