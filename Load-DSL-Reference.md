@@ -410,6 +410,8 @@ verify() DSL expression is used to verify the outcome of a test execution holds 
   }
 ```
 
+verify DSL expression takes a **VerifiableDslItem** e.g HttpSpec and a **VerificationInfo** instance as parameters. **VerificationInfo** contains a predicate, that is used in assertion verification and the description in case of verification fails.
+
 The verification results will be output in verification section of reporting:
 
 <img src="https://user-images.githubusercontent.com/1160613/90976427-4d3f9600-e53d-11ea-8c3b-c8704ec0cedf.png"/>
