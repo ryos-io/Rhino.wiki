@@ -98,13 +98,13 @@ SomeSpec can be used to run arbitrary code in DSL expressions. SomeSpec is handy
 @Dsl(name = "Random in memory file")
 public DslBuilder testRandomFiles() {
   return dsl()
-      .run(some("test").as(s -> {
+      .run(some("test").exec(s -> {
         return "OK";
       }));
   }
 ```
 
-SomeSpec's `as()` DSL takes a lambda function which contains the code which is to be executed and returns a String object which describes the status of code execution, that will be used in reporting. 
+SomeSpec's `exec()` DSL takes a lambda function which contains the code which is to be executed and returns a String object which describes the status of code execution, that will be used in reporting. 
 
 ## DSL Expressions  
 
