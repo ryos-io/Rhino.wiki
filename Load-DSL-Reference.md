@@ -393,7 +393,7 @@ Defines a new measurement scope, that might contain multiple measurable DSL expr
 
 ### verify
 
-verify() DSL expression is used to verify the outcome of a test execution holds a particular assertion. 
+verify() DSL expression is used to verify the outcome of a test execution holds a particular assertion. The following DSL expression requires, that the HttpSpec needs to result in HTTP 201, otherwise the verification fails:
 
 ```java
   @Dsl(name = "Load DSL Request")
@@ -405,7 +405,11 @@ verify() DSL expression is used to verify the outcome of a test execution holds 
             .auth()
             .endpoint(FILES_ENDPOINT)
             .get()
-                .saveTo("result"),
-            resulting("201"));
+            .saveTo("result"),
+          resulting("201"));
   }
 ```
+
+The verification results will be output in reporting:
+
+<img src="https://user-images.githubusercontent.com/1160613/90976427-4d3f9600-e53d-11ea-8c3b-c8704ec0cedf.png"/>
