@@ -393,7 +393,7 @@ Defines a new measurement scope, that might contain multiple measurable DSL expr
 
 ### verify
 
-verify() DSL expression is used to verify the outcome of a test execution holds a particular assertion. The following DSL expression requires, that the HttpSpec ❶ needs to result in HTTP 201 ❷, otherwise the verification fails:
+verify() DSL expression is used to verify the outcome of a test execution whether it holds a particular assertion. The following DSL expression requires, that the HttpSpec ❶ needs to result in HTTP 201 ❷, otherwise the verification fails:
 
 ```java
   @Dsl(name = "Load DSL Request")
