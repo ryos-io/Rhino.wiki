@@ -391,3 +391,21 @@ Defines a new measurement scope, that might contain multiple measurable DSL expr
   }
 ```
 
+### verify
+
+verify() DSL expression is used to verify the outcome of a test execution holds a particular assertion. 
+
+```java
+  @Dsl(name = "Load DSL Request")
+  public DslBuilder singleTestDsl() {
+    return dsl()
+        .verify(http("Files Request")
+            .header(session -> headerValue(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
+            .header(X_API_KEY, SimulationConfig.getApiKey())
+            .auth()
+            .endpoint(FILES_ENDPOINT)
+            .get()
+                .saveTo("result"),
+            resulting("201"));
+  }
+```
