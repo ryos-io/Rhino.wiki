@@ -393,20 +393,20 @@ Defines a new measurement scope, that might contain multiple measurable DSL expr
 
 ### verify
 
-verify() DSL expression is used to verify the outcome of a test execution holds a particular assertion. The following DSL expression requires, that the HttpSpec needs to result in HTTP 201, otherwise the verification fails:
+verify() DSL expression is used to verify the outcome of a test execution holds a particular assertion. The following DSL expression requires, that the HttpSpec ❶ needs to result in HTTP 201 ❷, otherwise the verification fails:
 
 ```java
   @Dsl(name = "Load DSL Request")
   public DslBuilder singleTestDsl() {
     return dsl()
-        .verify(http("Files Request")
+        .verify(http("Files Request")  ❶
             .header(session -> headerValue(X_REQUEST_ID, "Rhino-" + UUID.randomUUID().toString()))
             .header(X_API_KEY, SimulationConfig.getApiKey())
             .auth()
             .endpoint(FILES_ENDPOINT)
             .get()
             .saveTo("result"),
-          resulting("201"));
+          resulting("201")); ❷
   }
 ```
 
