@@ -55,9 +55,9 @@ During load testing, Rhino collect load metrics and writes them into the stdout 
     - [User Sources](Test-users-and-services#user-sources)
     - [Working with multiple users in Simulations](Test-users-and-services#working-with-multiple-users)
     - [Test services](Test-users-and-services#services-as-test-clients)
-* [Collecting Metrics](/Measurements) - Collecting metrics and reporting.
-    - [Defining custom measurement points](/Measurements#a_selective_measurements)
-    - [Handling retries in Metrics](/Measurements/#handling_retries)
+* [Collecting Metrics](Measurements) - Collecting metrics and reporting.
+    - [Defining custom measurement points](Measurements#a_selective_measurements)
+    - [Handling retries in Metrics](Measurements/#handling_retries)
 * Integrations
     - [Persisting Metrics into Influx DB Integration](Integrations#storing-metrics-in-influx-db) - Push the metrics into Influx DB. 
     - [Create Grafana dashboards for results](Integrations#grafana-integration) - Show the metrics on Grafana. 
