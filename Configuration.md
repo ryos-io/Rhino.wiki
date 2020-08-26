@@ -71,7 +71,7 @@ If your environment relies on OAuth framework, you can leverage Rhino's OAuth su
 | **{env}.oauth2.userSource** |  Path to user source e.g classpath:///test_users.csv  | Config Property |
 
 If the testing endpoint require a service token, you can enable service authorization support in configuration properties.
-For detailed information to service-to-service authentication please refer to [S2S Authentication](https://github.com/ryos-io/Rhino/wiki/Service-to-Service-Authentication) section.
+For detailed information to service-to-service authentication please refer to [S2S Authentication](Test-users-and-services#services-as-test-clients) section.
 
 |  Property | Description |
 |---|---|
