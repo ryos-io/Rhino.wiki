@@ -376,7 +376,7 @@ eval() execution will not be measured - nor reported.
 
 ### measure
 
-> Beta: The custom measurement point DSL expression, measure() is in beta. It is discouraged to use nested measure() expressions. 
+> Beta: The custom measurement point DSL expression, measure() is in beta. It is discouraged to use nested measure() expressions more than 2 depth. 
 
 Defines a new measurement scope, that might contain multiple measurable DSL expressions of which processing time will be reported cumulatively. Let's take a look at the following example:
 
@@ -390,6 +390,8 @@ Defines a new measurement scope, that might contain multiple measurable DSL expr
                     run(getResource())));
   }
 ```
+
+After the first load generation cycle, discovery() and getResource() have been called once. The inner measurement records the same execution time as getResource does. The outer measurement aggregates both discovery and getResource execution time:
 
 <img src="https://user-images.githubusercontent.com/1160613/91669816-4950dc80-eb18-11ea-84f1-6108374f6aeb.png" />
 
