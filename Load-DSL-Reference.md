@@ -384,12 +384,14 @@ Defines a new measurement scope, that might contain multiple measurable DSL expr
   @Dsl(name = "Load DSL Discovery and GET")
   public DslBuilder loadTestDiscoverAndGet() {
     return dsl()
-        .measure("Discovery Total",
-            dsl()
-                .run(discovery("Discovery Request - 1"))
-                .run(discovery("Discovery Request - 2")));
+        .measure("Outer Measurement",
+            dsl().run(discovery())
+                .measure("Inner Measurement",
+                    run(getResource())));
   }
 ```
+
+<img src="https://user-images.githubusercontent.com/1160613/91669816-4950dc80-eb18-11ea-84f1-6108374f6aeb.png" />
 
 ### verify
 
