@@ -46,7 +46,7 @@ Before we dig into DSL expressions, let's take a closer look at specs, first, wh
 
 Rhino provides two main spec types to test web services, the HttpSpec, that is used to describe the HTTP calls against services, and the SomeSpec, that allows developers to execute arbitrary code snippets, DSL expressions. DSL specs define the action itself like calling a web service or executing the code. You can extend the Rhino spec framework by adding custom specs which fit to your testing use cases. Before we take a deeper look at DSL expressions, let us first start with Specs:
 
-Specs are instances describing the operation to be run by DSL expressions e.g [HttpSpec](https://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) specifies how a specific HTTP request would look like:
+Specs are instances describing the operation to be run by DSL expressions e.g HttpSpec specifies how a specific HTTP request would look like:
 
 ```java
 return dsl()
@@ -61,7 +61,7 @@ return dsl()
 
 ### HttpSpec
 
-[HttpSpec](https://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) describes how Http request looks like which will be passed to the DSL expressions. The spec begins with `http(< measurement point >)` and followed by chained builder methods. Measurement point is the identifier and used in reporting. It is the measurement name under which the measurement is recorded and should be unique.   
+HttpSpec describes how Http request looks like which will be passed to the DSL expressions. The spec begins with `http(< measurement point >)` and followed by chained builder methods. Measurement point is the identifier and used in reporting. It is the measurement name under which the measurement is recorded and should be unique.   
 
 ```java
 http("Files Request")
@@ -86,7 +86,7 @@ http("Upload")
     .saveTo("result")
 ```
 
-Since the DSL-methods will be called only once at the beginning for materialization, if you need to use some objects out of providers and every time a new instance of that instance, you must use a lambda form in **header()** and **endpoint()** methods. The header will be then evaluated lazily in runtime, not as the materialization occurs. In lambda function, you can also access the session context, to access session objects or to put new objects to the session context. You can refer to [Sessions](https://ryos.io/doc_sessions/) for more about sessions.
+Since the DSL-methods will be called only once at the beginning for materialization, if you need to use some objects out of providers and every time a new instance of that instance, you must use a lambda form in **header()** and **endpoint()** methods. The header will be then evaluated lazily in runtime, not as the materialization occurs. In lambda function, you can also access the session context, to access session objects or to put new objects to the session context. You can refer to [Sessions](Sessions) for more about sessions.
 
 **auth()** call enables authorization headers to be sent in the Http request which requires a repository of authorised users e.g `@UserRepository(factory = OAuthUserRepositoryFactory.class)` on the simulation. If your API does not require user authorization, you can omit the **auth()**. **saveTo("result")** call stores the response object in the context with the key "result" for the next specs in the chain.
 
@@ -108,7 +108,7 @@ SomeSpec's `exec()` DSL takes a lambda function which contains the code which is
 
 ## DSL Expressions  
 
-DSL expressions accept [Spec](https://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) instances like [HttpSpec](https://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) describing an HTTP request and materialises them into reactive components. They define how to run Spec instances which are passed to them. DSL expressions are used in chained method calls and they are run subsequently. Simple DSL expressions take only spec instances as parameters whereas more complex ones may take spec builders, that are helpers to build complex DSL expressions Let us take a closer look at the DSL expressions, first:
+DSL expressions accept Spec instances like HttpSpec describing an HTTP request and materialises them into reactive components. They define how to run Spec instances which are passed to them. DSL expressions are used in chained method calls and they are run subsequently. Simple DSL expressions take only spec instances as parameters whereas more complex ones may take spec builders, that are helpers to build complex DSL expressions Let us take a closer look at the DSL expressions, first:
 
 ### run
 
@@ -124,7 +124,7 @@ run(http("Discovery")
     .saveTo("result"))
 ```
 
-The DSL expressions above executes [HttpSpec](https://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/HttpSpec.html) discovery and stores the result of the HTTP request in the session context with the key "result".
+The DSL expressions above executes HttpSpec discovery and stores the result of the HTTP request in the session context with the key "result".
 
 ### runIf
 
@@ -150,7 +150,7 @@ return dsl()
         .get());
 ```
 
-In the DSL above, the second DSL expressions will then be executed, if the first DSL expressions returns an HTTP 200. The first parameter to the DSL expressions is a predicate, a lambda which expects a parameter of UserSession (more about sessions, please refer to [Sessions](https://github.com/ryos-io/Rhino/wiki/Sessions)). The predicate above reads the status code out of session and if the result is HTTP 200 OK, then the "Read File" spec will be run. 
+In the DSL above, the second DSL expressions will then be executed, if the first DSL expressions returns an HTTP 200. The first parameter to the DSL expressions is a predicate, a lambda which expects a parameter of UserSession (more about sessions, please refer to [Sessions](Sessions)). The predicate above reads the status code out of session and if the result is HTTP 200 OK, then the "Read File" spec will be run. 
 
 ### wait
 
@@ -238,7 +238,7 @@ forEach(ImmutableList.of("file1.jpg", "file2.jpg"), this:: uploadFile, "uploadFi
 
 ### runUntil
 
-runUntil is a loop DSL which runs a [Spec](https://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) instance until the prediction holds:
+runUntil is a loop DSL which runs a Spec instance until the prediction holds:
 
 ```java
 @Dsl(name = "Upload File")
@@ -269,7 +269,7 @@ private Predicate<UserSession> ifStatusCode(int statusCode) {
 
 ### runAsLongAs
 
-runAsLongAs() - DSL expressions takes a [Spec](https://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) instance  as long as the prediction holds:
+runAsLongAs() - DSL expressions takes a Spec instance  as long as the prediction holds:
 
 ```java
 @Dsl(name = "Upload File")
@@ -295,7 +295,7 @@ The first parameter to the DSL is the predicate which needs to hold
 
 ### repeat
 
-The DSL expressions repeats the execution of [Spec](https://ryos.io/static/javadocs/io/ryos/rhino/sdk/dsl/specs/Spec.html) infinitely:
+The DSL expressions repeats the execution of Spec infinitely:
 
 ```java
 @Dsl(name = "Upload File")
