@@ -42,6 +42,7 @@ During load testing, Rhino collect load metrics and writes them into the stdout 
         * [session()](Load-DSL-Reference#session)
         * [eval()](Load-DSL-Reference#eval)
         * [verify()](Load-DSL-Reference#verify)
+        * [measure()](Load-DSL-Reference#measure)
 * [Configuration](Configuration) - Configuration guide for your load testing project.
     - [Environments](Configuration#environments)
     - [Simulation Configuration](Configuration#simulation-configuration)
