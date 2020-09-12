@@ -45,7 +45,7 @@ You may choose to create a Rhino project without using the Rhino archetype. In t
 ```
 
 
-Please note that [rhino-hello-world](https://github.com/ryos-io/Rhino/tree/master/rhino-hello-world) located in the project's root, might be a good starting point if you want to play around with the project. It includes a baseline set-up to build your custom simulation upon. 
+Please note that [rhino-hello-world](https://github.com/ryos-io/rhino-hello-world) located in the project's root, might be a good starting point if you want to play around with the project. It includes a baseline set-up to build your custom simulation upon. 
 
 ### <a name="first_simulation">Writing your first Simulation</a>
 
