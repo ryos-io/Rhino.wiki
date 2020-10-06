@@ -1,3 +1,4 @@
+
 Sessions are contextual objects to maintain state during load test execution and to share data between DSL components. Session objects are stored with a session key with which it can be accessed. There are two kinds of session objects for two different life-cycles:
 
 ## User Sessions
@@ -16,7 +17,7 @@ public DslBuilder setUp() {
           .upload(() -> file("classpath:///test.txt"))
           .put().saveTo(Scope.SIMULATION)) ❶
       .session("files", ReactiveMultiUserCollabSimulation::getFiles) ❷
-      .forEach("test for each", in(session("files")).exec(file -> http("PUT in Loop")
+      .forEach("test for each", in(session("files")).doRun(file -> http("PUT in Loop")
           .header(X_API_KEY, SimulationConfig.getApiKey())
           .auth()
           .endpoint(session -> FILES_ENDPOINT + "/" + file)
@@ -69,13 +70,13 @@ public DslBuilder singleTestDsl() {
 Another way is to use builders which are provided by the framework and facilitate working with DSLs. In the following example, the forEach runner reads a list of objects from the global session context, that is simulation session and runs the spec for each item in the list:
 
 ```java
-forEach("test for each", in(global("files")).exec(/* spec to run */)
+forEach("test for each", in(global("files")).doRun(/* spec to run */)
 ```
 
 You may want to access the user session, then use session() builder method instead of global():
 
 ```java
-forEach("test for each", in(session("files")).exec(/* spec to run */)
+forEach("test for each", in(session("files")).doRun(/* spec to run */)
 ```
 
 > **_WARNING_** While calling `saveTo()` if there is no scope is defined the default one is the user session scope. 

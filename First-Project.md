@@ -1,5 +1,3 @@
-### What you need, before you start
-
 
 Before you get started, 
 
@@ -45,7 +43,7 @@ You may choose to create a Rhino project without using the Rhino archetype. In t
 ```
 
 
-Please note that [rhino-hello-world](https://github.com/ryos-io/rhino-hello-world) located in the project's root, might be a good starting point if you want to play around with the project. It includes a baseline set-up to build your custom simulation upon. 
+Please note that [rhino-hello-world](https://github.com/ryos-io/Rhino/tree/master/rhino-hello-world) located in the project's root, might be a good starting point if you want to play around with the project. It includes a baseline set-up to build your custom simulation upon. 
 
 ### <a name="first_simulation">Writing your first Simulation</a>
 
@@ -64,7 +62,7 @@ public class Rhino {
 }
 ```
 
-❷ *Simulation* is the load testing controller which takes an absolute path to configuration file ❶ as parameter (in the example above, the properties file is in the classpath, therefore `classpath://<absolute path to configuration file>`) and the class type of the simulation which is to be run. Alternatively, you can use the fully-qualified class name instead of class type. This is useful, for instance, if you want to pass the simulation, that is to be run, from outside Rhino docker container e.g by using environment variables, which saves you from creating a new docker container for each simulation type. Please note that, you can put the properties file outside of the classpath e.g somewhere on your disk: "*file:///etc/init.d/rhino.properties*". The Java properties file contains application configuration, that is needed to run the load testing application. A minimal **rhino.properties** might look as follows:
+❷ *Simulation* is the load testing controller which takes an absolute path to configuration file ❶ as parameter (in the example above, the properties file is in the classpath, therefore `classpath://<absolute path to configuration file>`) and the class type of the simulation which is to be run. Alternatively, you can put the properties file outside of the classpath e.g somewhere on your disk: "*file:///etc/init.d/rhino.properties*". The Java properties file contains application configuration, that is needed to run the load testing application. A minimal **rhino.properties** might look as follows:
 
 ```properties
 # Http client configurations
@@ -75,7 +73,7 @@ http.readTimeout=15000
 node=docker-dev
 ```
 
-Please refer to [Configuration](/doc_configuration/) section for the complete list of available configuration options. 
+Please refer to [Configuration](doc_configuration/) section for the complete list of available configuration options. 
 
 
 Let us have a look at a Simulation example:

@@ -1,3 +1,4 @@
+
 Simulations are annotated test entities which will be materialized into reactive components and run by the reactive pipeline to generate synthetic load depending on the implementation against an instance under test. So as to create a new simulation entity, create a plain Java object with [@Simulation](https://javadoc.io/doc/io.ryos.rhino/rhino-core/latest/io/ryos/rhino/sdk/annotations/Simulation.html) annotation. The simulation class does nothing unless the test developer add **DSL** instances to it. A **Simulation** entity starts with [@Simulation](https://javadoc.io/doc/io.ryos.rhino/rhino-core/latest/io/ryos/rhino/sdk/annotations/Simulation.html) annotation with a name attribute, that identifies the simulation in reporting. The name should be unique:
 
 ```java

@@ -1,3 +1,4 @@
+
 Providers are used to feed data into test entities. Rhino framework is capable inject provider instances into injection points, that are class fields annotated with @Provider annotations. Provider interface's take() method newly created objects which can be used in DSLs. There are standard providers provided by the framework, like UUIDProvider and UserProvider, which can be used to feed user information into the tests.
 
 The provider instances are injected to class fields annotated with `@Provider` annotation, except the user providers which have their own annotation `@UserProvider`:

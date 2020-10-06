@@ -1,11 +1,3 @@
-[//]: # "
-layout: page
-title: Documentation
-tagline: Rhino documentation.
-permalink: /Documentation/
-ref: documentation
-order: 0
----"
 
 The goal of this document is to provide a comprehensive guide for test developers who want to write load and performance tests in Java by using Rhino Load and Performance Testing framework and to deploy them as Docker containers to the load testing environment. 
 
@@ -60,16 +52,16 @@ During load testing, Rhino collect load metrics and writes them into the stdout 
     - [Grafana Configuration](Configuration#grafana-configuration)
     - [HTTP Client Configuration](Configuration#http-client-configurations-from-160)
     - [Accessing configurations in Simulations](Configuration#accessing-configurations-in-simulations)
-* [Test Users](/doc_users/) - Test users in load tests.
+* [Test Users](Test-users-and-services) - Test users in load tests.
     - [Enable users in Simulations](Test-users-and-services#enable-users-in-simulations)
     - [User Sources](Test-users-and-services#user-sources)
     - [Working with multiple users in Simulations](Test-users-and-services#working-with-multiple-users)
     - [Test services](Test-users-and-services#services-as-test-clients)
 * [Collecting Metrics](Measurements) - Collecting metrics and reporting.
-    - [Defining custom measurement points](Measurements#a_selective_measurements)
+    - [Defining custom measurement points](Measurements/#a_selective_measurements)
     - [Handling retries in Metrics](Measurements/#handling_retries)
 * Integrations
     - [Persisting Metrics into Influx DB Integration](Integrations#storing-metrics-in-influx-db) - Push the metrics into Influx DB. 
     - [Create Grafana dashboards for results](Integrations#grafana-integration) - Show the metrics on Grafana. 
     - [Generating Gatling metrics](Integrations#creating-reports-with-gatling) - Create Gatling simulation reports.
-    - [Vault Integration](/doc_integration_gatling/) - Store user crendentials in Vault.
+    - [Vault Integration](Integrations/) - Store user crendentials in Vault.

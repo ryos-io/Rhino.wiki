@@ -1,3 +1,4 @@
+
 The simulation metrics gathered in measurements can be written into simulation log files. So as to enable simulation logging, you need to add `@Logging` annotation to the class:
 
 ````java

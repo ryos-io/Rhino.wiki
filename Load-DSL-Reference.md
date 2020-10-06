@@ -1,3 +1,4 @@
+
 In contrast to blocking concurrency model in which threads will be created in Threadpools and run load tests, Rhino yields reactive model in which test methods become specifications, that describe how a load test is to be executed in a declarative way rather than implementing what to run. With reactive approach and the DSL, the test developers do not necessarily need to deal with concurrency or HTTP client configuration. The framework materializes the DSL into reactive components and takes care of thread and connection management.
 
 Similar to Java's stream framework, the DSL consists of chained method calls. The DSL method, that is annotated with @Dsl annotation, returns a Load DSL instance:
@@ -190,8 +191,8 @@ forEach-DSL is used to iterate over `Iterable<T>` instances, that are put in the
   public DslBuilder setUp() {
     return dsl()
         .session("files", FILES_TO_UPLOAD)
-        .forEach(session("files"), collect(uploadFile(), "uploadedFiles"))
-        .forEach(session("files"), collect(getMetadata(), "metadata"))
+        .forEach(session("files"), this::uploadFile, "uploadedFiles")
+        .forEach(session("files"), this::getMetadata, "metadata")
         .map(MapperBuilder.in(global("metadata"))
             .doMap(o -> ((HttpResponse)o).getResponseBodyAsString())
             .collect("ids", SessionDslItem.Scope.SIMULATION));
@@ -224,7 +225,7 @@ The first argument of the forEach-expression is the `Function<UserSession, R> it
 You can use `ForEachBuilder` for convenience instead of three parameter variant. The following one would do the same as above:
 
 ```java
-forEach(in(session("files")).exec(collect(uploadFile, "uploadedFiles")));
+forEach(in(session("files")).doRun(this:: uploadFile).collect("uploadedFiles"));
 ```
 
 Which translates into, read files items in session, do run for each the upload file, and collect the results in "uploadedFiles" session object. The resulting object in the sessions will be a java.lang.Iterable over which the next DSL expressions can iterate as `map()` expression does.
@@ -232,7 +233,7 @@ Which translates into, read files items in session, do run for each the upload f
 forEach()-expression can iterate on iterables directly without reading them out of session first:
 
 ```java
-forEach(ImmutableList.of("file1.jpg", "file2.jpg"), collect(uploadFile, "uploadedFiles")));
+forEach(ImmutableList.of("file1.jpg", "file2.jpg"), this:: uploadFile, "uploadFileResults");
 ```
 
 
