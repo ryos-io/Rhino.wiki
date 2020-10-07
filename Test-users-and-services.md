@@ -4,6 +4,7 @@ Each Rhino Simulation is run by a single user (primary user) which is the consum
 
 <img width="957" alt="Screenshot 2020-10-07 at 21 35 36" src="https://user-images.githubusercontent.com/1160613/95380978-cd506e00-08e7-11eb-8db3-c2fda8846608.png">
 
+
 Users are provided by user sources and managed by user repositories. User repositories controls the life cycle of users i.e they decide when a user is to be returned upon a request from Simulations. Every Simulation instance requires a user repository regardless of test scenarios that might not need any user to generate load. If you omit the user repository, the framework creates a default repository instance to generate pseudo users which make the load generation pipeline work.
 
 The test users might be subject to authorization to perform operations provided by the web service, therefore the framework does provide developers with `OAuthUserRepository` implementation to log in users against an authorization server. In this case, user's access token is to be sent as `Bearer` token in Authorization header in load tests scenarios. To enable authorised users for your simulation, simulation entities must have `@UserRepostory` annotation and declare the `OAuthUserRepositoryFactory.class` factory for repository implementation:
