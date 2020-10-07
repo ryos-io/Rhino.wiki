@@ -70,13 +70,13 @@ public DslBuilder singleTestDsl() {
 Another way is to use builders which are provided by the framework and facilitate working with DSLs. In the following example, the forEach runner reads a list of objects from the global session context, that is simulation session and runs the spec for each item in the list:
 
 ```java
-forEach("test for each", in(global("files")).doRun(/* spec to run */)
+forEach(in(global("files")).doRun(/* spec to run */)
 ```
 
 You may want to access the user session, then use session() builder method instead of global():
 
 ```java
-forEach("test for each", in(session("files")).doRun(/* spec to run */)
+forEach(in(session("files")).doRun(/* spec to run */)
 ```
 
 > **_WARNING_** While calling `saveTo()` if there is no scope is defined the default one is the user session scope. 
