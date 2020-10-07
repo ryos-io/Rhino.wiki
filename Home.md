@@ -3,6 +3,8 @@ The goal of this document is to provide a comprehensive guide for test developer
 
 Rhino Load and Performance Testing Framework is Rhino's one of the sub-project and an SDK which enables developers to write load and performance tests in JUnit and Wiremock style. With the annotation-based development model, load test developers are expected to provide metadata to the framework which is required to define a load simulation. A simulation is an entity holding the information about the test, that is then materialized into a runnable load testing artifact in runtime. 
 
+<img src="https://user-images.githubusercontent.com/1160613/95378428-30d89c80-08e4-11eb-805a-f705dfc8ca88.png"/>
+
 During load testing, Rhino collect load metrics and writes them into the stdout so you can follow the progress at the same time. In addition to that, with InfluxDB and Grafana support, you can store load metrics of runnings simulation in the time series database and monitor the running load testing session on Grafana, in real-time.
 
 
