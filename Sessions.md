@@ -17,7 +17,7 @@ public DslBuilder setUp() {
           .upload(() -> file("classpath:///test.txt"))
           .put().saveTo(Scope.SIMULATION)) ❶
       .session("files", ReactiveMultiUserCollabSimulation::getFiles) ❷
-      .forEach("test for each", in(session("files")).doRun(file -> http("PUT in Loop")
+      .forEach(in(session("files")).exec(file -> http("PUT in Loop")
           .header(X_API_KEY, SimulationConfig.getApiKey())
           .auth()
           .endpoint(session -> FILES_ENDPOINT + "/" + file)

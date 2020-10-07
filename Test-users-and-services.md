@@ -121,8 +121,8 @@ public class ReactiveMultiUserCollabSimulation {
   @Dsl(name = "Upload and Get")
   public LoadDsl loadTestPutAndGetFile() {
     return Start.dsl()
-        .forEach("get all files",
-            in(global("uploads", "#this['PUT in Loop']")).doRun(file -> http("GET in Loop")
+        .forEach(
+            in(global("uploads", "#this['PUT in Loop']")).exec(file -> http("GET in Loop")
             .header(X_API_KEY, SimulationConfig.getApiKey())
             .auth(() -> userProvider.take())
             .endpoint(session -> FILES_ENDPOINT)

@@ -69,13 +69,13 @@ public LoadDsl setUp() { ❷
       .upload(() -> file("classpath:///test.txt"))
       .put().saveTo("Prepare by PUT text.txt", Scope.SIMULATION)) ❹
     .session("files", ReactiveMultiUserCollabSimulation::getFiles) 
-    .forEach("test for each", in(session("files")) ❺
-    .doRun(file -> http("PUT in Loop") 
-      .header(X_API_KEY, SimulationConfig.getApiKey())
-      .auth()
-      .endpoint(session -> FILES_ENDPOINT + "/" + file)
-      .upload(() -> file("classpath:///test.txt"))
-      .put()).saveTo("uploads", Scope.SIMULATION));
+    .forEach(in(session("files")) ❺
+      .exec(file -> http("PUT in Loop") 
+        .header(X_API_KEY, SimulationConfig.getApiKey())
+        .auth()
+        .endpoint(session -> FILES_ENDPOINT + "/" + file)
+        .upload(() -> file("classpath:///test.txt"))
+        .put()).saveTo("uploads", Scope.SIMULATION));
 }
 ```
 
