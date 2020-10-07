@@ -1,6 +1,8 @@
 
 In contrast to blocking concurrency model in which threads will be created in Threadpools and run load tests, Rhino yields reactive model in which test methods become specifications, that describe how a load test is to be executed in a declarative way rather than implementing what to run. With reactive approach and the DSL, the test developers do not necessarily need to deal with concurrency or HTTP client configuration. The framework materializes the DSL into reactive components and takes care of thread and connection management.
 
+<img src="https://user-images.githubusercontent.com/1160613/95380018-6e3e2980-08e6-11eb-9f96-125b32c17609.png"/>
+
 Similar to Java's stream framework, the DSL consists of chained method calls. The DSL method, that is annotated with @Dsl annotation, returns a Load DSL instance:
 
 ```java

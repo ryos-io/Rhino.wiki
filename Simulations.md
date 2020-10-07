@@ -46,6 +46,8 @@ public class MonitorWaitSimulation {
 
 The framework streams [UserSession](https://javadoc.io/doc/io.ryos.rhino/rhino-core/latest/io/ryos/rhino/sdk/data/UserSession.html) instances as tokens through the load generation loop. It creates a new [UserSession](https://javadoc.io/doc/io.ryos.rhino/rhino-core/latest/io/ryos/rhino/sdk/data/UserSession.html) for each user and let them loop through the load generation cycle. Load generation cycle consists of materialized reactive components through which the [UserSession](https://javadoc.io/doc/io.ryos.rhino/rhino-core/latest/io/ryos/rhino/sdk/data/UserSession.html) flow. Once all reactive components are run in the load generation cycle, the framework starts from the beginning with a clean user session. 
 
+<img src="https://user-images.githubusercontent.com/1160613/95380561-35eb1b00-08e7-11eb-8632-3f54f81da94e.png"/>
+
 User sessions are contextual objects which can be used to store data to share between reactive components. After a load generation loop completes, the user session will be discarded and for the next cycle a new session instance will be created. 
 
 The preparation and clean-up steps will run for each user before a simulation starts and after it completes. These steps are handy if you want to set up simulations by creating new resources and clean up the allocated resources after the simulation completes.
